@@ -1487,8 +1487,10 @@ html body .svc-card:hover .svc-icon svg[data-icon][data-ink]{
 
 <style id="final-radius-system">
 /* نظام الحواف: كل العناصر بحواف 10px (مثل حقل «ابحث في الموقع»)،
-   ما عدا العناصر الدائرية بطبيعتها فتبقى دوائر كاملة. */
-html body *:not(#_z1):not(#_z2):not(#_z3),
+   ما عدا العناصر الدائرية بطبيعتها فتبقى دوائر كاملة.
+   أيقونات SVG مستثناة: svg يقصّ محتواه (overflow:hidden)، فحافة 10px على أيقونة 18px
+   كانت قناعًا شبه دائري يقطع أطراف الرسم (سماعة الهاتف، جوانب الظرف...). */
+html body *:not(svg):not(#_z1):not(#_z2):not(#_z3),
 html body *:not(#_z1):not(#_z2):not(#_z3)::before,
 html body *:not(#_z1):not(#_z2):not(#_z3)::after,
 ::-webkit-scrollbar-thumb,
@@ -1674,20 +1676,16 @@ body.site-high-contrast .sec-panel{
 <div class="site-shell top-info-shell">
 <div class="top-datetime">
 <span class="top-time" id="ksa-time"></span>
-<span class="top-sep">|</span>
 <span id="ksa-date-m"></span>
-<span class="top-sep">|</span>
 <span id="ksa-date-h"></span>
-<span class="top-sep">|</span>
 <a class="top-site-link" href="https://tvtc.gov.sa/ar/Training-Units/Boys-Colleges/AAGTC/Pages/default.aspx" rel="noopener" target="_blank">الموقع الإلكتروني للكلية</a>
 </div>
 <div class="top-contact">
 <a class="top-email" href="https://outlook.office.com/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
 <span id="em"></span>
-<svg class="site-icon icon-email" xmlns="http://www.w3.org/2000/svg" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-mail" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path style="fill:none!important;stroke:currentColor!important" d="M3 7l9 6l9 -6"/></svg>
+<svg class="site-icon icon-email" xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 23.976 23.958" data-icon="tvtc-employee-email"><path fill-rule="evenodd" clip-rule="evenodd" style="fill:currentColor!important;stroke:none!important" d="m 8.8318187,3.1459284 c 2.1111123,-0.05547 4.2012673,-0.05547 6.3123363,0 1.748401,0.045942 2.970104,0.080215 3.913126,0.251972 0.90623,0.1650344 1.471145,0.4440082 1.935758,0.9316799 0.189655,0.1991361 0.345694,0.4134336 0.474248,0.6592218 l -6.503261,3.8533926 c -1.374566,0.8144766 -2.208634,1.1286056 -2.97536,1.1286056 -0.766726,0 -1.600904,-0.314129 -2.9754262,-1.1286056 L 2.5090367,4.9882181 C 2.637558,4.7426589 2.7934217,4.5285446 2.9829678,4.3295688 3.4475365,3.8418857 4.0125286,3.5629234 4.9186818,3.3978889 5.8617478,3.2261326 7.0834498,3.1918591 8.8318187,3.1459284 Z M 2.0469646,6.6886733 C 1.933215,7.5960652 1.9081393,8.7432679 1.8762417,10.30758 c -0.022765,1.11649 -0.022765,2.22634 1.09e-5,3.34283 0.036322,1.781347 0.063784,3.021739 0.2234258,3.983181 0.1528524,0.920446 0.4154794,1.503769 0.8832894,1.994796 0.4645797,0.487706 1.0295717,0.766657 1.9357249,0.931669 0.943066,0.171767 2.1647681,0.206121 3.9131369,0.25204 2.1111014,0.05542 4.2012564,0.05542 6.3123254,0 1.748401,-0.04592 2.970104,-0.08027 3.913126,-0.25204 0.90623,-0.165012 1.471145,-0.443963 1.935758,-0.931669 0.467788,-0.491027 0.73048,-1.07435 0.883344,-1.994796 0.159652,-0.961442 0.187027,-2.201834 0.223382,-3.983181 0.02278,-1.11649 0.02278,-2.22634 0,-3.34283 -0.03186,-1.5638999 -0.05694,-2.7109193 -0.170603,-3.6181967 l -6.155377,3.6472827 c -1.416176,0.839142 -2.566921,1.351812 -3.785119,1.351812 -1.218199,0 -2.368988,-0.51267 -3.7851419,-1.351812 z M 15.185437,1.4288003 c -2.138554,-0.056202 -4.256303,-0.056202 -6.3948673,-1.15e-5 l -0.063697,0.00167 C 7.0571804,1.4743074 5.7136256,1.509577 4.6368809,1.7056786 3.5095686,1.9109869 2.5933523,2.3047703 1.8193338,3.1172892 1.0485457,3.926407 0.67397584,4.8707863 0.48138557,6.0305623 0.29800433,7.1348917 0.27007064,8.5056215 0.23547929,10.203603 v 1.14e-4 l -0.00138,0.06722 c -0.023258,1.140882 -0.023258,2.275237 1.096e-5,3.416119 l 0.001369,0.06733 c 0.0346023,1.697982 0.062525,3.068689 0.24590628,4.173041 0.19259027,1.159776 0.56717107,2.104155 1.33794827,2.913296 0.7740185,0.812462 1.6902348,1.206268 2.8175471,1.411588 1.0767338,0.196044 2.4202666,0.231428 4.0899371,0.275172 l 0.063752,0.0017 c 2.138565,0.05623 4.256313,0.05623 6.394867,0 l 0.06373,-0.0017 c 1.669671,-0.04374 3.013247,-0.07913 4.08997,-0.275172 1.127312,-0.20532 2.043507,-0.599126 2.817569,-1.411588 0.770777,-0.809141 1.14538,-1.75352 1.337883,-2.913296 0.183414,-1.104352 0.211337,-2.475059 0.245939,-4.173155 l 0.0014,-0.06722 c 0.02322,-1.140882 0.02322,-2.275237 0,-3.416119 l -0.0014,-0.06722 C 23.705925,8.5056558 23.678002,7.1349031 23.494588,6.0305851 23.302085,4.8707976 22.927482,3.9264298 22.156705,3.1173119 21.382643,2.3047931 20.466448,1.9110097 19.339136,1.7057014 18.262413,1.5095998 16.918837,1.4743187 15.249166,1.4304721 Z"/></svg>
 </a>
-<span class="top-sep">|</span>
-<span class="top-phone-text">0163972804</span>
+<span class="top-phone-text"><span class="top-phone-number">0163972804</span><svg class="site-icon icon-phone" xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true" focusable="false" viewBox="0 0 23.976 23.958" data-icon="tvtc-call"><g transform="translate(-0.764 -0.726)"><g transform="translate(1 1.018)"><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-1 -1.018)" d="M23.833,19.106l-4.746-3.165a1.385,1.385,0,0,0-1.855.3L15.85,18.02a.591.591,0,0,1-.758.159l-.263-.145a15.892,15.892,0,0,1-4.142-3.253,15.957,15.957,0,0,1-3.253-4.142l-.144-.263a.592.592,0,0,1,.156-.76L9.222,8.234a1.386,1.386,0,0,0,.3-1.855L6.359,1.633A1.378,1.378,0,0,0,4.5,1.215L2.517,2.407A2.8,2.8,0,0,0,1.24,4.064c-.715,2.6-.177,7.1,6.443,13.719,5.266,5.266,9.186,6.682,11.881,6.682a6.923,6.923,0,0,0,1.836-.24,2.8,2.8,0,0,0,1.657-1.277l1.193-1.983A1.378,1.378,0,0,0,23.833,19.106Zm-.256,1.457-1.191,1.985a2.019,2.019,0,0,1-1.192.924c-2.4.66-6.6.113-12.959-6.242S1.334,6.675,1.994,4.271a2.023,2.023,0,0,1,.925-1.193L4.9,1.887a.6.6,0,0,1,.806.181L7.429,4.649,8.872,6.814a.6.6,0,0,1-.13.8L6.965,9A1.368,1.368,0,0,0,6.6,10.756l.141.256a16.576,16.576,0,0,0,3.387,4.322,16.594,16.594,0,0,0,4.321,3.387l.257.141a1.368,1.368,0,0,0,1.755-.362l1.382-1.777a.6.6,0,0,1,.8-.131L23.4,19.757A.6.6,0,0,1,23.577,20.563Z"/><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-269.732 -66.196)" d="M283.019,70.105a6.65,6.65,0,0,1,6.643,6.643.391.391,0,0,0,.781,0,7.432,7.432,0,0,0-7.424-7.424.391.391,0,0,0,0,.781Z"/><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-269.732 -115.052)" d="M283.019,121.305a4.3,4.3,0,0,1,4.3,4.3.391.391,0,0,0,.781,0,5.085,5.085,0,0,0-5.08-5.08.391.391,0,0,0,0,.781Z"/><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-269.732 -163.907)" d="M283.019,172.505a1.956,1.956,0,0,1,1.954,1.954.391.391,0,0,0,.781,0,2.738,2.738,0,0,0-2.735-2.735.391.391,0,1,0,0,.781Z"/></g></g></svg></span>
 </div>
 </div>
 </div>
@@ -1710,44 +1708,48 @@ body.site-high-contrast .sec-panel{
 <div class="header-tools">
 <!-- ====== شريط البحث المزدوج: بحث الموقع + بحث التحويلات الهاتفية ====== -->
 <!-- ====== أيقونة البحث (تفتح نافذة البحث العائمة) — طبقة final-search-overlay ====== -->
-<button class="portal-action-btn search-action" onclick="toggleSearch()" title="بحث" type="button" aria-haspopup="dialog" aria-controls="search-overlay-panel" aria-expanded="false">
+<button class="portal-action-btn search-action" data-search-mode="site" onclick="toggleSearch('site', this)" title="بحث في الموقع" aria-label="البحث في الموقع" type="button" aria-haspopup="dialog" aria-controls="search-overlay-panel" aria-expanded="false">
 <svg aria-hidden="true" height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-search"><path style="fill:none!important;stroke:currentColor!important" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path style="fill:none!important;stroke:currentColor!important" d="M21 21l-6 -6"/></svg>
 </button>
+<!-- بحث التحويلات الهاتفية: زر مستقل يفتح نفس نافذة البحث في وضع «التحويلات» (أيقونة الهاتف call.svg من tvtc.gov.sa كـ SVG مضمّن) -->
+<button class="portal-action-btn search-action phone-search-action" data-search-mode="phone" onclick="toggleSearch('phone', this)" title="بحث التحويلات الهاتفية" aria-label="البحث في دليل التحويلات الهاتفية" type="button" aria-haspopup="dialog" aria-controls="search-overlay-panel" aria-expanded="false">
+<svg aria-hidden="true" focusable="false" height="19" width="19" viewBox="0 0 23.976 23.958" data-icon="tvtc-call"><g transform="translate(-0.764 -0.726)"><g transform="translate(1 1.018)"><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-1 -1.018)" d="M23.833,19.106l-4.746-3.165a1.385,1.385,0,0,0-1.855.3L15.85,18.02a.591.591,0,0,1-.758.159l-.263-.145a15.892,15.892,0,0,1-4.142-3.253,15.957,15.957,0,0,1-3.253-4.142l-.144-.263a.592.592,0,0,1,.156-.76L9.222,8.234a1.386,1.386,0,0,0,.3-1.855L6.359,1.633A1.378,1.378,0,0,0,4.5,1.215L2.517,2.407A2.8,2.8,0,0,0,1.24,4.064c-.715,2.6-.177,7.1,6.443,13.719,5.266,5.266,9.186,6.682,11.881,6.682a6.923,6.923,0,0,0,1.836-.24,2.8,2.8,0,0,0,1.657-1.277l1.193-1.983A1.378,1.378,0,0,0,23.833,19.106Zm-.256,1.457-1.191,1.985a2.019,2.019,0,0,1-1.192.924c-2.4.66-6.6.113-12.959-6.242S1.334,6.675,1.994,4.271a2.023,2.023,0,0,1,.925-1.193L4.9,1.887a.6.6,0,0,1,.806.181L7.429,4.649,8.872,6.814a.6.6,0,0,1-.13.8L6.965,9A1.368,1.368,0,0,0,6.6,10.756l.141.256a16.576,16.576,0,0,0,3.387,4.322,16.594,16.594,0,0,0,4.321,3.387l.257.141a1.368,1.368,0,0,0,1.755-.362l1.382-1.777a.6.6,0,0,1,.8-.131L23.4,19.757A.6.6,0,0,1,23.577,20.563Z"/><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-269.732 -66.196)" d="M283.019,70.105a6.65,6.65,0,0,1,6.643,6.643.391.391,0,0,0,.781,0,7.432,7.432,0,0,0-7.424-7.424.391.391,0,0,0,0,.781Z"/><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-269.732 -115.052)" d="M283.019,121.305a4.3,4.3,0,0,1,4.3,4.3.391.391,0,0,0,.781,0,5.085,5.085,0,0,0-5.08-5.08.391.391,0,0,0,0,.781Z"/><path style="fill:currentColor!important;stroke:currentColor!important;stroke-width:.44px!important" transform="translate(-269.732 -163.907)" d="M283.019,172.505a1.956,1.956,0,0,1,1.954,1.954.391.391,0,0,0,.781,0,2.738,2.738,0,0,0-2.735-2.735.391.391,0,1,0,0,.781Z"/></g></g></svg>
+</button>
 <div class="search-overlay-backdrop" id="search-overlay-backdrop" onclick="closeSearchOverlay()" aria-hidden="true"></div>
-<div class="dual-search-wrap" id="search-overlay-panel" role="dialog" aria-modal="true" aria-label="البحث في الموقع">
+<div class="dual-search-wrap" id="search-overlay-panel" role="dialog" aria-modal="true" aria-label="البحث في الموقع" data-search-mode="site">
 <button type="button" class="search-overlay-close" onclick="closeSearchOverlay()" aria-label="إغلاق البحث" title="إغلاق"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
 <!-- البحث في الموقع -->
 <div class="header-search">
 <span class="search-overlay-icon" aria-hidden="true"><svg aria-hidden="true" height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-search"><path style="fill:none!important;stroke:currentColor!important" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path style="fill:none!important;stroke:currentColor!important" d="M21 21l-6 -6"/></svg></span>
-<input id="search-input" onblur="closeSearch()" oninput="doSearch(this.value)" placeholder="ابحث في الموقع" type="text"/>
-<div id="search-results"></div>
+<input id="search-input" oninput="doSearch(this.value)" placeholder="ابحث في الموقع…" type="text" aria-label="البحث في روابط الموقع" aria-controls="search-results" autocomplete="off" enterkeyhint="search"/>
+<div id="search-results" role="region" aria-label="نتائج البحث في الموقع"></div>
 </div>
 <!-- البحث في دليل التحويلات الهاتفية -->
 <div class="header-phone-search">
 <span class="phone-search-icon" aria-hidden="true">
 <svg height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-phone" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
 </span>
-<input id="phone-search" oninput="filterPhones(this.value)" placeholder="ابحث في دليل التحويلات الهاتفية..." type="text" autocomplete="off"/>
+<input id="phone-search" oninput="filterPhones(this.value)" placeholder="ابحث في دليل التحويلات الهاتفية…" type="text" autocomplete="off" aria-label="البحث في دليل التحويلات الهاتفية بالاسم أو الوظيفة أو رقم التحويلة" aria-controls="phone-search-results" enterkeyhint="search"/>
 <span class="phone-search-icon-search" aria-hidden="true">
 <svg height="16" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-search" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path style="fill:none!important;stroke:currentColor!important" d="M21 21l-6 -6"/></svg>
 </span>
-<div id="phone-search-results" class="phone-search-results" role="listbox" aria-label="نتائج بحث التحويلات"></div>
+<div id="phone-search-results" class="phone-search-results" role="list" aria-label="نتائج بحث التحويلات"></div>
 </div>
 </div>
 <div aria-label="أدوات الموقع" class="portal-actions">
-<button class="portal-action-btn" onclick="siteTools.changeFont(1)" title="تكبير النص" type="button"><span class="font-symbol">ع+</span></button>
-<button class="portal-action-btn" onclick="siteTools.changeFont(-1)" title="تصغير النص" type="button"><span class="font-symbol">ع-</span></button>
-<button class="portal-action-btn" onclick="siteTools.resetFont()" title="استعادة حجم النص" type="button"><span class="font-symbol">Aa</span></button>
-<button class="portal-action-btn" onclick="siteTools.toggleGray()" title="اللون الرمادي" type="button">
+<button class="portal-action-btn" onclick="siteTools.changeFont(1)" title="تكبير النص" aria-label="تكبير النص" type="button"><span class="font-symbol" aria-hidden="true">ع+</span></button>
+<button class="portal-action-btn" onclick="siteTools.changeFont(-1)" title="تصغير النص" aria-label="تصغير النص" type="button"><span class="font-symbol" aria-hidden="true">ع-</span></button>
+<button class="portal-action-btn" onclick="siteTools.resetFont()" title="استعادة حجم النص" aria-label="استعادة حجم النص" type="button"><span class="font-symbol" aria-hidden="true">Aa</span></button>
+<button class="portal-action-btn" onclick="siteTools.toggleGray()" title="اللون الرمادي" aria-label="اللون الرمادي" aria-pressed="false" data-tool="gray" type="button">
 <svg aria-hidden="true" height="18" width="18" viewBox="-96 -128 768 768" data-icon="eye-low-vision-solid"><defs><clipPath id="eye-low-vision-clip"><rect x="0" y="0" width="576" height="512"/></clipPath></defs><path clip-path="url(#eye-low-vision-clip)" style="fill:currentColor!important;stroke:none!important" d="M41-24.9c-9.4-9.4-24.6-9.4-33.9 0S-2.3-.3 7 9.1l528 528c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-96.4-96.4c2.7-2.4 5.4-4.8 8-7.2 46.8-43.5 78.1-95.4 93-131.1 3.3-7.9 3.3-16.7 0-24.6-14.9-35.7-46.2-87.7-93-131.1-47.1-43.7-111.8-80.6-192.6-80.6-56.8 0-105.6 18.2-146 44.2L41-24.9zM204.5 138.7c23.5-16.8 52.4-26.7 83.5-26.7 79.5 0 144 64.5 144 144 0 31.1-9.9 59.9-26.7 83.5l-34.7-34.7c12.7-21.4 17-47.7 10.1-73.7-13.7-51.2-66.4-81.6-117.6-67.9-8.6 2.3-16.7 5.7-24 10l-34.7-34.7zM88 157.9c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9L328.2 466c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L88 157.9zM45.7 251.3c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9L181.9 455.5c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L45.7 251.3z"/></svg>
 </button>
-<button class="portal-action-btn" onclick="siteTools.toggleContrast()" title="تباين عالٍ" type="button">
+<button class="portal-action-btn" onclick="siteTools.toggleContrast()" title="تباين عالٍ" aria-label="تباين عالٍ" aria-pressed="false" data-tool="contrast" type="button">
 <svg aria-hidden="true" height="18" width="18" viewBox="-85 -85 682 682" data-icon="circle-half-stroke-solid"><path style="fill:currentColor!important;stroke:none!important" d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0z"/></svg>
 </button>
-<button class="portal-action-btn" onclick="window.print()" title="طباعة" type="button">
+<button class="portal-action-btn" onclick="window.print()" title="طباعة" aria-label="طباعة الصفحة" type="button">
 <svg aria-hidden="true" height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-printer"><path style="fill:none!important;stroke:currentColor!important" d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"/><path style="fill:none!important;stroke:currentColor!important" d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4"/><path style="fill:none!important;stroke:currentColor!important" d="M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4"/></svg>
 </button>
-<button class="portal-action-btn" onclick="siteTools.sharePage()" title="مشاركة" type="button">
+<button class="portal-action-btn" onclick="siteTools.sharePage()" title="مشاركة" aria-label="مشاركة رابط الصفحة" type="button">
 <svg aria-hidden="true" height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-share-3"><path style="fill:none!important;stroke:currentColor!important" d="M13 4v4c-6.575 1.028 -9.02 6.788 -10 12c-.037 .206 5.384 -5.962 10 -6v4l8 -7l-8 -7"/></svg>
 </button>
 </div>
@@ -1758,11 +1760,11 @@ body.site-high-contrast .sec-panel{
 <nav>
 <div class="nav-inner" id="main-nav-menu">
 <a class="nav-btn" href="https://tvtc.gov.sa/ar/Pages/default1.aspx" target="_blank">بوابة المؤسسة</a>
-<a class="nav-btn" href="#" onclick="event.preventDefault();document.getElementById('vision-modal').style.display='flex'">الرؤية والرسالة</a>
+<button type="button" class="nav-btn" aria-haspopup="dialog" onclick="openDialog('vision-modal', this)">الرؤية والرسالة</button>
 <a class="nav-btn hide-nav-item" data-employee-portal="true" href="https://serv.tvtc.gov.sa/Staff/Login/Login.aspx" target="_blank">بوابة الموظفين</a>
 <a class="nav-btn hide-nav-item" href="https://mail.tvtc.gov.sa/owa/auth/logon.aspx?replaceCurrent=1&amp;url=https%3a%2f%2fmail.tvtc.gov.sa%2fowa%2f" target="_blank">البريد الإلكتروني</a>
 <div class="nav-item">
-<button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd1" onclick="toggleDD(this,'dd1')">رايات <span class="arr">▾</span></button>
+<button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd1" onclick="toggleDD(this,'dd1')">رايات <span class="arr" aria-hidden="true">▾</span></button>
 <div class="dropdown" id="dd1">
 <a class="dd-item" href="https://rytstuss-oc.tvtc.gov.sa/BannerGeneralSsb" target="_blank"><span class="dd-dot"></span>الخدمات الذاتية للمدربين</a>
 <a class="dd-item" href="https://rytreg-oc.tvtc.gov.sa/StudentRegistrationSsb/ssb/registration" target="_blank"><span class="dd-dot"></span>التسجيل الذاتي للمتدربين</a>
@@ -1775,21 +1777,21 @@ body.site-high-contrast .sec-panel{
 </div>
 </div>
 <div class="nav-item">
-<button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd2" onclick="toggleDD(this,'dd2')">الدعم الفني <span class="arr">▾</span></button>
+<button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd2" onclick="toggleDD(this,'dd2')">الدعم الفني <span class="arr" aria-hidden="true">▾</span></button>
 <div class="dropdown" id="dd2">
-<a class="dd-item" href="#" onclick="event.preventDefault();document.getElementById('support-modal').style.display='flex'"><span class="dd-dot"></span>دعم فني للمؤسسة</a>
+<a class="dd-item" href="#support-modal" role="button" aria-haspopup="dialog" onclick="event.preventDefault();openDialog('support-modal', this)"><span class="dd-dot"></span>دعم فني للمؤسسة</a>
 <a class="dd-item" href="https://forms.gle/5Tynx2vwqEoEkJgr7" target="_blank"><span class="dd-dot"></span>دعم فني للكلية</a>
 <a class="dd-item" href="https://forms.office.com/pages/responsepage.aspx?id=t2SN3tp5mEGAwnuENDSDT5WtVBM9jQtNqXjXUfwJg6VUM1JOTTRFVlg0WlpZRk81TEdTQzYyT1RRUC4u&amp;route=shorturl" target="_blank"><span class="dd-dot"></span>دعم فني التدرب الإلكتروني</a>
 </div>
 </div>
 <div class="nav-item hide-nav-surveys nav-surveys-item" hidden aria-hidden="true"><!-- مخفي من شريط التنقل فقط — المحتوى محفوظ بالكامل -->
-<button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd3" onclick="toggleDD(this,'dd3')" tabindex="-1">الاستبانات <span class="arr">▾</span></button>
+<button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd3" onclick="toggleDD(this,'dd3')" tabindex="-1">الاستبانات <span class="arr" aria-hidden="true">▾</span></button>
 <div class="dropdown" id="dd3">
 <a class="dd-item" href="https://forms.office.com/r/jjFT1fhgpR" target="_blank" rel="noopener"><span class="dd-dot"></span>استبيان قياس جودة تجربة المتدرب عن خدمة التدريب التعاوني للكليات التقنية</a>
 </div>
 </div>
 <a class="nav-btn" href="https://calendertutc144710.netlify.app/" target="_blank">التقويم التدريبي</a>
-<a class="nav-btn" href="#" onclick="event.preventDefault();document.getElementById('privacy-modal').style.display='flex'">سياسة الخصوصية</a>
+<button type="button" class="nav-btn" aria-haspopup="dialog" onclick="openDialog('privacy-modal', this)">سياسة الخصوصية</button>
 </div>
 </nav>
 </div><!-- /site-header-stack -->
@@ -1845,7 +1847,7 @@ body.site-high-contrast .sec-panel{
 <div class="survey-card" style="background:#fff;border:1.5px solid rgba(30, 83, 116,.18);border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(17,100,95,0.12)">
 <div class="survey-header" style="background:#005B85;background-repeat:no-repeat;padding:18px 24px;display:flex;align-items:center;gap:12px">
 <svg height="28" width="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-clipboard-list" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path style="fill:none!important;stroke:currentColor!important" d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path style="fill:none!important;stroke:currentColor!important" d="M9 12l.01 0"/><path style="fill:none!important;stroke:currentColor!important" d="M13 12l2 0"/><path style="fill:none!important;stroke:currentColor!important" d="M9 16l.01 0"/><path style="fill:none!important;stroke:currentColor!important" d="M13 16l2 0"/></svg>
-<div style="font-size:16px;font-weight:600;color:#fff;font-family: CairoOld, Cairo, Arial, sans-serif;display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:50% !important;background:#8DB600;display:inline-block;flex-shrink:0;animation:greenPulse 2s ease-in-out infinite"></span>استبانات قياس جودة الخدمات</div>
+<div style="font-size:16px;font-weight:600;color:#fff;font-family: CairoOld, Cairo, Arial, sans-serif;display:flex;align-items:center;gap:8px"><span class="live-dot live-dot--green" aria-hidden="true" style="width:9px;height:9px;border-radius:50% !important;background:#8DB600;display:inline-block;flex-shrink:0"></span>استبانات قياس جودة الخدمات</div>
 <span style="background:rgba(255,255,255,0.2);color:#fff;font-size:11px;padding:3px 12px;border-radius:10px;margin-right:auto;font-family: CairoOld, Cairo, Arial, sans-serif">جديد</span>
 </div>
 <div class="survey-details" style="padding:20px 24px;font-family:CairoOld, Cairo, Arial, sans-serif">
@@ -1935,7 +1937,7 @@ body.site-high-contrast .sec-panel{
 body.site-high-contrast .holiday-ticker{background:#000;border-color:#fff}
 body.site-high-contrast .holiday-ticker-item{color:#fff}
 </style>
-<div class="holiday-ticker" id="holiday-ticker" role="region" aria-label="الإجازة الإضافية القادمة" hidden>
+<div class="holiday-ticker" id="holiday-ticker" role="region" aria-label="الإجازة الإضافية القادمة" tabindex="0" hidden>
 <div class="holiday-ticker-viewport">
 <div class="holiday-ticker-track">
 <span class="holiday-ticker-item"></span>
@@ -1989,7 +1991,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <!-- ====== /شريط متحرك: الإجازة الإضافية القادمة ====== -->
 <!-- ربط مباشر مع المؤسسة + رايات -->
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 14px;background:rgba(255,255,255,0.7);border-radius:10px;width:fit-content">
-<span style="width:10px;height:10px;border-radius:50% !important;background:#E01B21;display:inline-block;flex-shrink:0;box-shadow:0 0 0 0 rgba(224,27,33,0.6);animation:pulse 1.8s infinite"></span>
+<span class="live-dot" aria-hidden="true" style="width:10px;height:10px;border-radius:50% !important;background:#E01B21;display:inline-block;flex-shrink:0"></span>
 <span style="font-size:12px;font-weight:600;color:#1B2F3A;font-family: CairoOld, Cairo, Arial, sans-serif">الربط المباشر مع المؤسسة</span>
 </div>
 <div class="rayat-band cards-grad" style="margin-bottom:2rem">
@@ -1999,13 +2001,13 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 </div>
 <div class="rayat-grid">
 <a class="r-card" href="https://rytfac-oc.tvtc.gov.sa/FacultySelfService/ssb/GradeEntry" target="_blank">
-<div class="r-icon"><svg height="18" width="18" viewBox="0 0 640 640" data-icon="bars-staggered-solid-full" data-ink style="--icon-ink:#005B85"><path style="fill:currentColor!important;stroke:none!important" d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z"/></svg></div>رصد الدرجات
+<div class="r-icon" aria-hidden="true"><svg height="18" width="18" viewBox="0 0 640 640" data-icon="bars-staggered-solid-full" data-ink style="--icon-ink:#005B85"><path style="fill:currentColor!important;stroke:none!important" d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z"/></svg></div>رصد الدرجات
       </a>
 <a class="r-card" href="https://rytfac-oc.tvtc.gov.sa/FacultySelfService/ssb/facultyAttendanceTracking" target="_blank">
-<div class="r-icon"><svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-checkbox" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M9 11l3 3l8 -8"/><path style="fill:none!important;stroke:currentColor!important" d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9"/></svg></div>رابط الحضور والغياب
+<div class="r-icon" aria-hidden="true"><svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-checkbox" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M9 11l3 3l8 -8"/><path style="fill:none!important;stroke:currentColor!important" d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9"/></svg></div>رابط الحضور والغياب
       </a>
 <a class="r-card" href="https://rytnav-oc.tvtc.gov.sa/applicationNavigator" target="_blank">
-<div class="r-icon"><svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-link" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M9 15l6 -6"/><path style="fill:none!important;stroke:currentColor!important" d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path style="fill:none!important;stroke:currentColor!important" d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg></div>رابط النظام
+<div class="r-icon" aria-hidden="true"><svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-link" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M9 15l6 -6"/><path style="fill:none!important;stroke:currentColor!important" d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path style="fill:none!important;stroke:currentColor!important" d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg></div>رابط النظام
       </a>
 <a class="r-card" href="https://serv.tvtc.gov.sa/Staff/Login/Login.aspx" target="_blank">
 <div class="r-icon"><svg class="site-icon icon-employee-user" xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-user" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path style="fill:none!important;stroke:currentColor!important" d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg></div>بوابة الموظفين
@@ -2022,7 +2024,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <!-- الخدمات الإلكترونية -->
 <div class="sec-panel cards-grad" style="margin-bottom:2rem">
 <div class="sec-header" style="cursor:default">
-<div class="sec-title">
+<div class="sec-title" role="heading" aria-level="2">
 <svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-layout-grid" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path style="fill:none!important;stroke:currentColor!important" d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path style="fill:none!important;stroke:currentColor!important" d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path style="fill:none!important;stroke:currentColor!important" d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/></svg>
         الخدمات الإلكترونية
       </div>
@@ -2044,7 +2046,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div class="svc-icon" style="background:#EAF5FA"><svg class="site-icon icon-cloud" xmlns="http://www.w3.org/2000/svg" width="28" height="28" aria-hidden="true" viewBox="-72 -104 720 720" data-icon="cloud-regular" data-ink style="--icon-ink:#005B85"><path style="fill:currentColor!important;stroke:none!important" d="M505.9,237.8c4-11.9,6.1-24.6,6.1-37.8,0-66.3-53.7-120-120-120-11.5,0-22.7,1.6-33.3,4.7-29.3-32.3-71.6-52.7-118.7-52.7-88.4,0-160,71.6-160,160,0,4.9.3,9.8.7,14.6C32.9,230.1,0,279.2,0,336c0,79.5,64.5,144,144,144h79.23v-48h-79.23c-53,0-96-43-96-96,0-42.7,27.9-79,66.6-91.4,11.8-3.8,18.8-16,16.1-28.1-1.8-7.9-2.7-16.1-2.7-24.5,0-61.9,50.1-112,112-112l.1.1c37.6,0,71,18.5,91.3,47.1,6.7,9.5,19.3,12.8,29.8,7.8,9.3-4.4,19.7-6.9,30.8-6.9,39.8,0,72,32.2,72,72,0,14.1-4,27.2-11,38.3-4.1,6.5-4.9,14.6-2,21.7,2.9,7.1,9,12.4,16.5,14.3,34.8,8.7,60.5,40.2,60.5,77.6,0,44.2-35.8,80-80,80h-94.77v48h94.77c70.7,0,128-57.3,128-128,0-49.9-28.5-93.1-70.1-114.2Z"/><polygon style="fill:currentColor!important;stroke:none!important" points="287.31 268.83 201.67 354.48 235.61 388.42 264.23 359.81 264.23 432 264.23 480 264.23 501.46 312.23 501.46 312.23 480 312.23 432 312.23 361.63 338.98 388.38 372.92 354.44 287.31 268.83"/></svg></div>
 <div class="svc-title">إيثاق</div><div class="svc-desc">منصة البيانات والتحقق المؤسسي</div>
 </a>
-<div class="svc-card" onclick="document.getElementById('share-overlay').style.display='flex'" style="cursor:pointer">
+<div class="svc-card" role="button" tabindex="0" aria-haspopup="dialog" onclick="openDialog('share-overlay', this)" style="cursor:pointer">
 <div class="svc-icon" style="background:#EAF5FA"><svg class="site-icon icon-share-arrow" xmlns="http://www.w3.org/2000/svg" width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-share" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path style="fill:none!important;stroke:currentColor!important" d="M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path style="fill:none!important;stroke:currentColor!important" d="M15 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path style="fill:none!important;stroke:currentColor!important" d="M8.7 10.7l6.6 -3.4"/><path style="fill:none!important;stroke:currentColor!important" d="M8.7 13.3l6.6 3.4"/></svg></div>
 <div class="svc-title">مجلد المشاركة</div><div class="svc-desc">ملفات وموارد الكلية المشتركة</div>
 </div>
@@ -2065,8 +2067,8 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <!-- روابط مفيدة -->
 <div class="sec-panel cards-grad" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
-<svg class="icon" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-link" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M9 15l6 -6"/><path style="fill:none!important;stroke:currentColor!important" d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path style="fill:none!important;stroke:currentColor!important" d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>
+<div class="sec-title" role="heading" aria-level="2">
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-link" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M9 15l6 -6"/><path style="fill:none!important;stroke:currentColor!important" d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path style="fill:none!important;stroke:currentColor!important" d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>
         روابط مفيدة
       </div>
 </div>
@@ -2093,8 +2095,8 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="phone-section" style="position:relative;top:-70px"></div>
 <div class="sec-panel" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
-<svg class="icon" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-phone" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
+<div class="sec-title" role="heading" aria-level="2">
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-phone" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
         دليل تحويلات الموظفين
       </div>
 </div>
@@ -2105,7 +2107,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <svg height="18" width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-phone" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
 <span>استخدم مربع البحث في أعلى الصفحة للبحث بالاسم أو الوظيفة أو رقم التحويلة</span>
 </div>
-<span id="phone-count" style="font-size:12px;color:#005B85;font-family:CairoOld, Cairo, Arial, sans-serif;font-weight:600;white-space:nowrap;background:#fff;padding:4px 12px;border-radius:10px;border:1px solid rgba(30, 83, 116,.18)"></span>
+<span id="phone-count" role="status" aria-live="polite" style="font-size:12px;color:#005B85;font-family:CairoOld, Cairo, Arial, sans-serif;font-weight:600;white-space:nowrap;background:#fff;padding:4px 12px;border-radius:10px;border:1px solid rgba(30, 83, 116,.18)"></span>
 </div>
 <!-- رأس الجدول -->
 <div style="display:grid;grid-template-columns:2fr 1fr 2fr;background:#005B85;padding:10px 20px;border-radius:0 !important">
@@ -2121,7 +2123,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="org-section" style="position:relative;top:-70px"></div>
 <div class="sec-panel cards-grad" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
+<div class="sec-title" role="heading" aria-level="2">
 <svg aria-hidden="true" height="24" width="24" viewBox="-85 -85 682 682" data-icon="layer-group-solid" data-ink style="--icon-ink:#005B85"><path style="fill:currentColor!important;stroke:none!important" d="M232.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 149.8C5.4 145.8 0 137.3 0 128s5.4-17.9 13.9-21.8L232.5 5.2zM48.1 218.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 277.8C5.4 273.8 0 265.3 0 256s5.4-17.9 13.9-21.8l34.1-15.8zM13.9 362.2l34.1-15.8 164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 405.8C5.4 401.8 0 393.3 0 384s5.4-17.9 13.9-21.8z"/></svg>
 الهيكل التنظيمي
 </div>
@@ -2300,7 +2302,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 
 <!-- Overlay + Modal container -->
 <div class="oc-overlay" id="oc-overlay">
-<div class="oc-modal" id="oc-modal">
+<div class="oc-modal" id="oc-modal" role="dialog" aria-modal="true" aria-labelledby="oc-modal-title" tabindex="-1">
 <div class="oc-modal-head">
 <div class="oc-modal-title" id="oc-modal-title"></div>
 <button class="oc-modal-close unified-round-close" id="oc-modal-close" type="button" aria-label="إغلاق"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
@@ -2395,10 +2397,10 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
     card.setAttribute('tabindex','0');
     card.setAttribute('aria-label', d.title);
     card.innerHTML =
-      '<div class="oc-card-icon">' + d.icon + '</div>' +
+      '<div class="oc-card-icon" aria-hidden="true">' + d.icon + '</div>' +
       '<div class="oc-card-title">' + d.title + '</div>' +
       '<div class="oc-card-sub">' + d.sub + '</div>' +
-      '<div class="oc-card-footer">' + meta + '<span class="oc-card-arrow">\u2190</span></div>';
+      '<div class="oc-card-footer">' + meta + '<span class="oc-card-arrow" aria-hidden="true">\u2190</span></div>';
 
     card.addEventListener('click', function(){ ocOpen(i); });
     card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();ocOpen(i);} });
@@ -2442,14 +2444,29 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
     });
 
     modalBody.innerHTML = html;
+    lastFocus = document.activeElement;
+    overlay.removeAttribute('data-closing');
     overlay.classList.add('oc-open');
+    if(window.Motion) window.Motion.enter(modal, { y: 16, scale: 0.98, duration: 300 });
     document.body.style.overflow = 'hidden';
     setTimeout(function(){ closeBtn.focus(); }, 100);
   }
 
+  var lastFocus = null;
   function ocClose(){
-    overlay.classList.remove('oc-open');
+    if(!overlay.classList.contains('oc-open') || overlay.hasAttribute('data-closing')) return;
     document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
+    lastFocus = null;
+    var finish = function(){
+      if(!overlay.hasAttribute('data-closing')) return; // أُعيد فتحه أثناء الخروج
+      overlay.removeAttribute('data-closing');
+      overlay.classList.remove('oc-open');
+      if(window.Motion) window.Motion.settle(modal);
+    };
+    overlay.setAttribute('data-closing', '');
+    if(window.Motion) window.Motion.exit(modal, { y: 10, scale: 0.99, duration: 160 }).then(function(done){ if(done) finish(); });
+    else finish();
   }
 
   closeBtn.addEventListener('click', ocClose);
@@ -2462,13 +2479,6 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
     }
   });
 
-  // ===== تعطيل المودالات القديمة =====
-  window.openOrg = function(){ /* disabled */ };
-  window.closeOrg = function(){ /* disabled */ };
-  // إخفاء العناصر القديمة
-  var oldOverlay = document.getElementById('org-overlay');
-  if(oldOverlay) oldOverlay.style.display = 'none';
-  document.querySelectorAll('.org-modal').forEach(function(m){ m.style.display = 'none'; });
 })();
 </script>
 
@@ -2477,11 +2487,11 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="news-section" style="position:relative;top:-70px"></div>
 <div class="sec-panel" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
-<svg class="icon" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-align-left" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M4 6l16 0"/><path style="fill:none!important;stroke:currentColor!important" d="M4 12l10 0"/><path style="fill:none!important;stroke:currentColor!important" d="M4 18l14 0"/></svg>
+<div class="sec-title" role="heading" aria-level="2">
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-align-left" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M4 6l16 0"/><path style="fill:none!important;stroke:currentColor!important" d="M4 12l10 0"/><path style="fill:none!important;stroke:currentColor!important" d="M4 18l14 0"/></svg>
         الأخبار
       </div>
-<a class="sec-more" href="https://x.com/tvtc_g_alasyah" target="_blank">← جميع الأخبار</a>
+<a class="sec-more" href="https://x.com/tvtc_g_alasyah" target="_blank" rel="noopener"><span class="m-arrow" aria-hidden="true">←</span> جميع الأخبار</a>
 </div>
 <div class="news-grid" id="news-grid"><!-- يُعبّأ ديناميكياً بواسطة renderNews() --></div>
 <div class="news-rotator-controls" id="news-rotator">
@@ -2494,7 +2504,7 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="news-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" aria-hidden="true">
 <div class="news-modal-card">
 <button type="button" class="news-modal-x unified-round-close" aria-label="إغلاق"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
-<div class="news-modal-figure" id="news-modal-figure"><img alt="" id="news-modal-img"/></div>
+<div class="news-modal-figure is-empty" id="news-modal-figure"><img alt="" id="news-modal-img"/></div>
 <div class="news-modal-body">
 <div class="news-modal-date" id="news-modal-date"></div>
 <h3 class="news-modal-title" id="news-modal-title"></h3>
@@ -2511,8 +2521,8 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="timeline-section" style="position:relative;top:-70px"></div>
 <div class="sec-panel" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
-<svg class="icon" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-clock" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path style="fill:none!important;stroke:currentColor!important" d="M12 7v5l3 3"/></svg>
+<div class="sec-title" role="heading" aria-level="2">
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-clock" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path style="fill:none!important;stroke:currentColor!important" d="M12 7v5l3 3"/></svg>
         الخط الزمني — الفصل التدريبي الأول 1448/1449 هـ
       </div>
 </div>
@@ -2535,8 +2545,8 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="countdown-section" style="position:relative;top:-70px"></div>
 <div class="sec-panel" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
-<svg class="icon" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-clock" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path style="fill:none!important;stroke:currentColor!important" d="M12 7v5l3 3"/></svg>
+<div class="sec-title" role="heading" aria-level="2">
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-clock" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path style="fill:none!important;stroke:currentColor!important" d="M12 7v5l3 3"/></svg>
         الأحداث القادمة
       </div>
 </div>
@@ -2546,20 +2556,20 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div id="calendar-section" style="position:relative;top:-70px"></div>
 <div class="sec-panel" style="margin-bottom:2rem">
 <div class="sec-header">
-<div class="sec-title">
-<svg class="icon" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-calendar" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path style="fill:none!important;stroke:currentColor!important" d="M16 3v4"/><path style="fill:none!important;stroke:currentColor!important" d="M8 3v4"/><path style="fill:none!important;stroke:currentColor!important" d="M4 11h16"/><path style="fill:none!important;stroke:currentColor!important" d="M11 15h1"/><path style="fill:none!important;stroke:currentColor!important" d="M12 15v3"/></svg>
+<div class="sec-title" role="heading" aria-level="2">
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-calendar" data-ink style="--icon-ink:#005B85"><path style="fill:none!important;stroke:currentColor!important" d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path style="fill:none!important;stroke:currentColor!important" d="M16 3v4"/><path style="fill:none!important;stroke:currentColor!important" d="M8 3v4"/><path style="fill:none!important;stroke:currentColor!important" d="M4 11h16"/><path style="fill:none!important;stroke:currentColor!important" d="M11 15h1"/><path style="fill:none!important;stroke:currentColor!important" d="M12 15v3"/></svg>
         التقويم
       </div>
 </div>
 <div class="calendar-card" style="background:#fff;border:1.5px solid rgba(30, 83, 116,.18);border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(30, 83, 116,0.08)">
 <!-- رأس التقويم -->
 <div style="background:#005B85;background-repeat:no-repeat;padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
-<button onclick="calNext()" class="cal-nav-btn" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">‹</button>
+<button type="button" onclick="calNext()" class="cal-nav-btn" aria-label="الشهر التالي" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">‹</button>
 <div style="text-align:center">
-<div id="cal-month-name" style="color:#fff;font-size:18px;font-weight:600;font-family: CairoOld, Cairo, Arial, sans-serif"></div>
+<div id="cal-month-name" aria-live="polite" style="color:#fff;font-size:18px;font-weight:600;font-family: CairoOld, Cairo, Arial, sans-serif"></div>
 <div id="cal-hijri-month" style="color:#B8D9E6;font-size:12px;margin-top:2px;font-family: CairoOld, Cairo, Arial, sans-serif"></div>
 </div>
-<button onclick="calPrev()" class="cal-nav-btn" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">›</button>
+<button type="button" onclick="calPrev()" class="cal-nav-btn" aria-label="الشهر السابق" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">›</button>
 </div>
 <!-- أيام الأسبوع -->
 <div style="display:grid;grid-template-columns:repeat(7,1fr);background:#EAF5FA">
@@ -2572,14 +2582,14 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 <div style="text-align:center;padding:8px 0;font-size:12px;font-weight:600;color:#E01B21;font-family: CairoOld, Cairo, Arial, sans-serif">السبت</div>
 </div>
 <!-- أيام الشهر -->
-<div id="cal-days" style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#EAF5FA;padding:1px"></div>
+<div id="cal-days" role="group" aria-label="أيام الشهر" style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#EAF5FA;padding:1px"></div>
 <!-- إضافة حدث -->
 <div style="padding:16px 20px;border-top:1px solid rgba(30, 83, 116,.12)">
 <div style="font-size:13px;font-weight:600;color:#005B85;margin-bottom:10px;font-family: CairoOld, Cairo, Arial, sans-serif">إضافة حدث</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<input id="ev-date" lang="en-GB" style="border:1px solid rgba(30, 83, 116,.18);border-radius:10px;padding:7px 12px;font-size:13px;font-family: CairoOld, Cairo, Arial, sans-serif;color:#005B85;outline:none;flex:1;min-width:140px;direction:rtl" type="date"/>
-<input id="ev-text" placeholder="عنوان الحدث..." style="border:1px solid rgba(30, 83, 116,.18);border-radius:10px;padding:7px 12px;font-size:13px;font-family: CairoOld, Cairo, Arial, sans-serif;color:#005B85;outline:none;flex:2;min-width:180px;direction:rtl" type="text"/>
-<button class="calendar-add-btn" onclick="addEvent()" style="background:#005B85;background-repeat:no-repeat;color:#fff;border:none;border-radius:10px;padding:7px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family: CairoOld, Cairo, Arial, sans-serif;white-space:nowrap">إضافة</button>
+<input id="ev-date" lang="en-GB" aria-label="تاريخ الحدث" style="border:1px solid rgba(30, 83, 116,.18);border-radius:10px;padding:7px 12px;font-size:13px;font-family: CairoOld, Cairo, Arial, sans-serif;color:#005B85;outline:none;flex:1;min-width:140px;direction:rtl" type="date"/>
+<input id="ev-text" placeholder="عنوان الحدث…" aria-label="عنوان الحدث" autocomplete="off" enterkeyhint="done" maxlength="120" style="border:1px solid rgba(30, 83, 116,.18);border-radius:10px;padding:7px 12px;font-size:13px;font-family: CairoOld, Cairo, Arial, sans-serif;color:#005B85;outline:none;flex:2;min-width:180px;direction:rtl" type="text"/>
+<button type="button" class="calendar-add-btn" onclick="addEvent()" style="background:#005B85;background-repeat:no-repeat;color:#fff;border:none;border-radius:10px;padding:7px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family: CairoOld, Cairo, Arial, sans-serif;white-space:nowrap">إضافة</button>
 </div>
 <div id="ev-list" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"></div>
 </div>
@@ -2587,13 +2597,13 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 </div>
 </div>
 <!-- أزرار جانبية -->
-<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" onmouseout="this.style.background='#005B85';this.style.transform='scale(1)'" onmouseover="this.style.background='#005B85';this.style.transform='scale(1.1)'" style="display:flex;align-items:center;justify-content:center;position:fixed;left:20px;bottom:30px;z-index:200;background:#005B85;background-repeat:no-repeat;border:none;color:#fff;width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:20px;box-shadow:0 4px 16px rgba(0,0,0,0.2);transition:background 0.15s,transform 0.15s">↑</button>
+<button id="top-btn" type="button" aria-label="العودة إلى الأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})" onmouseout="this.style.background='#005B85';this.style.transform='scale(1)'" onmouseover="this.style.background='#005B85';this.style.transform='scale(1.1)'" style="display:flex;align-items:center;justify-content:center;position:fixed;left:20px;bottom:30px;z-index:200;background:#005B85;background-repeat:no-repeat;border:none;color:#fff;width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:20px;box-shadow:0 4px 16px rgba(0,0,0,0.2);transition:background 0.15s,transform 0.15s">↑</button>
 <!-- تم حذف أزرار الروابط الجانبية بناءً على طلب المستخدم -->
 
 <!-- ====== فوتر أسفل التقويم: مربع تصميم الموقع ====== -->
 <footer class="site-credit-footer" style="position:relative;text-align:center;padding:24px 16px;margin-top:24px;background:#005B85;background-repeat:no-repeat">
-<div id="credit-card" style="position:absolute;bottom:70px;left:50%;transform:translateX(-50%) translateY(8px);background:#ffffff;color:#005B85;font-size:13px;font-weight:700;padding:10px 20px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.25)">تصميم الموقع أ/عبدالله سعد الشبرمي</div>
-<div id="credit-btn" title="تصميم الموقع" onmouseenter="this.style.background='#005B85';var c=document.getElementById('credit-card');c.style.opacity='1';c.style.transform='translateX(-50%) translateY(0)'" onmouseleave="this.style.background='rgba(0, 43, 44, .20)';var c=document.getElementById('credit-card');c.style.opacity='0';c.style.transform='translateX(-50%) translateY(8px)'" style="display:inline-flex;align-items:center;justify-content:center;min-width:53px;height:12px;padding:0 7px;border-radius:10px;background:#005B85;color:#fff;font-size:4.5px;line-height:12px;font-weight:700;border:none;cursor:pointer;opacity:0.10;transition:opacity .2s"><span class="credit-btn-label">تصميم الموقع</span></div>
+<div id="credit-card" role="tooltip" style="position:absolute;bottom:70px;left:50%;transform:translateX(-50%) translateY(8px);background:#ffffff;color:#005B85;font-size:13px;font-weight:700;padding:10px 20px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.25)">تصميم الموقع أ/عبدالله سعد الشبرمي</div>
+<div id="credit-btn" title="تصميم الموقع" tabindex="0" aria-describedby="credit-card" onmouseenter="this.style.background='#005B85';var c=document.getElementById('credit-card');c.style.opacity='1';c.style.transform='translateX(-50%) translateY(0)'" onmouseleave="this.style.background='rgba(0, 43, 44, .20)';var c=document.getElementById('credit-card');c.style.opacity='0';c.style.transform='translateX(-50%) translateY(8px)'" style="display:inline-flex;align-items:center;justify-content:center;min-width:53px;height:12px;padding:0 7px;border-radius:10px;background:#005B85;color:#fff;font-size:4.5px;line-height:12px;font-weight:700;border:none;cursor:pointer;opacity:0.10;transition:opacity .2s"><span class="credit-btn-label">تصميم الموقع</span></div>
 </footer>
 
 <script>var fnt='Cairo';
@@ -2667,27 +2677,74 @@ const searchData=[
    نفس محرك البحث (doSearch / filterPhones) بلا تغيير.
    السلوك القديم: toggleSearch كان يوسّع/يطوي الخانة (width 0 <-> 220px)،
    و closeSearch كان يطويها بعد 200ms عند فقدان التركيز. */
-function openSearchOverlay(){
+/* الحركة: دخول/خروج قابلان للمقاطعة عبر window.Motion (سكربت motion-system)؛ بدونه يعمل فورًا كما كان */
+function searchOverlayIsOpen(){
+  return document.body.classList.contains('search-overlay-open') && !document.body.hasAttribute('data-search-closing');
+}
+/* وضعا نافذة البحث: نفس النافذة ونفس الدوال (doSearch / filterPhones) — الوضع يحدد الحقل الظاهر فقط */
+const SEARCH_MODES = {
+  site:  { input: 'search-input', label: 'البحث في الموقع' },
+  phone: { input: 'phone-search', label: 'البحث في دليل التحويلات الهاتفية' }
+};
+let searchTrigger = null;
+const searchTriggers = () => document.querySelectorAll('.search-action[data-search-mode]');
+function setSearchMode(mode){
+  const m = SEARCH_MODES[mode] ? mode : 'site';
+  const panel = document.getElementById('search-overlay-panel');
+  panel.dataset.searchMode = m;
+  panel.setAttribute('aria-label', SEARCH_MODES[m].label);
+  searchTriggers().forEach(b => b.setAttribute('aria-expanded', String(b.dataset.searchMode === m)));
+  return m;
+}
+function openSearchOverlay(mode = 'site', trigger){
+  const panel=document.getElementById('search-overlay-panel');
+  const backdrop=document.getElementById('search-overlay-backdrop');
+  const wasOpen = searchOverlayIsOpen();
+  const m = setSearchMode(mode);
+  searchTrigger = trigger || document.querySelector(`.search-action[data-search-mode="${m}"]`);
+  document.body.removeAttribute('data-search-closing');
   document.body.classList.add('search-overlay-open');
-  var b=document.querySelector('.search-action'); if(b) b.setAttribute('aria-expanded','true');
-  setTimeout(function(){ var i=document.getElementById('search-input'); if(i) i.focus(); },30);
+  window.Motion?.enter(panel, { y: -10, duration: wasOpen ? 160 : 240 });
+  if(!wasOpen) window.Motion?.enter(backdrop, { y: 0, duration: 200 });
+  setTimeout(function(){
+    const i=document.getElementById(SEARCH_MODES[m].input);
+    if(!i) return;
+    i.focus();
+    if(m==='phone' && i.value.trim()) renderPhoneSearchResults(i.value);
+  },30);
 }
 function closeSearchOverlay(){
-  if(!document.body.classList.contains('search-overlay-open')) return;
-  document.body.classList.remove('search-overlay-open');
-  var r=document.getElementById('search-results'); if(r) r.style.display='none';
-  var pr=document.getElementById('phone-search-results'); if(pr) pr.classList.remove('is-open');
-  var b=document.querySelector('.search-action'); if(b){ b.setAttribute('aria-expanded','false'); b.focus(); }
+  if(!searchOverlayIsOpen()) return;
+  const panel=document.getElementById('search-overlay-panel');
+  const backdrop=document.getElementById('search-overlay-backdrop');
+  searchTriggers().forEach(b => b.setAttribute('aria-expanded','false'));
+  (searchTrigger || document.querySelector('.search-action'))?.focus();
+  const finish=()=>{
+    if(!document.body.hasAttribute('data-search-closing')) return; // أُعيد فتحه أثناء الخروج
+    document.body.removeAttribute('data-search-closing');
+    document.body.classList.remove('search-overlay-open');
+    var r=document.getElementById('search-results'); if(r) r.style.display='none';
+    var pr=document.getElementById('phone-search-results'); if(pr) pr.classList.remove('is-open');
+    window.Motion?.settle(panel); window.Motion?.settle(backdrop);
+  };
+  document.body.setAttribute('data-search-closing','');
+  if(window.Motion){
+    window.Motion.exit(backdrop, { y: 0, duration: 140 });
+    window.Motion.exit(panel, { y: -6, duration: 140 }).then(done => { if(done) finish(); });
+  }else finish();
 }
-function toggleSearch(){
-  if(document.body.classList.contains('search-overlay-open')) closeSearchOverlay(); else openSearchOverlay();
+function toggleSearch(mode = 'site', trigger){
+  const panel=document.getElementById('search-overlay-panel');
+  if(searchOverlayIsOpen() && panel.dataset.searchMode === mode) closeSearchOverlay();
+  else openSearchOverlay(mode, trigger);
 }
 function closeSearch(){ /* داخل النافذة لا تُطوى الخانة عند فقدان التركيز */ }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSearchOverlay(); });
 function doSearch(q){
   const box=document.getElementById('search-results');
-  if(!q.trim()){box.style.display='none';return;}
-  const res=searchData.filter(d=>d.t.includes(q));
+  const query=q.trim().toLowerCase();
+  if(!query){box.style.display='none';return;}
+  const res=searchData.filter(d=>d.t.toLowerCase().includes(query));
   if(!res.length){box.innerHTML='<div style="padding:14px;color:#888;font-size:13px;text-align:center">لا توجد نتائج</div>';box.style.display='block';return;}
   box.innerHTML=res.map(d=>`<a href="${d.u}" target="_blank" style="display:flex;align-items:center;gap:10px;padding:10px 14px;text-decoration:none;color:#1B2F3A;font-size:13px;border-bottom:0.5px solid #f0f0f0" onmouseover="this.style.background='#EAF5FA'" onmouseout="this.style.background=''">${d.t}</a>`).join('');
   box.style.display='block';
@@ -2788,7 +2845,13 @@ document.addEventListener('click',e=>{
 
 // ── التقويم ──
 var calYear, calMonth;
-var calEvents = JSON.parse(localStorage.getItem('calEvents')||'{}');
+/* قراءة آمنة: بيانات تالفة في localStorage كانت توقف السكربت كاملًا (الساعة، البحث، الدليل...) */
+var calEvents = (()=>{
+  try{
+    const v = JSON.parse(localStorage.getItem('calEvents') || '{}');
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  }catch(e){ return {}; }
+})();
 
 function initCal(){
   const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Riyadh'}));
@@ -2830,7 +2893,8 @@ function renderCal(){
     const dateKey = calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const hasEvent = calEvents[dateKey] && calEvents[dateKey].length > 0;
 
-    cell.style.cssText='background:#fff;padding:6px 4px;min-height:56px;cursor:pointer;transition:background 0.1s;text-align:center;position:relative';
+    cell.style.cssText='background:#fff;padding:6px 4px;min-height:56px;cursor:default;transition:background 0.1s;text-align:center;position:relative';
+    if(isToday) cell.setAttribute('aria-current','date');
     cell.onmouseover=()=>{if(!isToday)cell.style.background='#EAF5FA';};
     cell.onmouseout=()=>{if(!isToday)cell.style.background='#fff';};
 
@@ -2859,6 +2923,8 @@ function renderCal(){
       const tip = document.createElement('div');
       tip.style.cssText='display:none;position:absolute;bottom:100%;right:50%;transform:translateX(50%);background:#005B85;background-repeat:no-repeat;color:#fff;font-size:11px;padding:4px 8px;border-radius:10px;white-space:nowrap;z-index:20;font-family:CairoOld, Cairo, Arial, sans-serif';
       tip.textContent = calEvents[dateKey].join('، ');
+      tip.setAttribute('aria-hidden','true');
+      cell.title = tip.textContent;
       cell.appendChild(tip);
       cell.onmouseover=()=>{cell.style.background='#EAF5FA';tip.style.display='block';};
       cell.onmouseout=()=>{cell.style.background='#fff';tip.style.display='none';};
@@ -2873,43 +2939,75 @@ function renderCal(){
 function calPrev(){if(calMonth===0){calMonth=11;calYear--;}else calMonth--;renderCal();}
 function calNext(){if(calMonth===11){calMonth=0;calYear++;}else calMonth++;renderCal();}
 
+/* "YYYY-MM-DD" → تاريخ محلي (new Date('YYYY-MM-DD') يُفسَّر UTC فيزيح اليوم في بعض المناطق الزمنية) */
+function parseLocalDate(key){
+  const [y, m, d] = String(key).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+function saveCalEvents(){
+  try{ localStorage.setItem('calEvents', JSON.stringify(calEvents)); }catch(e){}
+}
+
 function addEvent(){
-  const date = document.getElementById('ev-date').value;
-  const text = document.getElementById('ev-text').value.trim();
-  if(!date||!text) return;
-  if(!calEvents[date]) calEvents[date]=[];
-  calEvents[date].push(text);
-  try{localStorage.setItem('calEvents',JSON.stringify(calEvents));}catch(e){}
-  document.getElementById('ev-text').value='';
-  document.getElementById('ev-date').value='';
-  // Navigate to event month
-  const d = new Date(date);
+  const dateInput = document.getElementById('ev-date');
+  const textInput = document.getElementById('ev-text');
+  const date = dateInput.value;
+  const text = textInput.value.trim();
+  if(!date){ dateInput.focus(); return; }
+  if(!text){ textInput.focus(); return; }
+  (calEvents[date] ??= []).push(text);
+  saveCalEvents();
+  textInput.value = '';
+  // الانتقال إلى شهر الحدث
+  const d = parseLocalDate(date);
   calYear = d.getFullYear();
   calMonth = d.getMonth();
   renderCal();
+  textInput.focus();
 }
 
+/* يُبنى عبر DOM و textContent: نص الحدث يُدخله المستخدم، فلا يُمرَّر إلى innerHTML أو إلى onclick */
 function renderEventList(){
   const list = document.getElementById('ev-list');
-  list.innerHTML='';
-  const allEvents = Object.entries(calEvents).sort((a,b)=>a[0].localeCompare(b[0]));
-  allEvents.forEach(([date, events])=>{
-    events.forEach(ev=>{
+  const rows = Object.entries(calEvents)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([date, events]) => events.map((ev, index) => {
+      const d = parseLocalDate(date);
       const row = document.createElement('div');
-      row.className='calendar-event-row';
-      row.style.cssText='display:flex;align-items:center;justify-content:space-between;background:#FFFFFF;padding:8px 12px;font-size:12px;font-family:CairoOld, Cairo, Arial, sans-serif';
-      const d = new Date(date);
-      const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-      row.innerHTML=`<span style="color:#005B85;font-weight:600">${ev}</span><span style="color:#005B85">${forceLatinDigits(d.getDate())} ${ARABIC_MONTHS_GREG[d.getMonth()]} ${forceLatinDigits(d.getFullYear())}</span><button onclick="delEvent('${date}','${ev}')" style="background:none;border:none;color:#E01B21;cursor:pointer;font-size:14px;padding:0 4px">×</button>`;
-      list.appendChild(row);
-    });
-  });
+      row.className = 'calendar-event-row';
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFFFF;padding:8px 12px;font-size:12px;font-family:CairoOld, Cairo, Arial, sans-serif';
+
+      const title = document.createElement('span');
+      title.style.cssText = 'color:#005B85;font-weight:600;min-width:0;overflow-wrap:anywhere';
+      title.textContent = ev;
+
+      const when = document.createElement('span');
+      when.style.cssText = 'color:#005B85;white-space:nowrap;font-variant-numeric:tabular-nums';
+      when.textContent = `${forceLatinDigits(d.getDate())} ${ARABIC_MONTHS_GREG[d.getMonth()]} ${forceLatinDigits(d.getFullYear())}`;
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'calendar-event-del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', `حذف الحدث: ${ev}`);
+      del.style.cssText = 'background:none;border:none;color:#E01B21;cursor:pointer;font-size:16px;line-height:1;min-width:28px;min-height:28px;padding:0 4px';
+      del.addEventListener('click', () => delEvent(date, index));
+
+      row.append(title, when, del);
+      return row;
+    }));
+  list.replaceChildren(...rows);
 }
 
-function delEvent(date,ev){
-  calEvents[date]=calEvents[date].filter(e=>e!==ev);
-  if(!calEvents[date].length) delete calEvents[date];
-  try{localStorage.setItem('calEvents',JSON.stringify(calEvents));}catch(e){}
+function delEvent(date, index){
+  const events = calEvents[date];
+  if(!events) return;
+  /* يقبل رقم الفهرس (يحذف نسخة واحدة فقط) أو نص الحدث للتوافق مع الاستدعاءات القديمة */
+  const i = typeof index === 'number' ? index : events.indexOf(index);
+  if(i < 0) return;
+  events.splice(i, 1);
+  if(!events.length) delete calEvents[date];
+  saveCalEvents();
   renderCal();
 }
 
@@ -2992,7 +3090,7 @@ function renderPhoneSearchResults(q){
     return;
   }
   box.innerHTML = matches.slice(0,12).map(function(p){
-    return '<div class="ps-item" tabindex="0" role="option">'
+    return '<div class="ps-item" role="listitem">'
       + '<div class="ps-meta">'
       +   '<div class="ps-name">'+escapeHtmlPS(p.name)+'</div>'
       +   '<div class="ps-dept">'+escapeHtmlPS(p.dept||'')+'</div>'
@@ -3109,7 +3207,7 @@ setInterval(renderCountdown, 60000);
 
 // طبقة حماية أخيرة: أي نص يُضاف للصفحة يتحول فورًا إلى أرقام 123.
 normalizePageNumbers();
-new MutationObserver(normalizePageNumbers).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* التحديثات اللاحقة (الساعة، القوائم الديناميكية) يعالجها مراقب واحد تدريجي في abdullah-final-runtime */
 
 </script>
 <!-- مودال الرؤية والرسالة -->
@@ -3117,7 +3215,7 @@ new MutationObserver(normalizePageNumbers).observe(document.body,{childList:true
 <div style="background:#fff;border-radius:10px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)">
 <div style="background:#005B85;background-repeat:no-repeat;padding:20px 24px;border-radius:10px;display:flex;align-items:center;justify-content:space-between">
 <div style="font-size:17px;font-weight:600;color:#fff;font-family: CairoOld, Cairo, Arial, sans-serif">الرؤية والرسالة</div>
-<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="document.getElementById('vision-modal').style.display='none'"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
+<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="closeDialog('vision-modal')"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
 </div>
 <div style="padding:24px;font-family: CairoOld, Cairo, Arial, sans-serif;direction:rtl">
 <div style="margin-bottom:24px">
@@ -3146,7 +3244,7 @@ new MutationObserver(normalizePageNumbers).observe(document.body,{childList:true
 <div style="display:flex;flex-direction:column;background:#fff;border-radius:10px;width:min(760px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);box-shadow:0 20px 60px rgba(0,0,0,0.3)">
 <div style="background:#005B85;background-repeat:no-repeat;padding:20px 24px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;flex-shrink:0">
 <div style="font-size:17px;font-weight:600;color:#fff;font-family: CairoOld, Cairo, Arial, sans-serif">سياسة الخصوصية</div>
-<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="document.getElementById('privacy-modal').style.display='none'"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
+<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="closeDialog('privacy-modal')"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
 </div>
 <div style="padding:24px 24px 28px;font-family: CairoOld, Cairo, Arial, sans-serif;direction:rtl;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain">
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
@@ -3169,7 +3267,7 @@ new MutationObserver(normalizePageNumbers).observe(document.body,{childList:true
 <div style="background:#fff;border-radius:10px;max-width:720px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)">
 <div style="background:#005B85;background-repeat:no-repeat;padding:20px 24px;border-radius:10px;display:flex;align-items:center;justify-content:space-between">
 <div style="font-size:17px;font-weight:600;color:#fff;font-family: CairoOld, Cairo, Arial, sans-serif">دعم فني للمؤسسة</div>
-<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="document.getElementById('support-modal').style.display='none'"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
+<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="closeDialog('support-modal')"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
 </div>
 <div style="padding:24px;font-family: CairoOld, Cairo, Arial, sans-serif;direction:rtl">
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
@@ -3184,106 +3282,16 @@ new MutationObserver(normalizePageNumbers).observe(document.body,{childList:true
 </div>
 </div>
 
-<script>
-
-(function(){
-  const C='#005B85',L='#005B85',TC='#005B85',S='#B8D9E6',RH=32,RX=10;
-  const nodes=[
-    {id:'council',label:'مجلس الكلية التقنية',x:370,y:20,w:200,lvl:0},
-    {id:'sec',label:'أمانة مجلس الكلية',x:600,y:20,w:150,lvl:0},
-    {id:'dean',label:'العمادة',x:420,y:90,w:120,lvl:1},
-    {id:'sekr',label:'السكرتارية',x:590,y:90,w:120,lvl:1},
-    {id:'raqaba',label:'وحدة الرقابة',x:730,y:90,w:120,lvl:1},
-    {id:'comm',label:'مركز خدمة المجتمع',x:590,y:140,w:150,lvl:1},
-    {id:'tansiq',label:'قسم التنسيق الوظيفي',x:590,y:186,w:150,lvl:1},
-    {id:'ittisal',label:'وحدة الاتصال المؤسسي',x:730,y:140,w:140,lvl:1},
-    {id:'taqnia',label:'وحدة تقنية المعلومات',x:730,y:186,w:140,lvl:1},
-    {id:'khidmat',label:'إدارة الخدمات المساندة',x:30,y:260,w:180,lvl:2},
-    {id:'joda',label:'وكالة الجودة',x:260,y:260,w:120,lvl:2},
-    {id:'mutadr',label:'وكالة شؤون المتدربين',x:440,y:260,w:160,lvl:2},
-    {id:'mdrib',label:'وكالة شؤون المدربين',x:660,y:260,w:160,lvl:2},
-    {id:'kh_am',label:'قسم الخدمات العامة',x:10,y:340,w:140,lvl:3},
-    {id:'kh_id',label:'قسم الشؤون الإدارية',x:165,y:340,w:140,lvl:3},
-    {id:'kh_mal',label:'قسم الشؤون المالية',x:320,y:340,w:130,lvl:3},
-    {id:'mt_qab',label:'قسم القبول والتسجيل',x:440,y:340,w:150,lvl:3},
-    {id:'md_aqsam',label:'الأقسام التدريبية',x:650,y:340,w:130,lvl:3},
-    {id:'md_lms',label:'قسم التدرب الإلكتروني',x:800,y:340,w:140,lvl:3},
-    {id:'amn',label:'وحدة الأمن',x:10,y:420,w:90,lvl:4},
-    {id:'siana',label:'وحدة الصيانة والمرافق',x:110,y:420,w:110,lvl:4},
-    {id:'sihha',label:'وحدة الصحة والسلامة',x:10,y:462,w:120,lvl:4},
-    {id:'iyada',label:'العيادة الطبية',x:140,y:462,w:90,lvl:4},
-    {id:'attisal',label:'وحدة الاتصالات الإدارية',x:240,y:420,w:150,lvl:4},
-    {id:'mwzf',label:'شؤون الموظفين',x:260,y:462,w:110,lvl:4},
-    {id:'mhasba',label:'المحاسبة',x:390,y:390,w:90,lvl:4},
-    {id:'mstoda',label:'أمانة المستودع',x:390,y:430,w:90,lvl:4},
-    {id:'sandoq',label:'أمانة الصندوق',x:390,y:470,w:90,lvl:4},
-    {id:'irshad',label:'وحدة الخدمات الإرشادية',x:500,y:400,w:155,lvl:4},
-    {id:'ansht',label:'وحدة الأنشطة',x:500,y:440,w:110,lvl:4},
-    {id:'taawn',label:'وحدة التدريب التعاوني',x:500,y:480,w:150,lvl:4},
-  ];
-  const edges=[
-    ['council','sec','h'],['council','dean'],
-    ['dean','sekr','hr'],['dean','raqaba','hr'],
-    ['sekr','comm'],['sekr','tansiq'],
-    ['raqaba','ittisal'],['raqaba','taqnia'],
-    ['dean','khidmat'],['dean','joda'],['dean','mutadr'],['dean','mdrib'],
-    ['khidmat','kh_am'],['khidmat','kh_id'],['khidmat','kh_mal'],
-    ['mutadr','mt_qab'],
-    ['mdrib','md_aqsam'],['mdrib','md_lms'],
-    ['kh_am','amn'],['kh_am','siana'],['kh_am','sihha'],['kh_am','iyada'],
-    ['kh_id','attisal'],['kh_id','mwzf'],
-    ['kh_mal','mhasba'],['kh_mal','mstoda'],['kh_mal','sandoq'],
-    ['mt_qab','irshad'],['mt_qab','ansht'],['mt_qab','taawn'],
-  ];
-  const byId={};nodes.forEach(n=>byId[n.id]=n);
-  let svg='<svg width="100%" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" style="font-family:CairoOld, Cairo, Arial, sans-serif;direction:rtl">';
-  edges.forEach(([f,t,tp])=>{
-    const a=byId[f],b=byId[t];if(!a||!b)return;
-    const ax=a.x+a.w/2,ay=a.y+RH,bx=b.x+b.w/2,by=b.y;
-    if(tp==='h'){svg+=`<line x1="${ax}" y1="${a.y+RH/2}" x2="${b.x}" y2="${b.y+RH/2}" stroke="${S}" stroke-width="1" fill="none"/>`;}
-    else{const my=ay+(by-ay)/2;svg+=`<path d="M${ax} ${ay} L${ax} ${my} L${bx} ${my} L${bx} ${by}" stroke="${S}" stroke-width="1" fill="none"/>`;}
-  });
-  nodes.forEach(n=>{
-    const fill=n.lvl===0?C:n.lvl===1?L:n.lvl===2?'#005B85':'#EAF5FA';
-    const tc=n.lvl<=2?'#fff':TC;
-    const bdr=n.lvl<=2?'none':S;
-    const words=n.label.split(' ');let lines=[],ln='';
-    words.forEach(w=>{const t=ln?ln+' '+w:w;if(t.length*6.5>n.w-8&&ln){lines.push(ln);ln=w;}else ln=t;});
-    if(ln)lines.push(ln);
-    const rh=lines.length>1?RH+(lines.length-1)*14:RH;
-    svg+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${rh}" rx="${RX}" fill="${fill}" stroke="${bdr}" stroke-width="0.5"/>`;
-    if(lines.length===1){svg+=`<text x="${n.x+n.w/2}" y="${n.y+rh/2}" text-anchor="middle" dominant-baseline="central" fill="${tc}" font-size="10.5" font-weight="${n.lvl<=2?600:500}">${n.label}</text>`;}
-    else{lines.forEach((l,i)=>{svg+=`<text x="${n.x+n.w/2}" y="${n.y+9+i*14}" text-anchor="middle" dominant-baseline="central" fill="${tc}" font-size="10" font-weight="${n.lvl<=2?600:500}">${l}</text>`;});}
-  });
-  svg+='</svg>';
-  const el=document.getElementById('org-chart');
-  if(el)el.innerHTML=svg;
-})();
-
-</script>
-<script>
-
-function openOrg(id){
-  const overlay = document.getElementById('org-overlay');
-  const modal = document.getElementById(id);
-  if(overlay) overlay.style.display='block';
-  document.querySelectorAll('.org-modal').forEach(m=>m.style.display='none');
-  if(modal) modal.style.display='flex';
-}
-function closeOrg(){
-  const overlay = document.getElementById('org-overlay');
-  if(overlay) overlay.style.display='none';
-  document.querySelectorAll('.org-modal').forEach(m=>m.style.display='none');
-}
-</script>
+<!-- [CLEANUP] أُزيل مولّد مخطط SVG القديم: العنصر #org-chart لم يعد موجودًا (الهيكل التنظيمي يُبنى في oc-new-script) -->
+<!-- [CLEANUP] أُزيلت openOrg/closeOrg القديمة: لا يوجد #org-overlay ولا .org-modal في الصفحة -->
 <!-- Footer moved to end of body -->
 
 <!-- مودال مجلد المشاركة -->
-<div id="share-overlay" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center">
+<div id="share-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center">
 <div style="background:#fff;border-radius:10px;padding:28px;max-width:420px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);font-family: CairoOld, Cairo, Arial, sans-serif">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
 <div style="font-size:16px;font-weight:600;color:#005B85">مجلد المشاركة</div>
-<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="document.getElementById('share-overlay').style.display='none'"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
+<button type="button" class="unified-round-close" aria-label="إغلاق" onclick="closeDialog('share-overlay')"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-icon="tabler-x" data-ink style="--icon-ink:#FFFFFF"><path style="fill:none!important;stroke:currentColor!important" d="M18 6l-12 12"/><path style="fill:none!important;stroke:currentColor!important" d="M6 6l12 12"/></svg></button>
 </div>
 <div style="background:#FFFFFF;border:1px solid rgba(30, 83, 116,.18);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:13px;color:#1B2F3A;line-height:2">
       للوصول إلى ملفات المشاركة، تأكد أنك متصل بشبكة الكلية الداخلية.<br/>
@@ -3291,63 +3299,46 @@ function closeOrg(){
     </div>
 <div style="background:#005B85;background-repeat:no-repeat;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
 <code style="color:#fff;font-size:14px;font-family:CairoOld, Cairo, Arial, sans-serif;direction:ltr">\\172.17.20.19</code>
-<button onclick="navigator.clipboard.writeText('\\\\172.17.20.19');this.textContent='✓ تم';setTimeout(()=&gt;{this.textContent='نسخ'},2000)" style="background:#005B85;background-repeat:no-repeat;border:none;color:#fff;font-size:12px;padding:6px 14px;border-radius:10px;cursor:pointer;white-space:nowrap">نسخ</button>
+<button type="button" aria-label="نسخ عنوان مجلد المشاركة" onclick="copyText('\\\\172.17.20.19', this)" style="background:#005B85;background-repeat:no-repeat;border:none;color:#fff;font-size:12px;padding:6px 14px;border-radius:10px;cursor:pointer;white-space:nowrap">نسخ</button>
 </div>
 </div>
 </div>
-<script id="final-latin-digits-guard">
-document.addEventListener('DOMContentLoaded', function(){
-  const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-  function fixNode(node){
-    if(node.nodeType === 3){
-      node.nodeValue = node.nodeValue.replace(/[٠-٩۰-۹]/g, d => map[d] || d);
-    }else if(node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE'){
-      node.childNodes.forEach(fixNode);
-    }
-  }
-  fixNode(document.body);
-});
-</script><script id="latin-digits-final-guard">
-document.addEventListener('DOMContentLoaded', function(){
-  const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-  function fix(node){
-    if(node.nodeType === 3){
-      node.nodeValue = node.nodeValue.replace(/[٠-٩۰-۹]/g, d => map[d] || d);
-    } else if(node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE'){
-      node.childNodes.forEach(fix);
-    }
-  }
-  if(document.body) fix(document.body);
-});
-</script><script id="site-utility-tools">
-window.siteTools = (function(){
-  let scale = Number(localStorage.getItem('site-font-scale') || '1');
+<!-- [CLEANUP] أُزيل سكربتا final-latin-digits-guard و latin-digits-final-guard: نسختان مطابقتان لمحوّل الأرقام الموجود في abdullah-final-runtime --><script id="site-utility-tools">
+window.siteTools = (() => {
+  /* localStorage قد يكون محجوبًا (وضع التصفح الخاص/إعدادات الخصوصية) فيرمي استثناءً يوقف الأدوات كلها */
+  const store = {
+    get(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } },
+    set(key, value){ try{ localStorage.setItem(key, value); }catch(e){} }
+  };
+  const FONT_MIN = .9, FONT_MAX = 1.25, FONT_STEP = .05;
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
-  function clamp(v, min, max){
-    return Math.min(max, Math.max(min, v));
-  }
+  let scale = Number(store.get('site-font-scale')) || 1;
 
   function applyFont(){
-    scale = clamp(scale, .9, 1.25);
+    scale = clamp(scale, FONT_MIN, FONT_MAX);
     document.documentElement.style.setProperty('--ui-scale', String(scale));
-    localStorage.setItem('site-font-scale', String(scale));
+    store.set('site-font-scale', String(scale));
   }
 
+  let toastTimer;
   function toast(message){
     let el = document.querySelector('.site-toast');
     if(!el){
       el = document.createElement('div');
       el.className = 'site-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
       document.body.appendChild(el);
     }
     el.textContent = message;
     el.classList.add('show');
-    clearTimeout(window.__siteToastTimer);
-    window.__siteToastTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
   }
 
   function changeFont(step){
-    scale = clamp(scale + (step * .05), .9, 1.25);
+    scale = clamp(scale + step * FONT_STEP, FONT_MIN, FONT_MAX);
     applyFont();
     toast(step > 0 ? 'تم تكبير النص' : 'تم تصغير النص');
   }
@@ -3358,57 +3349,58 @@ window.siteTools = (function(){
     toast('تمت استعادة حجم النص');
   }
 
-  function toggleGray(){
-    document.body.classList.toggle('site-grayscale');
-    localStorage.setItem('site-grayscale', document.body.classList.contains('site-grayscale') ? '1' : '0');
-    toast(document.body.classList.contains('site-grayscale') ? 'تم تفعيل اللون الرمادي' : 'تم إلغاء اللون الرمادي');
+  /* مفاتيح التبديل (رمادي/تباين): حالة واحدة تُحدَّث في الصنف والتخزين و aria-pressed معًا */
+  const TOGGLES = {
+    gray:     { className: 'site-grayscale',     key: 'site-grayscale', on: 'تم تفعيل اللون الرمادي',  off: 'تم إلغاء اللون الرمادي' },
+    contrast: { className: 'site-high-contrast', key: 'site-contrast',  on: 'تم تفعيل التباين العالي', off: 'تم إلغاء التباين العالي' }
+  };
+  function syncPressed(name){
+    const active = document.body.classList.contains(TOGGLES[name].className);
+    document.querySelectorAll(`[data-tool="${name}"]`)
+      .forEach(btn => btn.setAttribute('aria-pressed', String(active)));
+    return active;
   }
-
-  function toggleContrast(){
-    document.body.classList.toggle('site-high-contrast');
-    localStorage.setItem('site-contrast', document.body.classList.contains('site-high-contrast') ? '1' : '0');
-    toast(document.body.classList.contains('site-high-contrast') ? 'تم تفعيل التباين العالي' : 'تم إلغاء التباين العالي');
+  function toggle(name){
+    const { className, key, on, off } = TOGGLES[name];
+    document.body.classList.toggle(className);
+    const active = syncPressed(name);
+    store.set(key, active ? '1' : '0');
+    toast(active ? on : off);
   }
+  const toggleGray = () => toggle('gray');
+  const toggleContrast = () => toggle('contrast');
 
   async function sharePage(){
     const url = location.href;
-    const data = {title: document.title, text: document.title, url: url};
+    const data = { title: document.title, text: document.title, url };
     try{
       if(navigator.share){ await navigator.share(data); return; }
     }catch(e){
-      if(e && e.name === 'AbortError') return; // ألغى المستخدم المشاركة
+      if(e?.name === 'AbortError') return; // ألغى المستخدم المشاركة
     }
     try{
-      if(navigator.clipboard && navigator.clipboard.writeText){
+      if(navigator.clipboard?.writeText){
         await navigator.clipboard.writeText(url);
         toast('تم نسخ رابط الصفحة');
         return;
       }
     }catch(e){}
     try{
-      const ta=document.createElement('textarea');
-      ta.value=url; ta.setAttribute('readonly','');
-      ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      Object.assign(ta.style, { position: 'fixed', top: '-1000px', opacity: '0' });
       document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); document.body.removeChild(ta);
+      document.execCommand('copy'); ta.remove();
       toast('تم نسخ رابط الصفحة');
     }catch(e){ toast('انسخ الرابط من شريط المتصفح'); }
   }
 
   function init(){
     applyFont();
-    if(localStorage.getItem('site-grayscale') === '1') document.body.classList.add('site-grayscale');
-    if(localStorage.getItem('site-contrast') === '1') document.body.classList.add('site-high-contrast');
-
-    const digitMap = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-    function fixDigits(node){
-      if(node.nodeType === 3){
-        node.nodeValue = node.nodeValue.replace(/[٠-٩۰-۹]/g, d => digitMap[d] || d);
-      }else if(node.nodeType === 1 && !['SCRIPT','STYLE','TEXTAREA'].includes(node.tagName)){
-        node.childNodes.forEach(fixDigits);
-      }
-    }
-    if(document.body) fixDigits(document.body);
+    Object.entries(TOGGLES).forEach(([name, { className, key }]) => {
+      if(store.get(key) === '1') document.body.classList.add(className);
+      syncPressed(name);
+    });
   }
 
   if(document.readyState === 'loading'){
@@ -3417,7 +3409,7 @@ window.siteTools = (function(){
     init();
   }
 
-  return {changeFont, resetFont, toggleGray, toggleContrast, sharePage};
+  return { changeFont, resetFont, toggleGray, toggleContrast, sharePage };
 })();
 </script><script id="final-site-cleanup-script">
 document.addEventListener('DOMContentLoaded', function(){
@@ -3427,16 +3419,6 @@ document.addEventListener('DOMContentLoaded', function(){
     span.textContent = a.textContent.trim() || '0163972804';
     a.replaceWith(span);
   });
-
-  const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-  function fixDigits(node){
-    if(node.nodeType === 3){
-      node.nodeValue = node.nodeValue.replace(/[٠-٩۰-۹]/g, d => map[d] || d);
-    }else if(node.nodeType === 1 && !['SCRIPT','STYLE','TEXTAREA'].includes(node.tagName)){
-      node.childNodes.forEach(fixDigits);
-    }
-  }
-  if(document.body) fixDigits(document.body);
 });
 </script><style id="rebuilt-header-final-css">
 /* ==========================================================
@@ -3490,24 +3472,12 @@ html,body,body *{
   color:#1B2F3A !important;
   white-space:nowrap;
 }
-.top-time{
-  min-width:92px;
-  text-align:right;
-}
-.top-sep{
-  color:#B8D9E6 !important;
-}
 .top-email{
   display:inline-flex;
   align-items:center;
   gap:6px;
   direction:ltr;
   unicode-bidi:isolate;
-}
-.top-email svg,
-.top-email svg *{
-  fill:none !important;
-  stroke:#1B2F3A !important;
 }
 .top-phone-text{
   direction:ltr;
@@ -4234,10 +4204,6 @@ html, body{
   flex-wrap:wrap !important;
   font-size:13px !important;
 }
-.top-sep{
-  color:var(--c-border) !important;
-  margin:0 4px !important;
-}
 .top-phone-text{
   color:var(--c-brand-text) !important;
   direction:ltr !important;
@@ -4267,7 +4233,6 @@ html, body{
   display:inline-flex !important;
   align-items:center !important;
   white-space:nowrap !important;
-  margin-right:6px !important;
   transition:background .15s ease !important;
 }
 .top-info a[href*="tvtc.gov.sa"]:hover,
@@ -4973,27 +4938,36 @@ button[onclick*="nextSlide"] {
     ['ذي القعدة','ذو القعدة'],['ذي الحجة','ذو الحجة']
   ];
 
+  /* تُبنى التعابير مرة واحدة بدل إنشاء ~45 RegExp لكل عقدة نصية في كل استدعاء */
+  var MONTH_RULES = MONTH_REPLACEMENTS.map(function(pair){
+    return [new RegExp('\\b' + pair[0] + '\\b', 'g'), pair[1]];
+  });
+
   function fixText(text){
     if(!text) return text;
     // أرقام لاتينية
     text = text.replace(DIGIT_RE, function(d){ return DIGIT_MAP[d] || d; });
     // أسماء الأشهر
-    for(var i=0;i<MONTH_REPLACEMENTS.length;i++){
-      var pair = MONTH_REPLACEMENTS[i];
-      text = text.replace(new RegExp('\\b'+pair[0]+'\\b','g'), pair[1]);
+    for(var i=0;i<MONTH_RULES.length;i++){
+      text = text.replace(MONTH_RULES[i][0], MONTH_RULES[i][1]);
     }
     return text;
+  }
+
+  var SKIP_TAGS = {SCRIPT:1, STYLE:1, CODE:1, TEXTAREA:1};
+
+  function fixTextNode(node){
+    var orig = node.nodeValue;
+    var fixed = fixText(orig);
+    if(fixed !== orig) node.nodeValue = fixed;
   }
 
   function walk(node){
     if(!node) return;
     if(node.nodeType === 3){
-      var orig = node.nodeValue;
-      var fixed = fixText(orig);
-      if(fixed !== orig) node.nodeValue = fixed;
+      fixTextNode(node);
     } else if(node.nodeType === 1){
-      var tag = node.tagName;
-      if(tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE') return;
+      if(SKIP_TAGS[node.tagName]) return;
       // لا تعدّل سمات قد تكون base64 أو روابط
       for(var i=0;i<node.childNodes.length;i++) walk(node.childNodes[i]);
     }
@@ -5003,36 +4977,35 @@ button[onclick*="nextSlide"] {
     if(document.body) walk(document.body);
   }
 
-  // === 3) دعم لوحة المفاتيح للمودالات ===
-  function bindEsc(){
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' || e.keyCode === 27){
-        // إغلاق مودال الهيكل التنظيمي إن وُجد
-        if(typeof closeOrg === 'function') closeOrg();
-        // إغلاق مودال الرؤية
-        var vm = document.getElementById('vision-modal');
-        if(vm && vm.style.display !== 'none'){ vm.style.display = 'none'; }
-        // إغلاق مودال سياسة الخصوصية
-        var pm = document.getElementById('privacy-modal');
-        if(pm && pm.style.display !== 'none'){ pm.style.display = 'none'; }
-        // إغلاق مودال دعم فني للمؤسسة
-        var sup = document.getElementById('support-modal');
-        if(sup && sup.style.display !== 'none'){ sup.style.display = 'none'; }
-        // إغلاق مودال المشاركة
-        var sm = document.getElementById('share-overlay');
-        if(sm && sm.style.display !== 'none'){ sm.style.display = 'none'; }
-      }
-    });
+  /* معالجة العقد المتغيّرة فقط — كان المراقب السابق يعيد فحص الصفحة كاملة
+     مع كل تغيير (أي كل ثانية بسبب الساعة)، إضافة إلى مراقب مكرر في السكربت الرئيسي. */
+  function insideSkipped(node){
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    for(; el && el !== document.body; el = el.parentElement){
+      if(SKIP_TAGS[el.tagName]) return true;
+    }
+    return false;
   }
+  function handleMutations(records){
+    for(var r=0;r<records.length;r++){
+      var rec = records[r];
+      if(rec.type === 'characterData'){
+        if(!insideSkipped(rec.target)) fixTextNode(rec.target);
+      } else {
+        for(var n=0;n<rec.addedNodes.length;n++){
+          var added = rec.addedNodes[n];
+          if(!insideSkipped(added)) walk(added);
+        }
+      }
+    }
+  }
+
+  // === 3) دعم لوحة المفاتيح للمودالات ===
+  // Escape للنوافذ (الرؤية/الخصوصية/الدعم/المشاركة) أصبح ضمن مدير النوافذ في سكربت a11y-enhancements.
 
   // === 4) تشغيل التحسينات ===
   function boot(){
     runFixes();
-    bindEsc();
-    // إعادة المحاولة لالتقاط أي محتوى يُحقن لاحقاً
-    setTimeout(runFixes, 400);
-    setTimeout(runFixes, 1200);
-    setTimeout(runFixes, 3000);
   }
 
   if(document.readyState === 'loading'){
@@ -5044,14 +5017,12 @@ button[onclick*="nextSlide"] {
   // مراقب لأي إضافات DOM لاحقة (للوقت/التاريخ المتجدد)
   if(typeof MutationObserver !== 'undefined'){
     try{
-      var mo = new MutationObserver(function(){ runFixes(); });
-      if(document.body){
+      var mo = new MutationObserver(handleMutations);
+      var observeBody = function(){
         mo.observe(document.body, {childList:true, subtree:true, characterData:true});
-      } else {
-        document.addEventListener('DOMContentLoaded', function(){
-          mo.observe(document.body, {childList:true, subtree:true, characterData:true});
-        });
-      }
+      };
+      if(document.body){ observeBody(); }
+      else { document.addEventListener('DOMContentLoaded', observeBody); }
     }catch(e){}
   }
 })();
@@ -5298,9 +5269,8 @@ button[onclick*="nextSlide"] {
   border:none !important;
   box-shadow:0 4px 12px rgba(30, 83, 116,.18) !important;
 }
-.org-modal-body div[style*="background:#005B85;background-repeat:no-repeat"] * {
-  color:#FFFFFF !important;
-}
+/* [PERF] أُزيلت قاعدة ".org-modal-body div[style*=...] *": محدّد سمة style متبوع بـ * يجعل أي تغيير
+   في style المضمّن (مثل body.style.overflow عند فتح نافذة) يعيد حساب أنماط الصفحة كاملة. العنصر لم يعد موجودًا. */
 
 /* عناصر القائمة داخل المودال */
 
@@ -5319,41 +5289,7 @@ button[onclick*="nextSlide"] {
 
 </style>
 
-<script id="fix-v3-orgmodal-js">
-(function(){
-  // Override openOrg to add smooth body scroll lock
-  var _origOpen = window.openOrg;
-  window.openOrg = function(id){
-    if(_origOpen) _origOpen(id);
-    document.body.style.overflow = 'hidden';
-    // Force overlay to use flex for centering
-    var overlay = document.getElementById('org-overlay');
-    if(overlay && overlay.style.display !== 'none'){
-      // overlay is block, that's fine
-    }
-    var modal = document.getElementById(id);
-    if(modal){
-      modal.style.display = 'flex';
-      // Focus the close button for keyboard users
-      var closeBtn = modal.querySelector('.org-modal-close');
-      if(closeBtn) setTimeout(function(){ closeBtn.focus(); }, 100);
-    }
-  };
-  
-  var _origClose = window.closeOrg;
-  window.closeOrg = function(){
-    if(_origClose) _origClose();
-    document.body.style.overflow = '';
-  };
-  
-  // Close on clicking outside the card
-  document.addEventListener('click', function(e){
-    if(e.target && e.target.classList && e.target.classList.contains('org-modal')){
-      closeOrg();
-    }
-  });
-})();
-</script>
+<!-- [CLEANUP] أُزيل fix-v3-orgmodal-js: كان يغلّف openOrg القديمة غير المستخدمة -->
 <!-- ============================================================ -->
 <!-- الإصلاح النهائي المضمون: شريط علوي + مودال هيكل تنظيمي       -->
 <!-- ============================================================ -->
@@ -5466,73 +5402,7 @@ div.org-modal .org-modal-body{
 
 </style>
 
-<script id="final-fix-js-enforcer">
-(function(){
-  'use strict';
-
-  function forceToolbarWhite(){
-    // Disabled — header is now styled by a CSS-only light fix at end of file.
-    // This function intentionally left as a no-op to keep the
-    // org-modal blur/openOrg/closeOrg logic below working.
-    return;
-  }
-
-  function forceOrgOverlayBlur(){
-    var overlay = document.getElementById('org-overlay');
-    if(overlay){
-      overlay.style.setProperty('background', 'rgba(2, 46, 67,0.28)', 'important');
-      overlay.style.setProperty('backdrop-filter', 'blur(18px) saturate(140%)', 'important');
-      overlay.style.setProperty('-webkit-backdrop-filter', 'blur(18px) saturate(140%)', 'important');
-      overlay.style.setProperty('z-index', '9998', 'important');
-    }
-
-    // Force modal cards to glass effect
-    document.querySelectorAll('.org-modal-card').forEach(function(card){
-      card.style.setProperty('background', 'rgba(255,255,255,0.88)', 'important');
-      card.style.setProperty('backdrop-filter', 'blur(22px) saturate(160%)', 'important');
-      card.style.setProperty('-webkit-backdrop-filter', 'blur(22px) saturate(160%)', 'important');
-      card.style.setProperty('border', '1px solid rgba(255,255,255,0.50)', 'important');
-      card.style.setProperty('border-radius', '10px', 'important');
-      card.style.setProperty('box-shadow', 'none', 'important');
-    });
-
-    document.querySelectorAll('.org-modal-body').forEach(function(body){
-      body.style.setProperty('background', 'rgba(255,255,255,0.55)', 'important');
-      body.style.setProperty('backdrop-filter', 'blur(14px)', 'important');
-      body.style.setProperty('-webkit-backdrop-filter', 'blur(14px)', 'important');
-    });
-  }
-
-  function runAll(){
-    forceToolbarWhite();
-    forceOrgOverlayBlur();
-  }
-
-  // Run immediately and on multiple timers to catch late renders
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', runAll);
-  } else {
-    runAll();
-  }
-  window.addEventListener('load', runAll);
-  setTimeout(runAll, 100);
-  setTimeout(runAll, 500);
-  setTimeout(runAll, 1500);
-
-  // Also re-apply when org modal opens
-  var _prevOpen = window.openOrg;
-  window.openOrg = function(id){
-    if(_prevOpen) _prevOpen(id);
-    document.body.style.overflow = 'hidden';
-    setTimeout(forceOrgOverlayBlur, 50);
-  };
-  var _prevClose = window.closeOrg;
-  window.closeOrg = function(){
-    if(_prevClose) _prevClose();
-    document.body.style.overflow = '';
-  };
-})();
-</script>
+<!-- [CLEANUP] أُزيل final-fix-js-enforcer: كان يعيد تنسيق عناصر .org-modal غير الموجودة 5 مرات عند التحميل -->
 <!-- ============================================================ -->
 <!-- نهاية الإصلاح النهائي المضمون                                  -->
 <!-- ============================================================ -->
@@ -5561,11 +5431,9 @@ div.org-modal .org-modal-body{
 .top-datetime #ksa-time,
 .top-datetime #ksa-date-m,
 .top-datetime #ksa-date-h,
-.top-datetime .top-sep,
 .top-contact .top-email,
 .top-contact .top-email *,
 .top-contact .top-phone-text,
-.top-contact .top-sep,
 .top-contact span,
 .rebuilt-top-info span,
 .rebuilt-top-info div{
@@ -5577,8 +5445,32 @@ div.org-modal .org-modal-body{
 .top-contact{
   display:flex !important;
   align-items:center !important;
-  gap:8px 12px !important;
-  flex-wrap:wrap !important;
+  gap:0 !important;
+  flex-wrap:nowrap !important;
+}
+/* الفواصل: خط CSS رفيع بدل «|» — يُرسم فقط بين عنصرين متجاورين (* + *) فلا يظهر فاصل منفرد في بداية سطر أو نهايته.
+   المسافة 14px على جانبي كل فاصل، والفاصل بطول 14px وسماكة 1px في المنتصف العمودي تمامًا. */
+.top-datetime > *,
+.top-contact > *{
+  position:relative;
+  display:inline-flex !important;
+  align-items:center !important;
+}
+.top-datetime > * + *,
+.top-contact > * + *{
+  margin-inline-start:29px !important;
+}
+.top-datetime > * + *::before,
+.top-contact > * + *::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:-15px;
+  top:50%;
+  width:1px;
+  height:14px;
+  translate:0 -50%;
+  background:rgba(0, 91, 133, .25);
+  pointer-events:none;
 }
 .top-site-link{
   font-size:14px !important;
@@ -5658,9 +5550,11 @@ div.org-modal .org-modal-body{
   width:18px !important;
   height:18px !important;
 }
-.top-email .site-icon{
-  width:16px !important;
-  height:16px !important;
+.top-email .site-icon,
+.top-phone-text .site-icon{
+  width:18px !important;
+  height:18px !important;
+  flex:0 0 auto !important;
   color:#005B85 !important;
 }
 .svc-icon,
@@ -5668,8 +5562,7 @@ div.org-modal .org-modal-body{
   color:#005B85 !important;
 }
 .svc-icon .site-icon *,
-.r-icon .site-icon *,
-.top-email .site-icon *{
+.r-icon .site-icon *{
   fill:none !important;
   stroke:currentColor !important;
   stroke-width:2 !important;
@@ -5714,9 +5607,9 @@ div.org-modal .org-modal-body{
   font-variant-numeric:lining-nums !important;
   font-feature-settings:"lnum" 1 !important;
 }
-.top-contact{gap:10px !important; direction:ltr !important;}
+.top-contact{direction:ltr !important;}
 .top-email{gap:6px !important; direction:ltr !important; unicode-bidi:isolate !important; display:inline-flex !important;}
-.top-phone-text{direction:ltr !important; unicode-bidi:isolate !important; text-decoration:none !important; cursor:default !important; pointer-events:none !important; display:inline-flex !important;}
+.top-phone-text{direction:ltr !important; unicode-bidi:isolate !important; text-decoration:none !important; cursor:default !important; pointer-events:none !important; display:inline-flex !important; align-items:center !important; gap:6px !important;}
 </style>
 
 
@@ -6691,7 +6584,7 @@ html body .site-header-stack:not(#_h1):not(#_h2):not(#_h3) > nav .nav-inner{
    للاسترجاع: احذف هذه الطبقة فقط.
    ==================================================================== */
 html body:not(#_w1),
-html body:not(#_w1) :not(svg):not(svg *):not(#_w2):not(#_w3),
+html body:not(#_w1) :not(svg):not(path):not(#_w2):not(#_w3),
 html body:not(#_w1) input:not(#_w2):not(#_w3),
 html body:not(#_w1) button:not(#_w2):not(#_w3),
 html body:not(#_w1) textarea:not(#_w2):not(#_w3),
@@ -6873,7 +6766,7 @@ html body:not(#_k1):not(#_k2):not(#_k3):not(#_k4):not(#_k5) .rayat-band.cards-gr
 </style>
 <style id="final-search-overlay">
 /* ====================================================================
-   البحث في الهيدر: أيقونة فقط (#1FBBB4 بلا خلفية دائمة، دائرة بيضاء عند hover).
+   البحث في الهيدر: زرّان دائريان بخلفية #1FBBB4، و#005B85 عند hover.
    الضغط عليها يفتح نفس واجهة البحث الحالية (.dual-search-wrap: بحث الموقع + بحث التحويلات)
    كنافذة عائمة بيضاء أعلى الصفحة فوق طبقة تعتيم — بلا تحريك لمحتوى الصفحة.
    الإغلاق: زر X، الضغط خارج النافذة، أو Esc.
@@ -6936,6 +6829,19 @@ html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open 
   display:block !important;
   position:relative !important;
   width:100% !important;
+}
+/* زرّان مستقلان: «بحث في الموقع» و«بحث التحويلات» يفتحان نفس النافذة، ويظهر حقل الوضع المختار فقط */
+html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap[data-search-mode="site"] .header-phone-search,
+html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap[data-search-mode="phone"] .header-search{
+  display:none !important;
+}
+/* في وضع التحويلات يصبح حقلها هو الحقل الرئيسي: نفس ارتفاع حقل بحث الموقع (56px) وأيقوناته في منتصفه */
+html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap[data-search-mode="phone"] #phone-search{
+  height:56px !important;
+}
+html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap[data-search-mode="phone"] .header-phone-search .phone-search-icon,
+html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap[data-search-mode="phone"] .header-phone-search .phone-search-icon-search{
+  top:28px !important;
 }
 html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap #search-input,
 html body:not(#_q1):not(#_q2):not(#_q3):not(#_q4):not(#_q5).search-overlay-open .dual-search-wrap #phone-search{
@@ -8239,7 +8145,7 @@ html body .oc-modal::after{
 
 /* تحويل النصوص إلى Regular */
 html body,
-html body *:not(svg):not(svg *){
+html body *:not(svg):not(path){
   font-weight:600 !important;
 }
 
@@ -8267,7 +8173,7 @@ html body .oc-group-head{
 </style>
 <style id="final-semi-bold-bold-only-typography">
 html body,
-html body *:not(svg):not(svg *){
+html body *:not(svg):not(path){
   font-weight:600 !important;
 }
 /* ملاحظة: ‎:not(.__tw)‎ لا يستثني أي عنصر حقيقي (لا وجود لهذا الصنف) — يُستخدم فقط
@@ -8350,7 +8256,7 @@ html body b:not(.__tw){
    فرض عائلة الخط الموحّدة (CairoOld — المعرّفة في assets/css/cairo-v2.css) على كامل الموقع.
    - لم تُمسّ الأوزان ولا الألوان ولا الأحجام؛ تغيير عائلة الخط فقط.
    ==================================================================== */
-html body *:not(svg):not(svg *),
+html body *:not(svg):not(path),
 html body code, html body kbd, html body samp, html body pre,
 html body input, html body button, html body select, html body textarea, html body optgroup, html body option{
   font-family:CairoOld, Cairo, Arial, sans-serif !important;
@@ -8691,7 +8597,6 @@ html body .top-info.rebuilt-top-info{
 }
 html body .top-info.rebuilt-top-info,
 html body .top-info.rebuilt-top-info *{ color:#ffffff !important; }
-html body .top-info .top-sep{ color:rgba(255,255,255,.6) !important; }
 html body .top-info .top-site-link{
   color:#ffffff !important;
   background:transparent !important;
@@ -9671,7 +9576,7 @@ html body .hero-cd-head{
 /* ====================================================================
    (كان هنا ملف Cairo-Bold مضمّن base64 — حُذف؛ الخط الآن من assets/fonts/cairo/ عبر assets/css/cairo-v2.css.)
    ==================================================================== */
-html body, html body *:not(svg):not(svg *),
+html body, html body *:not(svg):not(path),
 html body input, html body button, html body select, html body textarea,
 html body optgroup, html body option,
 html body ::placeholder{
@@ -9892,10 +9797,6 @@ html body .site-header-stack .top-info.rebuilt-top-info:not(.__inv) .top-phone-t
   color:#005B85 !important;
   -webkit-text-fill-color:#005B85 !important;
 }
-html body .site-header-stack .top-info.rebuilt-top-info:not(.__inv) .top-sep{
-  color:rgba(0,91,133,.6) !important;
-  -webkit-text-fill-color:rgba(0,91,133,.6) !important;
-}
 html body .site-header-stack .top-info.rebuilt-top-info:not(.__inv) svg,
 html body .site-header-stack .top-info.rebuilt-top-info:not(.__inv) .icon-email{
   color:#005B85 !important;
@@ -10109,34 +10010,35 @@ html body:not(#__ns1):not(#__ns2){
 </style>
 
 <style id="final-font-weights">
+/* [PERF] :not(svg *) استُبدل بـ :not(path) في كل طبقات الخط (نفس الخصوصية 0,0,1): النفي المركّب كان يجعل أي تغيير لصنف على body يعيد حساب ~900 عنصر (~300ms على جوال متوسط) عند فتح البحث والنوافذ. القواعد تضبط الخط فقط فلا أثر بصري على أيقونات SVG. */
 /* أوزان الخط فقط (600 أساسي / 700 للعناوين والبارز). العائلة وملفات الخط: assets/css/cairo-v2.css (CairoOld).
    !important ضروري هنا لأن طبقات قديمة تفرض font-weight:600 !important على كل العناصر. */
 /* النصوص العادية → 600 (لا يوجد ملف Regular ولا وزن 400؛ الأساس SemiBold) */
 html body:not(#__cf),
-html body *:not(svg):not(svg *):not(#__cf){
+html body *:not(svg):not(path):not(#__cf){
   font-weight:600 !important;
   font-synthesis:none;
 }
 
 /* القوائم الرئيسية والتنقل + القوائم المنسدلة → 600 */
 html body nav:not(#__cf):not(#__cf2),
-html body nav *:not(svg):not(svg *):not(#__cf):not(#__cf2),
+html body nav *:not(svg):not(path):not(#__cf):not(#__cf2),
 html body .nav-btn:not(#__cf):not(#__cf2),
 html body .dropdown:not(#__cf):not(#__cf2),
-html body .dropdown *:not(svg):not(svg *):not(#__cf):not(#__cf2),
+html body .dropdown *:not(svg):not(path):not(#__cf):not(#__cf2),
 html body .dd-item:not(#__cf):not(#__cf2){
   font-weight:600 !important;
 }
 
 /* الأزرار → 600 */
 html body button:not(#__cf):not(#__cf2),
-html body button *:not(svg):not(svg *):not(#__cf):not(#__cf2),
+html body button *:not(svg):not(path):not(#__cf):not(#__cf2),
 html body input[type="button"]:not(#__cf):not(#__cf2),
 html body input[type="submit"]:not(#__cf):not(#__cf2),
 html body input[type="reset"]:not(#__cf):not(#__cf2),
 html body [role="button"]:not(#__cf):not(#__cf2),
-html body [class*="-btn"]:not(svg):not(svg *):not(#__cf):not(#__cf2),
-html body [class*="-btn"] *:not(svg):not(svg *):not(#__cf):not(#__cf2),
+html body [class*="-btn"]:not(svg):not(path):not(#__cf):not(#__cf2),
+html body :is(.nav-btn, .portal-action-btn, .cal-nav-btn, .calendar-add-btn, .etec-open-btn, .hero-employee-portal-btn, .news-nav-btn, .credit-btn-label, .top-btn-visible) *:not(svg):not(path):not(#__cf):not(#__cf2), /* [PERF] كان [class*="-btn"] * — أي تغيير لصنف على أي عنصر كان يعيد حساب شجرته كاملة */
 html body .btn:not(#__cf):not(#__cf2) {
   font-weight:600 !important;
 }
@@ -10666,16 +10568,34 @@ html body .national-gallery .conveyor-item img{
   var nav = document.querySelector('nav');
   var btn = document.getElementById('mobile-nav-toggle');
   if(nav && btn){
+    var inner = document.getElementById('main-nav-menu');
+    var isOpen = function(){ return nav.classList.contains('mobile-nav-open') && !nav.hasAttribute('data-closing'); };
+    /* فتح/إغلاق بحركة قصيرة (translate + opacity) عبر window.Motion؛ على سطح المكتب يبقى فوريًا */
     var setOpen = function(o){
-      nav.classList.toggle('mobile-nav-open', o);
       btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if(o){
+        nav.removeAttribute('data-closing');
+        nav.classList.add('mobile-nav-open');
+        if(window.Motion && inner) window.Motion.enter(inner, { y: -8, duration: 220 });
+        return;
+      }
+      if(!nav.classList.contains('mobile-nav-open')) return;
+      var finish = function(){
+        nav.removeAttribute('data-closing');
+        nav.classList.remove('mobile-nav-open');
+        if(window.Motion && inner) window.Motion.settle(inner);
+      };
+      if(!window.Motion || !inner || window.innerWidth > 768){ finish(); return; }
+      if(nav.hasAttribute('data-closing')) return;
+      nav.setAttribute('data-closing', '');
+      window.Motion.exit(inner, { y: -6, duration: 150 }).then(function(done){ if(done && nav.hasAttribute('data-closing')) finish(); });
     };
     btn.addEventListener('click', function(e){
       e.stopPropagation();
-      setOpen(!nav.classList.contains('mobile-nav-open'));
+      setOpen(!isOpen());
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && nav.classList.contains('mobile-nav-open')){ setOpen(false); btn.focus(); }
+      if(e.key === 'Escape' && isOpen()){ setOpen(false); btn.focus(); }
     });
     nav.addEventListener('click', function(e){
       if(e.target.closest && e.target.closest('a')) setOpen(false);
@@ -10823,12 +10743,13 @@ html body .mobile-nav-toggle:not(#__ua){ display:none !important; }
 
 /* ---------- 2) الشريط العلوي في الجوال ---------- */
 @media (max-width:768px){
-  html body .top-info .top-sep:not(#__ua){ display:none !important; }
   html body .top-info .top-info-shell:not(#__ua){ display:flex !important; flex-direction:column !important; gap:6px !important; padding-top:8px !important; padding-bottom:8px !important; }
   html body .top-info .top-datetime:not(#__ua){ display:flex !important; flex-wrap:wrap !important; justify-content:center !important; align-items:center !important; gap:4px 14px !important; margin:0 !important; }
   html body .top-info .top-datetime > *:not(#__ua){ margin:0 !important; }
+  /* التاريخ والوقت يلتفان على الجوال، فلا فواصل بينهما (لا فاصل منفرد عند الالتفاف) */
+  html body .top-info .top-datetime > *:not(#__ua)::before{ display:none !important; }
   html body .top-info .top-site-link:not(#__ua){ order:9 !important; }
-  html body .top-info .top-contact:not(#__ua){ display:flex !important; justify-content:center !important; gap:16px !important; margin:0 !important; }
+  html body .top-info .top-contact:not(#__ua){ display:flex !important; justify-content:center !important; gap:0 !important; margin:0 !important; }
 }
 
 /* ---------- 3) زر العودة للأعلى — يظهر بعد التمرير 600px ---------- */
@@ -10871,5 +10792,676 @@ html body .r-card:focus-visible:not(#__ua){ outline-color:#fff !important; }
 /* ---------- 10) أسهم التقويم — «التالي» يسارًا في RTL ---------- */
 html body div:has(> button.cal-nav-btn):not(#__ua){ flex-direction:row-reverse !important; }
 </style>
+<style id="final-motion-system">
+/* ====================================================================
+   نظام الحركة الموحّد (2026-11) — شخصية «مؤسسية»: هادئة، سريعة الاستجابة، بلا ارتداد.
+   - منحنى واحد للتفاعل (standard)، ومنحنى تباطؤ للدخول (enter)، وتسارع للخروج (exit).
+   - ثلاث مدد أساسية + مدة للنوافذ ومدة للظهور أثناء التمرير؛ الجوال ×0.8.
+   - كل الحركات translate / scale / opacity فقط (تعمل على الـ compositor) — لا width/height/top (استثناء موثّق: نبض «الربط المباشر»، القسم 8).
+   - الخصائص المستقلة translate و scale لا تمسّ transform الموجود في الطبقات السابقة.
+   - prefers-reduced-motion: لا حركة مكانية، تلاشٍ قصير فقط.
+   للاسترجاع: احذف هذه الطبقة وسكربت motion-system.
+   ==================================================================== */
+:root{
+  --m-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --m-ease-enter:    cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m-ease-exit:     cubic-bezier(0.3, 0, 1, 1);
+  --m-press:  90ms;   /* ضغط */
+  --m-hover:  160ms;  /* مرور وتغيّر الحالة */
+  --m-menu:   200ms;  /* قوائم ونتائج */
+  --m-exit:   140ms;  /* خروج (أقصر من الدخول) */
+  --m-dialog: 260ms;  /* نوافذ */
+  --m-reveal: 520ms;  /* ظهور أثناء التمرير */
+}
+@media (pointer: coarse){
+  :root{ --m-hover:130ms; --m-menu:160ms; --m-exit:115ms; --m-dialog:210ms; --m-reveal:420ms; }
+}
+
+/* ---------- 1) تغيّر الألوان عند المرور: مدة ومنحنى موحّدان للبطاقة وما بداخلها ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.svc-card, .r-card, .oc-card, .etec-survey-card){
+  transition-property: background-color, color, border-color, scale !important;
+  transition-duration: var(--m-hover) !important;
+  transition-timing-function: var(--m-ease-standard) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.svc-card, .r-card, .oc-card) :is(div, span, svg, path, img){
+  transition-property: color, fill, stroke, background-color, border-color, -webkit-text-fill-color, opacity, translate !important;
+  transition-duration: var(--m-hover) !important;
+  transition-timing-function: var(--m-ease-standard) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.tl-card, .news-card){
+  transition-property: transform, scale !important;
+  transition-duration: var(--m-hover) !important;
+  transition-timing-function: var(--m-ease-standard) !important;
+}
+
+/* ---------- 2) الأزرار: نفس المدة والمنحنى + استجابة ضغط خفيفة ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.portal-action-btn, .search-action, .etec-open-btn, .sec-more, .cal-nav-btn,
+  .calendar-add-btn, .news-nav-btn, .unified-round-close, .dd-item, nav .nav-btn, .news-more, .calendar-event-del,
+  .hero-employee-portal-btn, .news-modal-go, .news-modal-dismiss, .search-overlay-close, .mobile-nav-toggle){
+  transition-property: background-color, background, color, -webkit-text-fill-color, border-color, opacity, transform, scale !important;
+  transition-duration: var(--m-hover) !important;
+  transition-timing-function: var(--m-ease-standard) !important;
+}
+@media (prefers-reduced-motion: no-preference){
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.portal-action-btn, .search-action, .etec-open-btn, .sec-more, .cal-nav-btn,
+    .calendar-add-btn, .news-nav-btn, .unified-round-close, .news-more, .hero-employee-portal-btn, .news-modal-go,
+    .news-modal-dismiss, .search-overlay-close, .mobile-nav-toggle, #top-btn):active{
+    scale: .96;
+    transition-duration: var(--m-press) !important;
+  }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.svc-card, .r-card, .oc-card, .tl-card, .news-card, .etec-survey-card, nav .nav-btn, .dd-item):active{
+    scale: .985;
+    transition-duration: var(--m-press) !important;
+  }
+}
+
+/* ---------- 2ب) أجهزة اللمس: تغيّر الألوان فوري (لا معنى لتلاشي «المرور» باللمس)، ويبقى الضغط بـ scale فقط.
+       على الجوال الصفحة طبقة رسم واحدة، وكل إطار من تلاشي لون داخلها يعيد تسجيل رسم الصفحة كاملة (~7000px). ---------- */
+@media (hover: none){
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.portal-action-btn, .search-action, .etec-open-btn, .sec-more, .cal-nav-btn,
+    .calendar-add-btn, .news-nav-btn, .unified-round-close, .dd-item, nav .nav-btn, .news-more, .calendar-event-del,
+    .hero-employee-portal-btn, .news-modal-go, .news-modal-dismiss, .search-overlay-close, .mobile-nav-toggle,
+    .svc-card, .r-card, .oc-card, .etec-survey-card){
+    transition-property: transform, scale !important;
+  }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.svc-card, .r-card, .oc-card) :is(div, span, svg, path, img){
+    transition-property: translate !important;
+  }
+}
+
+/* ---------- 3) حركة ثانوية هادئة: أيقونة البطاقة ترتفع 2px وسهم الهيكل يتقدّم (أجهزة المؤشر فقط) ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.svc-card, .r-card, .oc-card):hover :is(.svc-icon, .r-icon, .oc-card-icon){
+    translate: 0 -2px;
+  }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .oc-card:hover .oc-card-arrow{
+    display:inline-block; translate: -3px 0;   /* السهم ← يتقدّم في اتجاه القراءة RTL */
+  }
+}
+
+/* ---------- 4) القوائم المنسدلة: دخول بتباطؤ، خروج أسرع بتسارع (نفس القيم السابقة، توقيت جديد) ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .nav-item .dropdown{
+  transition: opacity var(--m-exit) var(--m-ease-exit), transform var(--m-exit) var(--m-ease-exit), visibility 0s linear var(--m-exit) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(.nav-item:hover > .dropdown, .nav-item:focus-within > .dropdown, .nav-item .dropdown.show){
+  transition: opacity var(--m-menu) var(--m-ease-enter), transform var(--m-menu) var(--m-ease-enter), visibility 0s !important;
+}
+/* أيقونة القائمة (☰ ↔ ✕) */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .mobile-nav-toggle .mnt-bar{
+  transition: transform var(--m-menu) var(--m-ease-standard), opacity var(--m-hover) var(--m-ease-standard) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .nav-btn .arr{
+  display:inline-block; transition: rotate var(--m-menu) var(--m-ease-standard);
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .nav-btn[aria-expanded="true"] .arr{ rotate: 180deg; }
+
+/* ---------- 5) نتائج البحث ودليل التحويلات: ظهور قصير من الأعلى ---------- */
+@keyframes m-drop-in{ from{ opacity:0; translate:0 -6px; } to{ opacity:1; translate:0 0; } }
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(#search-results, .phone-search-results.is-open){
+  animation: m-drop-in var(--m-menu) var(--m-ease-enter) both;
+}
+
+/* ---------- 6) النوافذ: الحركة يقودها سكربت motion-system (دخول/خروج قابلان للمقاطعة) ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(#vision-modal, #privacy-modal, #support-modal, #share-overlay){ animation:none !important; }
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #oc-modal{ animation:none !important; }
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body [data-closing]{ pointer-events:none !important; }
+/* نافذة الأخبار تعمل بالأصناف: نفس المنحنيات والمدد */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #news-modal-overlay{
+  transition: opacity var(--m-exit) var(--m-ease-exit), visibility 0s linear var(--m-exit) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #news-modal-overlay.is-open{
+  transition: opacity var(--m-dialog) var(--m-ease-enter), visibility 0s !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #news-modal-overlay .news-modal-card{
+  transition: transform var(--m-exit) var(--m-ease-exit) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #news-modal-overlay.is-open .news-modal-card{
+  transition: transform var(--m-dialog) var(--m-ease-enter) !important;
+}
+
+/* ---------- 7) الإشعار وزر العودة للأعلى ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .site-toast{
+  transition: opacity var(--m-exit) var(--m-ease-exit), transform var(--m-exit) var(--m-ease-exit) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .site-toast.show{
+  transition: opacity var(--m-menu) var(--m-ease-enter), transform var(--m-menu) var(--m-ease-enter) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #top-btn{
+  transition-property: opacity, visibility, background, transform, translate, scale !important;
+  transition-duration: var(--m-menu) !important;
+  transition-timing-function: var(--m-ease-standard) !important;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #top-btn:not(.top-btn-visible){ translate: 0 10px; }
+
+/* ---------- 8) مؤشر «الربط المباشر»: يبقى النبض الأصلي (box-shadow) عمدًا.
+       قيس بديل على الـ compositor (حلقة transform/opacity على ::after) فكان أسوأ: أي حركة compositor
+       لا نهائية أعلى الصفحة تجعل المتصفح يفترض تداخلها مع كل ما بعدها فيرفعه إلى طبقات مستقلة،
+       فهبط التمرير من ~50 إلى ~43fps مع إطار 300ms+. النبض الأصلي يعيد رسم ~26px فقط. ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .live-dot{
+  box-shadow:0 0 0 0 rgba(224,27,33,.6);
+  animation:pulse 1.8s infinite;
+}
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .live-dot--green{
+  box-shadow:0 0 0 0 rgba(141,182,0,.5);
+  animation:greenPulse 2s ease-in-out infinite;
+}
+
+/* ---------- 9) ظهور الأقسام أثناء التمرير (يُفعَّل من السكربت للأقسام أسفل الشاشة فقط) ---------- */
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .m-reveal{ opacity:0; translate:0 18px; }
+html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .m-reveal.m-in{
+  opacity:1; translate:0 0;
+  transition: opacity var(--m-reveal) var(--m-ease-enter), translate var(--m-reveal) var(--m-ease-enter);
+}
+@media print{
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .m-reveal{ opacity:1 !important; translate:none !important; }
+}
+
+/* ---------- 10) تقليل الحركة: لا حركة مكانية ولا حلقات؛ تغيّر الحالة فوري تقريبًا ---------- */
+@media (prefers-reduced-motion: reduce){
+  :root{ --m-hover:80ms; --m-menu:100ms; --m-exit:80ms; --m-dialog:120ms; }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .live-dot{ animation:none; }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body :is(#search-results, .phone-search-results.is-open){ animation-name: m-fade-in; }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body #top-btn:not(.top-btn-visible){ translate:none; }
+  html:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) body .nav-btn[aria-expanded="true"] .arr{ transition:none; }
+}
+@keyframes m-fade-in{ from{ opacity:0; } to{ opacity:1; } }
+</style>
+<script id="motion-system">
+/* ====================================================================
+   Motion: مساعد صغير فوق Web Animations API (بلا مكتبات).
+   - enter/exit بـ translate/scale/opacity فقط، على الـ compositor.
+   - قابل للمقاطعة: فتح أثناء الإغلاق يلغي الخروج ويكمل الدخول بلا قفزة.
+   - exit يعيد Promise<boolean>: true عند الاكتمال، false إذا أُلغي (فلا يُخفى العنصر).
+   - prefers-reduced-motion: تلاشٍ فقط وبنصف المدة. الجوال (pointer: coarse): ×0.8.
+   ==================================================================== */
+window.Motion = (() => {
+  'use strict';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse = matchMedia('(pointer: coarse)');
+  const EASE = {
+    enter: 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+    exit: 'cubic-bezier(0.3, 0, 1, 1)'
+  };
+  const running = new WeakMap();
+  const scaled = ms => Math.round(ms * (reduce.matches ? 0.5 : coarse.matches ? 0.8 : 1));
+  const canAnimate = el => !!el && typeof el.animate === 'function';
+  const keyframes = (from, to) => reduce.matches
+    ? [{ opacity: from.opacity ?? 1 }, { opacity: to.opacity ?? 1 }]
+    : [from, to];
+
+  function stop(el){
+    const current = running.get(el);
+    if(!current) return;
+    running.delete(el);
+    current.anim.cancel();
+  }
+
+  function enter(el, { x = 0, y = 8, scale = 1, duration = 260, fade = true } = {}){
+    if(!canAnimate(el)) return Promise.resolve(true);
+    stop(el);
+    el.removeAttribute('data-motion-exiting');
+    const from = { translate: `${x}px ${y}px`, scale: String(scale) };
+    const to = { translate: '0px 0px', scale: '1' };
+    if(fade){ from.opacity = 0; to.opacity = 1; }
+    const anim = el.animate(keyframes(from, to), { duration: scaled(duration), easing: EASE.enter });
+    const entry = { anim, kind: 'enter' };
+    running.set(el, entry);
+    return anim.finished.then(
+      () => { if(running.get(el) === entry) running.delete(el); return true; },
+      () => false
+    );
+  }
+
+  function exit(el, { x = 0, y = 4, scale = 1, duration = 150 } = {}){
+    if(!canAnimate(el)) return Promise.resolve(true);
+    const current = running.get(el);
+    if(current?.kind === 'exit') return current.promise;
+    stop(el);
+    el.setAttribute('data-motion-exiting', '');
+    const anim = el.animate(
+      keyframes({ opacity: 1, translate: '0px 0px', scale: '1' }, { opacity: 0, translate: `${x}px ${y}px`, scale: String(scale) }),
+      { duration: scaled(duration), easing: EASE.exit, fill: 'forwards' }
+    );
+    const entry = { anim, kind: 'exit' };
+    entry.promise = anim.finished.then(() => true, () => false).then(done => {
+      if(running.get(el) === entry) running.delete(el);
+      if(done) el.removeAttribute('data-motion-exiting');
+      return done;
+    });
+    running.set(el, entry);
+    return entry.promise;
+  }
+
+  /* بعد إخفاء العنصر: إزالة حالة fill:'forwards' حتى يعود لطبيعته في المرة القادمة */
+  function settle(el){
+    if(!el) return;
+    stop(el);
+    el.removeAttribute('data-motion-exiting');
+    el.getAnimations?.().forEach(a => {
+      if(!(a instanceof CSSAnimation) && !(a instanceof CSSTransition)) a.cancel();
+    });
+  }
+
+  /* ظهور البطاقات أثناء التمرير (أسلوب الموقع المرجعي: fade-up على البطاقات لا على الأقسام).
+     البطاقات أصغر بكثير من الأقسام، فطبقاتها المؤقتة أثناء الحركة رخيصة الرسم — القسم الكامل (~1200px)
+     كان يسبب إطارًا ~400ms على سطح المكتب. البطاقات أسفل الشاشة عند التحميل فقط، مرة واحدة،
+     بتتابع قصير داخل كل شبكة (≤ 240ms)، ثم تُزال الأصناف. */
+  const REVEAL_GROUPS = ['#services-grid', '.useful-links-grid', '.rayat-grid', '#oc-grid', '.tl-grid', '#countdown-list'];
+  function initReveal(){
+    if(reduce.matches || !('IntersectionObserver' in window)) return;
+    /* سطح المكتب مستثنى بعد القياس (مرتين): حتى على مستوى البطاقات هبط التمرير السريع من ~49 إلى ~36fps
+       مع إطار ~500ms (طبقات مؤقتة كثيرة على شاشة عريضة). على الجوال لا أثر يُذكر (58.9 → 58.1fps). */
+    if(window.matchMedia('(min-width: 901px)').matches) return;
+    const fold = window.innerHeight * 0.92;
+    const items = [];
+    REVEAL_GROUPS.forEach(sel => document.querySelectorAll(sel).forEach(grid => {
+      [...grid.children].forEach(el => items.push({ el, grid }));
+    }));
+    const rects = items.map(({ el }) => el.getBoundingClientRect());          // قراءات مجمّعة أولًا
+    const targets = items.filter((it, i) => rects[i].height > 0 && rects[i].top > fold);
+    if(!targets.length) return;
+    /* التأخير حسب ترتيب البطاقة داخل صفّها: أعمدة الشبكة من موضعها الأفقي */
+    targets.forEach((it, i) => {
+      const rowTop = Math.round(rects[items.indexOf(it)].top);
+      const siblingsInRow = targets.filter(t => t.grid === it.grid && Math.round(rects[items.indexOf(t)].top) === rowTop);
+      const col = siblingsInRow.indexOf(it);
+      it.el.style.setProperty('--m-delay', `${Math.min(col, 4) * 60}ms`);
+      it.el.classList.add('m-reveal');                                       // ثم الكتابة
+    });
+    const done = el => { el.classList.remove('m-reveal', 'm-in'); el.style.removeProperty('--m-delay'); };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if(!isIntersecting) return;
+        io.unobserve(target);
+        target.classList.add('m-in');
+        const onEnd = e => { if(e.target === target && e.propertyName === 'opacity'){ target.removeEventListener('transitionend', onEnd); done(target); } };
+        target.addEventListener('transitionend', onEnd);
+        setTimeout(() => done(target), 1500); // احتياط: لا تبقى بطاقة مخفية مهما حدث
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    targets.forEach(({ el }) => io.observe(el));
+    window.addEventListener('beforeprint', () => targets.forEach(({ el }) => done(el)), { once: true });
+  }
+
+  /* دخول نص الواجهة الرئيسية بتتابع بعد اختفاء شاشة التحميل (المرجع: fadeInDown متتابع) */
+  function initHero(){
+    if(reduce.matches || !document.querySelector('.hero-main-title')) return;
+    document.body.classList.add('m-hero-pending');
+    const play = () => setTimeout(() => {
+      document.body.classList.remove('m-hero-pending');
+      document.body.classList.add('m-hero-in');
+      setTimeout(() => document.body.classList.remove('m-hero-in'), 1400);  // تنظيف بعد الحركة
+    }, 480);                                                                    // شاشة التحميل تختفي ~460ms بعد load
+    if(document.readyState === 'complete') play();
+    else window.addEventListener('load', play, { once: true });
+    setTimeout(() => document.body.classList.remove('m-hero-pending'), 6000); // احتياط
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initReveal, { once: true });
+  else initReveal();
+  initHero();
+
+  return { enter, exit, settle, EASE };
+})();
+</script>
+<style id="final-tvtc-reference-style">
+/* ====================================================================
+   أسلوب الموقع المرجعي tvtc.gov.sa (2026-11) — نفس الألوان والخط (Cairo) أصلًا،
+   والمضاف هنا هو «لغة» البطاقات والتدرّج والحركات الثانوية كما قيست من الموقع المرجعي:
+   - البطاقات: زوايا 16px وظل ناعم واسع 0 3px 30px rgba(0,0,0,.06) وحد فاتح #E3EBEF.
+   - البطاقات فوق الشريط المتدرّج: زوايا 8px بلا ظل (مثل «بوابات المؤسسة»).
+   - التدرّج: خمس محطات من #005B85 إلى #1FBBB4 «to left bottom» بدل محطتين.
+   - حركات ثانوية: سهم الزر يتقدّم 5px، تكبير بطيء لصورة الخبر، تكبير شعار الرابط 1.1.
+   - التوقيت يتبع نظام الحركة الموحّد (أسرع وأهدأ من 0.3s ease-in المرجعية).
+   للاسترجاع: احذف هذه الطبقة (وسكربت motion-system يعود لسلوكه السابق بحذف قسم الظهور والهيرو).
+   ==================================================================== */
+:root{
+  --tvtc-gradient: linear-gradient(to left bottom, #005B85, #007398, #008BA6, #00A3B0, #1FBBB4);
+  --tvtc-card-shadow: 0 3px 30px rgba(0, 0, 0, .06);
+  --tvtc-card-shadow-hover: 0 6px 30px #CADBE3;
+  --tvtc-line: #E3EBEF;
+}
+
+/* 1) البطاقات على الخلفية البيضاء */
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body :is(#services-grid > .svc-card, .useful-links-grid > .svc-card, .oc-card, .tl-card, .news-card, .calendar-card, .etec-card){
+  border-radius:16px !important;
+  border-color:var(--tvtc-line) !important;
+  box-shadow:var(--tvtc-card-shadow) !important;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body :is(.news-card) .news-img{
+  border-radius:16px 16px 0 0 !important; overflow:hidden !important;
+}
+/* حاوية دليل التحويلات */
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body #phone-section + .sec-panel > div:not(.sec-header){
+  border-radius:16px !important; border-color:var(--tvtc-line) !important; box-shadow:var(--tvtc-card-shadow) !important;
+}
+
+/* 2) الشريط المتدرّج وبطاقاته (نمط «بوابات المؤسسة») */
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body :is(.rayat-band, .holiday-ticker){
+  background:var(--tvtc-gradient) !important;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .rayat-band .r-card{
+  border-radius:8px !important; border-color:rgba(255,255,255,.55) !important; box-shadow:none !important;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .rayat-band .r-card:hover{
+  border-color:rgba(255,255,255,.5) !important;
+}
+
+/* 3) حركات ثانوية مأخوذة من المرجع — على أجهزة المؤشر فقط، transform/scale فقط */
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body :is(.m-arrow, .news-more > span){
+  display:inline-flex; transition: translate var(--m-hover) var(--m-ease-standard) !important;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .useful-links-grid .svc-icon img{
+  transition: scale var(--m-menu) var(--m-ease-standard) !important;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .news-img img{
+  transition: scale .45s var(--m-ease-standard) !important;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+  /* السهم يتقدّم في اتجاه القراءة (RTL: يسارًا) — المرجع: translateX(-5px) */
+  html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body :is(.sec-more:hover .m-arrow, .news-more:hover > span, .news-card:hover .news-more > span){
+    translate:-5px 0;
+  }
+  /* شعار «روابط مفيدة» يكبر 1.1 — المرجع: .links__item:hover img */
+  html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .useful-links-grid .svc-card:hover .svc-icon img{
+    scale:1.1;
+  }
+  /* صورة الخبر تكبر ببطء — المرجع: scale(1.12) خلال 5s */
+  html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .news-card:hover .news-img img{
+    scale:1.12; transition: scale 5s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+  }
+}
+
+/* 4) دخول نص الواجهة الرئيسية بتتابع (المرجع: fadeInDown 1s / 1.5s / 2s) — أقصر وأهدأ هنا */
+@keyframes m-hero-in{ from{ opacity:0; translate:0 -14px; } to{ opacity:1; translate:0 0; } }
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body.m-hero-pending :is(.hero-employee-portal-wrap, .hero-main-title, .slide-content > p){
+  opacity:0;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body.m-hero-in :is(.hero-employee-portal-wrap, .hero-main-title, .slide-content > p){
+  animation: m-hero-in 700ms var(--m-ease-enter) both;
+}
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body.m-hero-in .hero-main-title{ animation-delay:110ms; }
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body.m-hero-in .slide-content > p{ animation-delay:220ms; }
+
+/* 5) ظهور البطاقات أثناء التمرير (المرجع: AOS fade-up) — تتابع قصير داخل كل شبكة */
+html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body .m-reveal.m-in{
+  transition-property: opacity, translate !important;
+  transition-duration: var(--m-reveal) !important;
+  transition-timing-function: var(--m-ease-enter) !important;
+  transition-delay: var(--m-delay, 0ms) !important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html:not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body.m-hero-pending :is(.hero-employee-portal-wrap, .hero-main-title, .slide-content > p){ opacity:1; }
+}
+</style>
+<style id="final-a11y-polish-layer">
+/* ====================================================================
+   طبقة الصقل وإمكانية الوصول (2026-11) — تحسينات إضافية فقط، بلا تغيير للهوية:
+   نفس الألوان (#005B85 / #1FBBB4 / #EAF5FA) ونفس الخطوط.
+   للاسترجاع: احذف هذه الطبقة وسكربت a11y-enhancements أسفلها.
+   ==================================================================== */
+
+/* 1) أسطح المتصفح الافتراضية بألوان الهوية: التحديد، المؤشر، عناصر النماذج */
+::selection{ background:rgba(31,187,180,.28); color:#00344D; }
+html body :is(input, textarea):not(#__ap){ caret-color:#005B85; }
+html body:not(#__ap){ accent-color:#005B85; }
+html body :is(input, textarea)::placeholder{ color:#5D7480; opacity:1; }
+/* حقول البحث كانت بلون placeholder باهت (#cecece / #9aa6ac ≈ 1.6–2.5:1) — نفس اللون الثانوي للموقع (≈ 5:1) */
+html body :is(#search-input, #phone-search, #ev-text):not(#__ap)::placeholder{ color:#5D7480 !important; -webkit-text-fill-color:#5D7480 !important; opacity:1 !important; }
+
+/* 2) أرقام ثابتة العرض: الساعة لا «ترتجف» كل ثانية، والتحويلات والتواريخ تصطف */
+html body :is(#ksa-time, #ksa-date-m, #ksa-date-h, #phone-count, #phone-list, .ps-ext,
+  .vtimeline-date, .tl-dates, #cal-days, .holiday-ticker-item):not(#__ap){
+  font-variant-numeric:tabular-nums;
+}
+
+/* 3) عناوين متوازنة بدل سطر أخير يتيم */
+html body :is(h1, h2, h3, .sec-title, .oc-modal-title, .news-modal-title, .svc-title):not(#__ap){ text-wrap:balance; }
+html body :is(p, .svc-desc, .etec-survey-desc, .oc-card-sub):not(#__ap){ text-wrap:pretty; }
+
+/* 4) اللمس: لا تأخير نقر مزدوج على عناصر التحكم */
+html body :is(a, button, [role="button"], input, label, .svc-card, .r-card, .oc-card, .news-card):not(#__ap){
+  touch-action:manipulation;
+}
+
+/* 5) النوافذ: التمرير داخلها لا يتسرّب إلى الصفحة خلفها */
+html body :is(#vision-modal, #privacy-modal, #support-modal, #share-overlay, #oc-overlay, #news-modal-overlay) :is(div, section):not(#__ap){
+  overscroll-behavior:contain;
+}
+html body :is(#vision-modal, #privacy-modal, #support-modal, #share-overlay) > div:focus{ outline:none; }
+
+/* 6) زر «مجلد المشاركة» أصبح قابلًا للتركيز — نفس إطار التركيز الموحّد */
+html body .svc-card[role="button"]:focus-visible:not(#__ap){ outline:2px solid #005B85 !important; outline-offset:3px !important; }
+
+/* 7) الخدمات الإلكترونية 2×2 في الجوال — مطابقة لشبكة «روابط مفيدة» بدل 8 بطاقات متراصة عموديًا */
+@media (max-width:600px){
+  html body .sec-panel #services-grid.services-grid:not(#__ap){ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+  html body #services-grid > .svc-card:not(#__ap){ padding:16px 10px !important; min-width:0 !important; }
+  html body #services-grid .svc-title:not(#__ap),
+  html body #services-grid .svc-desc:not(#__ap){ overflow-wrap:anywhere; }
+}
+
+/* 8) صور الأخبار غير المتوفرة: مساحة هادئة بلون الهوية مع أيقونة صورة بدل أيقونة الصورة المكسورة ونص alt */
+html body .news-img.is-missing:not(#__ap){
+  background:#EAF5FA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23005B85' stroke-opacity='.45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 8h.01'/%3E%3Cpath d='M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12'/%3E%3Cpath d='M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5'/%3E%3Cpath d='M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3'/%3E%3C/svg%3E") center / 44px 44px no-repeat !important;
+}
+html body .news-img.is-missing > img:not(#__ap){ visibility:hidden !important; }
+html body .news-modal-thumb.is-missing:not(#__ap){ display:none !important; }
+
+/* 9) قائمة أحداث التقويم: النص الطويل يلتف بدل أن يدفع التاريخ وزر الحذف خارج البطاقة */
+html body .calendar-event-row:not(#__ap){ gap:8px; }
+html body .calendar-event-del:focus-visible:not(#__ap){ outline:2px solid #E01B21 !important; outline-offset:1px !important; }
+
+/* 10) مربع «تصميم الموقع» يظهر أيضًا عند التركيز بلوحة المفاتيح */
+html body #credit-btn:focus-visible:not(#__ap){ opacity:1 !important; outline:2px solid #fff !important; outline-offset:2px !important; }
+
+@media (prefers-reduced-motion: reduce){
+  html:not(#__ap){ scroll-behavior:auto !important; }
+}
+</style>
+<script id="a11y-enhancements">
+/* ====================================================================
+   تحسينات إمكانية الوصول (2026-11)
+   1) مدير نوافذ موحّد للرؤية/الخصوصية/الدعم/المشاركة: role=dialog، تركيز أولي،
+      حبس Tab داخل النافذة، إعادة التركيز للزر الذي فتحها، Escape، النقر خارجها.
+   2) حبس Tab يشمل أيضًا نافذة الهيكل التنظيمي ونافذة الأخبار ونافذة البحث.
+   3) Enter/Space للعناصر ذات role="button" غير الأصلية.
+   4) نسخ آمن للنص (Clipboard API مع بديل لصفحات http).
+   5) بديل هادئ لصور الأخبار غير المتوفرة.
+   ==================================================================== */
+(() => {
+  'use strict';
+
+  const DIALOG_IDS = ['vision-modal', 'privacy-modal', 'support-modal', 'share-overlay'];
+  const FOCUSABLE = [
+    'a[href]', 'button:not([disabled])', 'input:not([disabled]):not([type="hidden"])',
+    'select:not([disabled])', 'textarea:not([disabled])', '[tabindex]:not([tabindex="-1"])'
+  ].join(',');
+  const openers = new Map();
+
+  const $ = id => document.getElementById(id);
+  /* data-closing: النافذة في حركة الخروج — تُعامل كمغلقة */
+  const isShown = el => !!el && el.style.display === 'flex' && !el.hasAttribute('data-closing');
+  const isVisible = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+
+  /* ربط ARIA مرة واحدة: اللوحة الداخلية هي dialog، وعنوان رأسها هو الاسم */
+  DIALOG_IDS.forEach(id => {
+    const overlay = $(id);
+    const panel = overlay?.firstElementChild;
+    if(!panel) return;
+    const title = panel.firstElementChild?.firstElementChild;
+    if(title && !title.id) title.id = `${id}-title`;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    if(title) panel.setAttribute('aria-labelledby', title.id);
+    panel.setAttribute('tabindex', '-1');
+    /* النقر على الخلفية خارج اللوحة يغلق النافذة (كان متاحًا لمجلد المشاركة فقط) */
+    overlay.addEventListener('click', e => { if(e.target === overlay) closeDialog(id); });
+  });
+
+  function closeNavMenus(){
+    document.querySelectorAll('.dropdown.show').forEach(d => d.classList.remove('show'));
+    document.querySelectorAll('.nav-btn.open, .nav-btn[aria-expanded="true"]').forEach(b => {
+      b.classList.remove('open');
+      if(b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', 'false');
+    });
+    const nav = document.querySelector('nav.mobile-nav-open');
+    if(nav){
+      nav.classList.remove('mobile-nav-open');
+      $('mobile-nav-toggle')?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function openDialog(id, opener){
+    const overlay = $(id);
+    if(!overlay) return;
+    /* إن فُتح من عنصر داخل قائمة منسدلة ستُغلق، يعود التركيز لزر القائمة نفسها */
+    const trigger = opener || document.activeElement;
+    const fallback = trigger?.closest?.('.nav-item')?.querySelector('.nav-btn');
+    openers.set(id, { trigger, fallback });
+    closeNavMenus();
+    overlay.removeAttribute('data-closing');
+    overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    const panel = overlay.firstElementChild;
+    window.Motion?.enter(panel, { y: 12, scale: 0.985, duration: 280 });
+    requestAnimationFrame(() => (panel.querySelector('.unified-round-close') || panel).focus({ preventScroll: true }));
+  }
+
+  function closeDialog(id){
+    const overlay = $(id);
+    if(!isShown(overlay)) return;
+    const panel = overlay.firstElementChild;
+    overlay.setAttribute('data-closing', '');
+    const finish = () => {
+      if(!overlay.hasAttribute('data-closing')) return; // أُعيد فتحها أثناء الخروج
+      overlay.removeAttribute('data-closing');
+      overlay.style.display = 'none';
+      window.Motion?.settle(panel);
+    };
+    if(window.Motion) window.Motion.exit(panel, { y: 8, scale: 0.99, duration: 150 }).then(done => { if(done) finish(); });
+    else finish();
+    if(!DIALOG_IDS.some(other => isShown($(other)))) document.body.style.overflow = '';
+    const { trigger, fallback } = openers.get(id) || {};
+    openers.delete(id);
+    /* عنصر داخل قائمة منسدلة مغلقة قد يبقى «مرئيًا» أثناء حركة الإخفاء، فيُستخدم زر القائمة */
+    const inClosedMenu = trigger?.closest?.('.dropdown:not(.show)');
+    const target = isVisible(trigger) && !inClosedMenu ? trigger : fallback;
+    target?.focus?.({ preventScroll: true });
+  }
+
+  window.openDialog = openDialog;
+  window.closeDialog = closeDialog;
+
+  /* النافذة المفتوحة حاليًا (الأحدث فوق غيرها) لحبس التركيز داخلها */
+  function activeModal(){
+    const simple = [...openers.keys()].reverse().map($).find(isShown);
+    if(simple) return simple.firstElementChild;
+    if($('oc-overlay')?.classList.contains('oc-open') && !$('oc-overlay').hasAttribute('data-closing')) return $('oc-modal');
+    const news = $('news-modal-overlay');
+    if(news?.classList.contains('is-open')) return news.querySelector('.news-modal-card') || news;
+    if(document.body.classList.contains('search-overlay-open') && !document.body.hasAttribute('data-search-closing')) return $('search-overlay-panel');
+    return null;
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){
+      const open = [...openers.keys()].reverse().find(id => isShown($(id)));
+      if(open){ closeDialog(open); return; }
+    }
+
+    if(e.key === 'Tab'){
+      const modal = activeModal();
+      if(!modal) return;
+      const items = [...modal.querySelectorAll(FOCUSABLE)].filter(isVisible);
+      if(!items.length){ e.preventDefault(); modal.focus?.(); return; }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if(!modal.contains(document.activeElement)){
+        e.preventDefault(); first.focus();
+      }else if(e.shiftKey && document.activeElement === first){
+        e.preventDefault(); last.focus();
+      }else if(!e.shiftKey && document.activeElement === last){
+        e.preventDefault(); first.focus();
+      }
+      return;
+    }
+
+    /* role="button" على عنصر غير أصلي: Enter و Space يفعّلانه كزر حقيقي.
+       المعالجات الخاصة (بطاقات الهيكل/الأخبار) تستدعي preventDefault فتُتجاهل هنا. */
+    if((e.key === 'Enter' || e.key === ' ') && !e.defaultPrevented){
+      const el = e.target;
+      if(!el.matches?.('[role="button"]') || el.matches('button, input, textarea, select')) return;
+      if(el.matches('a[href]') && e.key === 'Enter') return; // الرابط يستجيب لـ Enter أصلًا
+      e.preventDefault();
+      el.click();
+    }
+  });
+
+  /* إضافة حدث بالضغط على Enter في حقل العنوان */
+  $('ev-text')?.addEventListener('keydown', e => {
+    if(e.key === 'Enter' && !e.isComposing && typeof window.addEvent === 'function'){
+      e.preventDefault();
+      window.addEvent();
+    }
+  });
+
+  /* مربع «تصميم الموقع»: نفس سلوك المرور عند التركيز بلوحة المفاتيح */
+  const credit = $('credit-btn');
+  if(credit){
+    credit.addEventListener('focus', () => credit.dispatchEvent(new Event('mouseenter')));
+    credit.addEventListener('blur', () => credit.dispatchEvent(new Event('mouseleave')));
+  }
+
+  /* نسخ آمن: Clipboard API يتطلب سياقًا آمنًا (https)، وصفحات الشبكة الداخلية قد تكون http */
+  async function copyText(text, button){
+    let ok = false;
+    try{
+      if(navigator.clipboard?.writeText && window.isSecureContext){
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    }catch(e){}
+    if(!ok){
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        Object.assign(ta.style, { position: 'fixed', top: '-1000px', opacity: '0' });
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      }catch(e){}
+    }
+    if(button){
+      const label = button.dataset.label ?? (button.dataset.label = button.textContent);
+      button.textContent = ok ? '✓ تم' : 'انسخه يدويًا';
+      clearTimeout(button._copyTimer);
+      button._copyTimer = setTimeout(() => { button.textContent = label; }, 2000);
+    }
+    return ok;
+  }
+  window.copyText = copyText;
+
+  /* صور الأخبار غير المتوفرة (ملف مفقود/رابط معطّل): بديل هادئ بدل أيقونة الصورة المكسورة */
+  function markMissing(img){
+    if(img.closest('.news-img')){ img.closest('.news-img').classList.add('is-missing'); img.alt = ''; }
+    else if(img.closest('.news-modal-thumb')){ img.closest('.news-modal-thumb').classList.add('is-missing'); }
+    else if(img.id === 'news-modal-img'){ $('news-modal-figure')?.classList.add('is-empty'); }
+  }
+  const isNewsImage = el => el?.tagName === 'IMG' && !!el.closest('#news-grid, #news-modal-overlay');
+  document.addEventListener('error', e => { if(isNewsImage(e.target)) markMissing(e.target); }, true);
+  document.addEventListener('load', e => {
+    if(isNewsImage(e.target)){
+      e.target.closest('.news-img, .news-modal-thumb')?.classList.remove('is-missing');
+      if(e.target.id === 'news-modal-img') $('news-modal-figure')?.classList.remove('is-empty');
+    }
+  }, true);
+  /* صور فشلت قبل تحميل هذا السكربت */
+  document.querySelectorAll('#news-grid img').forEach(img => {
+    if(img.complete && img.getAttribute('src') && img.naturalWidth === 0) markMissing(img);
+  });
+})();
+</script>
 </body>
 </html>

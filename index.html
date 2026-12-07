@@ -1790,7 +1790,8 @@ body.site-high-contrast .sec-panel{
 <a class="dd-item" href="https://forms.office.com/r/jjFT1fhgpR" target="_blank" rel="noopener"><span class="dd-dot"></span>استبيان قياس جودة تجربة المتدرب عن خدمة التدريب التعاوني للكليات التقنية</a>
 </div>
 </div>
-<a class="nav-btn" href="https://calendertutc144710.netlify.app/" target="_blank">التقويم التدريبي</a>
+<!-- [TCAL] الرابط الخارجي السابق محفوظ للاسترجاع: href="https://calendertutc144710.netlify.app/" target="_blank" -->
+<a class="nav-btn" href="#training-calendar" data-tcal-link>التقويم التدريبي</a>
 <button type="button" class="nav-btn" aria-haspopup="dialog" onclick="openDialog('privacy-modal', this)">سياسة الخصوصية</button>
 </div>
 </nav>
@@ -2602,6 +2603,16 @@ body.site-high-contrast .holiday-ticker-item{color:#fff}
 </div>
 </div>
 </div>
+<!-- ====== التقويم التدريبي (SPA) — يظهر بدل الهيرو و#main-content عند #training-calendar ======
+     يُعبّأ من script#training-calendar-spa. للاسترجاع: احذف هذه الكتلة + style#training-calendar-spa-css
+     + script#training-calendar-spa، وأعد رابط زر «التقويم التدريبي» من التعليق داخل القائمة. -->
+<div class="content tcal-view" id="training-calendar-view" dir="rtl" aria-label="التقويم التدريبي" hidden>
+<div class="tcal-page" data-tcal-page="home"></div>
+<div class="tcal-page" data-tcal-page="weeks" hidden></div>
+<div class="tcal-page" data-tcal-page="events" hidden></div>
+<div class="tcal-page" data-tcal-page="timeline" hidden></div>
+</div>
+<!-- ====== /التقويم التدريبي ====== -->
 <!-- أزرار جانبية -->
 <button id="top-btn" type="button" aria-label="العودة إلى الأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})" onmouseout="this.style.background='#005B85';this.style.transform='scale(1)'" onmouseover="this.style.background='#005B85';this.style.transform='scale(1.1)'" style="display:flex;align-items:center;justify-content:center;position:fixed;left:20px;bottom:30px;z-index:200;background:#005B85;background-repeat:no-repeat;border:none;color:#fff;width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:20px;box-shadow:0 4px 16px rgba(0,0,0,0.2);transition:background 0.15s,transform 0.15s">↑</button>
 <!-- تم حذف أزرار الروابط الجانبية بناءً على طلب المستخدم -->
@@ -11467,6 +11478,745 @@ html body #credit-btn:focus-visible:not(#__ap){ opacity:1 !important; outline:2p
   document.querySelectorAll('#news-grid img').forEach(img => {
     if(img.complete && img.getAttribute('src') && img.naturalWidth === 0) markMissing(img);
   });
+})();
+</script>
+<style id="training-calendar-spa-css">
+/* ====================================================================
+   التقويم التدريبي (SPA) — الفصل التدريبي الثاني 1448/1449 هـ
+   - body.tcal-mode يخفي الهيرو والمحتوى الرئيسي ويُظهر #training-calendar-view؛ الهيدر والقائمة ثابتان.
+   - ألوان البوابة فقط: الأزرق #005B85 · الفيروزي #1FBBB4 · الأبيض #FFFFFF (ودرجاتها بالشفافية).
+   - البطاقات بلغة بطاقات الموقع: زوايا 16px، حد خفيف، ظل ناعم.
+   للاسترجاع: احذف هذه الطبقة + #training-calendar-view + script#training-calendar-spa، وأعد رابط زر القائمة.
+   ==================================================================== */
+html body.tcal-mode #hero-slider,
+html body.tcal-mode #main-content{ display:none !important; }
+html body #training-calendar-view[hidden]{ display:none !important; }
+html body #training-calendar-view{
+  --tc-blue:#005B85; --tc-teal:#1FBBB4; --tc-white:#FFFFFF;
+  --tc-text-2:rgba(0,91,133,.85);              /* نص ثانوي — تباين ≥ 5:1 على الأبيض */
+  --tc-line:rgba(0,91,133,.14);                /* حدود البطاقات */
+  --tc-line-soft:rgba(0,91,133,.08);           /* فواصل الصفوف */
+  --tc-holiday:rgba(31,187,180,.14);           /* تظليل صفوف الإجازات */
+  --tc-tint:rgba(31,187,180,.12);              /* خلفية الأيقونات والملاحظات */
+  --tc-shadow:0 3px 30px rgba(0,91,133,.06);
+  --tc-shadow-h:0 6px 30px rgba(0,91,133,.14);
+  display:block; direction:rtl; text-align:right; color:var(--tc-blue);
+  padding-top:24px !important; padding-bottom:32px !important; min-height:60vh;
+}
+html body #training-calendar-view .tcal-page[hidden]{ display:none !important; }
+html body #training-calendar-view .tcal-page{ display:flex; flex-direction:column; gap:20px; }
+html body #training-calendar-view :is(h2, h3, h4, p, ul, dl, dd){ margin:0 !important; }
+html body #training-calendar-view :is(ul){ list-style:none; padding:0 !important; }
+html body #training-calendar-view h2[tabindex]:focus,
+html body #training-calendar-view h2[tabindex]:focus-visible{ outline:none !important; box-shadow:none !important; }
+html body #training-calendar-view svg{ flex:0 0 auto; }
+html body #training-calendar-view .tcal-d{ unicode-bidi:isolate; direction:ltr; display:inline-block; }
+html body #training-calendar-view .tcal-sr{
+  position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* --- الشريط الرئيسي --- */
+html body #training-calendar-view .tcal-hero{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:24px 28px; border-radius:16px !important; color:var(--tc-white);
+  background:linear-gradient(to left bottom, #005B85, #1FBBB4) !important;
+}
+html body #training-calendar-view .tcal-hero h2{ font-size:26px !important; line-height:1.4; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body #training-calendar-view .tcal-hero p{ font-size:14px; margin-top:4px !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+
+/* --- رأس الأقسام الفرعية --- */
+html body #training-calendar-view .tcal-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px 16px; flex-wrap:wrap;
+  padding:20px 24px; border:0 !important; border-radius:16px !important; box-shadow:none;
+  background:linear-gradient(to left bottom, #005B85, #1FBBB4) !important;
+}
+html body #training-calendar-view .tcal-bar .tcal-ico{ background:rgba(255,255,255,.16) !important; color:#fff; }
+html body #training-calendar-view .tcal-bar-title{ display:flex; align-items:center; gap:12px; min-width:0; }
+html body #training-calendar-view .tcal-bar h2{ font-size:22px !important; line-height:1.4; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body #training-calendar-view .tcal-bar-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+html body #training-calendar-view .tcal-filter{
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 20px;
+  border-radius:999px !important; font-size:14px; line-height:1.2; cursor:pointer; white-space:nowrap;
+  background:var(--tc-blue) !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+  border:1px solid #fff !important; box-shadow:none !important;
+  transition:background-color var(--m-hover, .15s) ease, color var(--m-hover, .15s) ease;
+}
+html body #training-calendar-view .tcal-filter:hover,
+html body #training-calendar-view .tcal-filter[aria-pressed="true"]{ background:#fff !important; color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important; }
+html body #training-calendar-view .tcal-filter[aria-pressed="true"]:hover{ background:rgba(255,255,255,.16) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body #training-calendar-view .tcal-filter[aria-busy="true"]{ cursor:progress; }
+html body #training-calendar-view .tcal-filter:focus-visible{ outline:3px solid var(--tc-teal) !important; outline-offset:2px; }
+
+/* --- أزرار العودة --- */
+html body #training-calendar-view .tcal-back{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 18px;
+  border-radius:999px !important; font-size:14px; line-height:1.2; cursor:pointer; white-space:nowrap;
+  background:#fff !important; color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important;
+  border:1px solid var(--tc-blue) !important; box-shadow:none !important;
+  transition:background-color var(--m-hover, .15s) ease, color var(--m-hover, .15s) ease;
+}
+html body #training-calendar-view .tcal-back svg{ width:18px; height:18px; }
+html body #training-calendar-view .tcal-back:hover{ background:var(--tc-blue) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body #training-calendar-view :is(.tcal-hero, .tcal-bar) .tcal-back{ border-color:#fff !important; }
+html body #training-calendar-view :is(.tcal-hero, .tcal-bar) .tcal-back:hover{ background:rgba(255,255,255,.16) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body #training-calendar-view :is(.tcal-back, .tcal-go):focus-visible{ outline:3px solid var(--tc-teal) !important; outline-offset:2px; }
+html body #training-calendar-view :is(.tcal-hero, .tcal-bar) :is(.tcal-back, .tcal-filter):focus-visible{ outline-color:#fff !important; }
+
+/* --- أيقونة مربعة --- */
+html body #training-calendar-view .tcal-ico{
+  display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex:0 0 44px;
+  border-radius:12px !important; background:var(--tc-tint) !important; color:var(--tc-blue);
+}
+html body #training-calendar-view .tcal-ico svg{ width:24px; height:24px; }
+
+/* --- النص المباشر للحالة + شارة «اليوم» --- */
+html body #training-calendar-view .tcal-when{ font-size:13px; line-height:1.6; color:var(--tc-blue); -webkit-text-fill-color:var(--tc-blue); }
+html body #training-calendar-view .tcal-when.is-active::before{
+  content:""; display:inline-block; width:8px; height:8px; margin-inline-end:6px; vertical-align:middle;
+  border-radius:50% !important; background:var(--tc-teal);
+}
+html body #training-calendar-view .tcal-when.is-past{ color:var(--tc-text-2); -webkit-text-fill-color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-badge{
+  display:inline-flex; align-items:center; padding:2px 10px; font-size:12px; line-height:1.6; white-space:nowrap;
+  border-radius:999px !important; background:var(--tc-blue) !important; color:#fff !important; -webkit-text-fill-color:#fff !important;
+}
+
+/* --- بطاقات الحالة --- */
+html body #training-calendar-view .tcal-stats{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
+html body #training-calendar-view .tcal-stat{
+  display:flex; flex-direction:column; gap:6px; padding:18px; min-width:0;
+  background:#fff; border:1px solid var(--tc-line); border-radius:16px !important; box-shadow:var(--tc-shadow);
+}
+html body #training-calendar-view .tcal-stat-label{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-stat-label svg{ width:18px; height:18px; color:var(--tc-teal); }
+html body #training-calendar-view .tcal-stat-value{ font-size:19px; line-height:1.45; color:var(--tc-blue); }
+html body #training-calendar-view .tcal-stat-sub{ font-size:13px; line-height:1.7; color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-progress{ height:6px; margin-top:4px; background:var(--tc-tint); border-radius:999px !important; overflow:hidden; }
+html body #training-calendar-view .tcal-progress > span{ display:block; height:100%; background:linear-gradient(to left, #005B85, #1FBBB4); border-radius:999px !important; }
+
+/* --- أزرار الأقسام الثلاثة --- */
+html body #training-calendar-view .tcal-sections{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+html body #training-calendar-view .tcal-go{
+  display:flex; align-items:center; gap:14px; width:100%; padding:20px; text-align:right; cursor:pointer;
+  background:#fff !important; border:1px solid var(--tc-line) !important; border-radius:16px !important; box-shadow:var(--tc-shadow) !important;
+  color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important;
+  transition:box-shadow var(--m-hover, .15s) ease, border-color var(--m-hover, .15s) ease;
+}
+html body #training-calendar-view .tcal-go:hover{ border-color:var(--tc-blue) !important; box-shadow:var(--tc-shadow-h) !important; }
+html body #training-calendar-view .tcal-go-text{ display:flex; flex-direction:column; gap:3px; flex:1 1 auto; min-width:0; }
+html body #training-calendar-view .tcal-go-title{ font-size:17px; color:var(--tc-blue); -webkit-text-fill-color:var(--tc-blue); }
+html body #training-calendar-view .tcal-go-desc{ font-size:13px; color:var(--tc-text-2); -webkit-text-fill-color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-go-arrow{ width:20px; height:20px; color:var(--tc-teal); transition:translate var(--m-hover, .15s) ease; }
+@media (hover:hover){ html body #training-calendar-view .tcal-go:hover .tcal-go-arrow{ translate:-4px 0; } }
+
+/* --- الأسابيع: شبكة موحّدة (RTL على كل المقاسات) --- */
+html body #training-calendar-view .tcal-legend{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; font-size:13px; color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-legend > span{ display:inline-flex; align-items:center; gap:8px; }
+html body #training-calendar-view .tcal-swatch{
+  display:inline-block; width:28px; height:16px; background:var(--tc-holiday); border:1px solid var(--tc-line); border-radius:4px !important;
+}
+html body #training-calendar-view .tcal-weeks{
+  display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; direction:rtl; align-items:stretch;
+}
+html body #training-calendar-view .tcal-week{
+  position:relative; display:flex; flex-direction:column; min-width:0;
+  background:#fff; border:1px solid var(--tc-line); border-radius:0 !important; box-shadow:var(--tc-shadow);
+}
+/* زوايا قائمة لبطاقات الأسابيع وصفوفها — تخصيص 4×ID يتجاوز القاعدة العامة (3×ID) التي تفرض 10px */
+html body #training-calendar-view:not(#_r1):not(#_r2):not(#_r3) :is(.tcal-week, .tcal-week *:not(.tcal-badge)){ border-radius:0 !important; }
+html body #training-calendar-view .tcal-week.is-current{ border:2px solid var(--tc-teal); }
+html body #training-calendar-view .tcal-week-name{
+  padding:14px 12px 12px; font-size:16px !important; line-height:1.4; border-bottom:1px solid var(--tc-line);
+  color:var(--tc-teal) !important; -webkit-text-fill-color:var(--tc-teal) !important;
+}
+html body #training-calendar-view .tcal-day{
+  display:grid; grid-template-columns:52px minmax(0,1fr) auto; align-items:center; column-gap:6px;
+  min-height:56px; padding:8px 12px; border-bottom:1px solid var(--tc-line-soft); background:#fff;
+}
+html body #training-calendar-view .tcal-day:last-child{ border-bottom:0; }
+html body #training-calendar-view .tcal-day.is-holiday{ background:var(--tc-holiday); }
+html body #training-calendar-view .tcal-day-name{ font-size:13px; color:var(--tc-blue); }
+html body #training-calendar-view .tcal-day-dates{ display:flex; flex-direction:column; gap:1px; line-height:1.5; min-width:0; }
+html body #training-calendar-view .tcal-day-h{ font-size:13.5px; color:var(--tc-blue); }
+html body #training-calendar-view .tcal-day-g{ font-size:12px; color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-day-tag:empty{ display:none; }
+html body #training-calendar-view .tcal-day .tcal-badge{ padding:1px 8px; font-size:11.5px; }
+
+/* --- الأحداث: نصوص بلا أيقونات --- */
+html body #training-calendar-view .tcal-list{ display:flex; flex-direction:column; gap:12px; }
+html body #training-calendar-view .tcal-ev{
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 20px;
+  padding:16px 20px; background:#fff; border:1px solid var(--tc-line); border-radius:16px !important; box-shadow:var(--tc-shadow);
+}
+html body #training-calendar-view .tcal-ev.is-next{ border:2px solid var(--tc-teal); }
+html body #training-calendar-view .tcal-ev-main{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+html body #training-calendar-view .tcal-ev-title{ font-size:16px !important; line-height:1.5; color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important; }
+html body #training-calendar-view .tcal-ev-date{ font-size:13.5px; line-height:1.7; color:var(--tc-blue); }
+html body #training-calendar-view .tcal-ev-meta{ font-size:13px; line-height:1.7; color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-ev-when .tcal-when{ font-size:15px; }
+html body #training-calendar-view .tcal-ev.is-past :is(.tcal-ev-title, .tcal-ev-date){ color:var(--tc-text-2) !important; -webkit-text-fill-color:var(--tc-text-2) !important; }
+
+/* --- الخط الزمني --- */
+html body #training-calendar-view .tcal-group{ display:flex; flex-direction:column; gap:12px; }
+html body #training-calendar-view .tcal-group-head{ display:flex; align-items:center; gap:8px; font-size:17px !important; color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important; }
+html body #training-calendar-view .tcal-group-head::before{ content:""; width:4px; height:22px; background:var(--tc-teal); border-radius:4px !important; }
+html body #training-calendar-view .tcal-tl{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+html body #training-calendar-view .tcal-task{
+  position:relative; display:flex; flex-direction:column; gap:8px; padding:18px; min-width:0;
+  background:#fff; border:1px solid var(--tc-line); border-radius:16px !important; box-shadow:var(--tc-shadow);
+}
+html body #training-calendar-view .tcal-task.is-active{ border:2px solid var(--tc-teal); }
+html body #training-calendar-view .tcal-task-title{
+  font-size:18px !important; line-height:1.5; font-weight:700 !important;
+  color:var(--tc-teal) !important; -webkit-text-fill-color:var(--tc-teal) !important;
+}
+html body #training-calendar-view .tcal-task-dates{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px 12px; margin:0 !important; font-size:15px; line-height:1.7; color:var(--tc-blue); }
+html body #training-calendar-view .tcal-task-dates dt{ color:var(--tc-text-2); }
+html body #training-calendar-view .tcal-task-note{ font-size:12.5px; line-height:1.7; padding:8px 10px; background:var(--tc-tint); color:var(--tc-blue); border-radius:10px !important; }
+html body #training-calendar-view .tcal-task.is-past .tcal-task-dates{ color:var(--tc-text-2) !important; -webkit-text-fill-color:var(--tc-text-2) !important; }
+/* تصفية «ما المتاح حاليًا؟»: لمعة تمر من اليمين لليسار مع blur مؤقت، ثم ظهور النتائج */
+html body #training-calendar-view .tcal-tl-body{ position:relative; display:flex; flex-direction:column; gap:20px; }
+html body #training-calendar-view .tcal-tl-body > *{ transition:filter .25s ease, opacity .25s ease; }
+html body #training-calendar-view .tcal-tl-body.is-filtering{ overflow:hidden; pointer-events:none; }
+html body #training-calendar-view .tcal-tl-body.is-filtering > *{ filter:blur(2px); opacity:.85; }
+html body #training-calendar-view .tcal-tl-body.is-filtering::after{
+  content:""; position:absolute; z-index:4; pointer-events:none;
+  /* مربع بطول قطر الجزء الظاهر، متمركز عليه — فيبقى مسار اللمعة قطريًا 45° بأي نسبة عرض/ارتفاع */
+  width:var(--sheen-d, 100%); height:var(--sheen-d, 100%); left:50%; top:calc(var(--sheen-top, 0px) + var(--sheen-h, 0px) / 2);
+  transform:translate(-50%, -50%);
+  background-image:linear-gradient(225deg, rgba(31,187,180,0) 42%, rgba(31,187,180,.30) 47%, rgba(255,255,255,.95) 50%, rgba(31,187,180,.30) 53%, rgba(31,187,180,0) 58%);
+  background-size:300% 300%; background-repeat:no-repeat;
+  animation:tcal-sheen 1.4s cubic-bezier(.4, 0, .6, 1) both;
+}
+/* الخلفية ثلاثة أضعاف المساحة والشريط في منتصفها: يبدأ خارج الزاوية العليا اليمنى وينتهي خارج الزاوية السفلى اليسرى */
+@keyframes tcal-sheen{ from{ background-position:31% 69%; } to{ background-position:69% 31%; } }
+html body #training-calendar-view .tcal-tl-body.is-revealing > *{ animation:tcal-reveal .32s ease both; }
+@keyframes tcal-reveal{ from{ opacity:0; filter:blur(2px); } to{ opacity:1; filter:none; } }
+
+/* --- تفاعل البطاقات: العنوان أزرق + تكبير 1.02 دون تحريك الشبكة (transform لا يغيّر التخطيط) --- */
+html body #training-calendar-view :is(.tcal-week, .tcal-task){
+  transform-origin:center; transition:transform .28s ease, box-shadow .28s ease;
+}
+html body #training-calendar-view :is(.tcal-week-name, .tcal-task-title){ transition:color .28s ease, -webkit-text-fill-color .28s ease; }
+@media (hover:hover){
+  html body #training-calendar-view :is(.tcal-week, .tcal-task):hover{ transform:scale(1.02); z-index:5; box-shadow:var(--tc-shadow-h); }
+  html body #training-calendar-view .tcal-week:hover .tcal-week-name,
+  html body #training-calendar-view .tcal-task:hover .tcal-task-title{ color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important; }
+}
+html body #training-calendar-view .tcal-week:focus-visible{ outline:3px solid var(--tc-teal) !important; outline-offset:2px; z-index:5; }
+html body #training-calendar-view .tcal-week:focus-visible .tcal-week-name{ color:var(--tc-blue) !important; -webkit-text-fill-color:var(--tc-blue) !important; }
+
+/* --- تلميح المناسبات: تدرّج الترويسة + نص أبيض --- */
+html body #training-calendar-view :is(.tcal-tip, .tcal-day-tip){
+  position:absolute; z-index:6; pointer-events:none; opacity:0; visibility:hidden;
+  padding:10px 14px; font-size:13px; line-height:1.7; text-align:right;
+  background:linear-gradient(to left bottom, #005B85, #1FBBB4) !important;
+  color:#fff !important; -webkit-text-fill-color:#fff !important; border-radius:10px !important;
+  box-shadow:0 8px 24px rgba(0,91,133,.25);
+  transition:opacity .18s ease, visibility .18s ease, transform .18s ease; transform:translateY(4px);
+}
+html body #training-calendar-view .tcal-tip{ right:8px; left:8px; bottom:calc(100% + 8px); }
+html body #training-calendar-view .tcal-tip ul{ display:flex; flex-direction:column; gap:4px; }
+html body #training-calendar-view .tcal-tip *{ color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body #training-calendar-view .tcal-tip-day{ opacity:.9; }
+@media (hover:hover){
+  html body #training-calendar-view .tcal-week.has-tip:hover .tcal-tip{ opacity:1; visibility:visible; transform:none; }
+}
+html body #training-calendar-view .tcal-week.has-tip:focus-visible .tcal-tip{ opacity:1; visibility:visible; transform:none; }
+html body #training-calendar-view .tcal-day{ position:relative; }
+html body #training-calendar-view .tcal-day[data-tip]{ cursor:pointer; }
+html body #training-calendar-view .tcal-day-tip{ right:12px; bottom:calc(100% - 4px); max-width:calc(100% - 24px); white-space:normal; }
+html body #training-calendar-view .tcal-day.is-tipped{ z-index:6; box-shadow:inset 0 0 0 2px var(--tc-teal); }
+html body #training-calendar-view .tcal-day.is-tipped .tcal-day-tip{ opacity:1; visibility:visible; transform:none; }
+@media (hover:hover){ html body #training-calendar-view .tcal-day[data-tip]{ cursor:default; } }
+html body #training-calendar-view .tcal-empty{ padding:18px; text-align:center; font-size:14px; color:var(--tc-text-2); background:#fff; border:1px dashed var(--tc-line); border-radius:16px !important; }
+
+/* --- التجاوب --- */
+@media (max-width:1100px){
+  html body #training-calendar-view .tcal-weeks{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+}
+@media (max-width:900px){
+  html body #training-calendar-view .tcal-stats{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  html body #training-calendar-view .tcal-weeks{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  html body #training-calendar-view .tcal-tl{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (max-width:720px){
+  html body #training-calendar-view .tcal-sections{ grid-template-columns:1fr; }
+  html body #training-calendar-view .tcal-weeks{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  html body #training-calendar-view .tcal-hero{ padding:20px; }
+  html body #training-calendar-view .tcal-hero h2{ font-size:22px !important; }
+  html body #training-calendar-view .tcal-ev{ grid-template-columns:1fr; }
+}
+@media (max-width:520px){
+  html body #training-calendar-view{ padding-top:16px !important; }
+  html body #training-calendar-view .tcal-stats,
+  html body #training-calendar-view .tcal-weeks,
+  html body #training-calendar-view .tcal-tl{ grid-template-columns:1fr; }
+  html body #training-calendar-view .tcal-bar-actions{ width:100%; }
+  html body #training-calendar-view .tcal-bar-actions > *{ flex:1 1 100%; }
+  html body #training-calendar-view .tcal-hero .tcal-back{ width:100%; }
+}
+@media (prefers-reduced-motion: reduce){
+  html body #training-calendar-view *{ transition:none !important; }
+  html body #training-calendar-view .tcal-tl-body > *,
+  html body #training-calendar-view .tcal-tl-body::after{ animation:none !important; filter:none !important; }
+  html body #training-calendar-view :is(.tcal-week, .tcal-task):hover{ transform:none !important; }
+}
+@media print{
+  html body #training-calendar-view .tcal-back{ display:none !important; }
+}
+</style>
+<script id="training-calendar-spa">
+/* ====================================================================
+   التقويم التدريبي (SPA) — الفصل التدريبي الثاني 1448/1449 هـ · الكلية التقنية بالأسياح
+   - المسارات: #training-calendar (الواجهة) · /weeks · /events · /timeline
+   - كل الحسابات بتوقيت Asia/Riyadh، والعدادات بالأيام.
+   - البيانات (TCAL_DATA) منقولة من:
+       01-training-calendar-1448-1449.md (19 أسبوعًا · 95 يومًا)
+       02-holidays-events-1448-1449.md (الإجازات + بقية الأحداث)
+       03-trainee-timeline-1448-1449.md (بنود الخط الزمني)
+   للاسترجاع: احذف هذا السكربت + style#training-calendar-spa-css + #training-calendar-view، وأعد رابط زر القائمة.
+   ==================================================================== */
+(function(){
+  'use strict';
+  const D = {"weeks":[{"n":1,"days":[{"g":"2027-01-17","h":"1448-08-09"},{"g":"2027-01-18","h":"1448-08-10"},{"g":"2027-01-19","h":"1448-08-11"},{"g":"2027-01-20","h":"1448-08-12"},{"g":"2027-01-21","h":"1448-08-13"}]},{"n":2,"days":[{"g":"2027-01-24","h":"1448-08-16"},{"g":"2027-01-25","h":"1448-08-17"},{"g":"2027-01-26","h":"1448-08-18"},{"g":"2027-01-27","h":"1448-08-19"},{"g":"2027-01-28","h":"1448-08-20"}]},{"n":3,"days":[{"g":"2027-01-31","h":"1448-08-23"},{"g":"2027-02-01","h":"1448-08-24"},{"g":"2027-02-02","h":"1448-08-25"},{"g":"2027-02-03","h":"1448-08-26"},{"g":"2027-02-04","h":"1448-08-27"}]},{"n":4,"days":[{"g":"2027-02-07","h":"1448-08-30"},{"g":"2027-02-08","h":"1448-09-01"},{"g":"2027-02-09","h":"1448-09-02"},{"g":"2027-02-10","h":"1448-09-03"},{"g":"2027-02-11","h":"1448-09-04"}]},{"n":5,"days":[{"g":"2027-02-14","h":"1448-09-07"},{"g":"2027-02-15","h":"1448-09-08"},{"g":"2027-02-16","h":"1448-09-09"},{"g":"2027-02-17","h":"1448-09-10"},{"g":"2027-02-18","h":"1448-09-11"}]},{"n":6,"days":[{"g":"2027-02-21","h":"1448-09-14"},{"g":"2027-02-22","h":"1448-09-15"},{"g":"2027-02-23","h":"1448-09-16"},{"g":"2027-02-24","h":"1448-09-17"},{"g":"2027-02-25","h":"1448-09-18"}]},{"n":7,"days":[{"g":"2027-03-14","h":"1448-10-06"},{"g":"2027-03-15","h":"1448-10-07"},{"g":"2027-03-16","h":"1448-10-08"},{"g":"2027-03-17","h":"1448-10-09"},{"g":"2027-03-18","h":"1448-10-10"}]},{"n":8,"days":[{"g":"2027-03-21","h":"1448-10-13"},{"g":"2027-03-22","h":"1448-10-14"},{"g":"2027-03-23","h":"1448-10-15"},{"g":"2027-03-24","h":"1448-10-16"},{"g":"2027-03-25","h":"1448-10-17"}]},{"n":9,"days":[{"g":"2027-03-28","h":"1448-10-20"},{"g":"2027-03-29","h":"1448-10-21"},{"g":"2027-03-30","h":"1448-10-22"},{"g":"2027-03-31","h":"1448-10-23"},{"g":"2027-04-01","h":"1448-10-24"}]},{"n":10,"days":[{"g":"2027-04-04","h":"1448-10-27"},{"g":"2027-04-05","h":"1448-10-28"},{"g":"2027-04-06","h":"1448-10-29"},{"g":"2027-04-07","h":"1448-10-30"},{"g":"2027-04-08","h":"1448-11-01"}]},{"n":11,"days":[{"g":"2027-04-11","h":"1448-11-04"},{"g":"2027-04-12","h":"1448-11-05"},{"g":"2027-04-13","h":"1448-11-06"},{"g":"2027-04-14","h":"1448-11-07"},{"g":"2027-04-15","h":"1448-11-08"}]},{"n":12,"days":[{"g":"2027-04-18","h":"1448-11-11"},{"g":"2027-04-19","h":"1448-11-12"},{"g":"2027-04-20","h":"1448-11-13"},{"g":"2027-04-21","h":"1448-11-14"},{"g":"2027-04-22","h":"1448-11-15"}]},{"n":13,"days":[{"g":"2027-04-25","h":"1448-11-18"},{"g":"2027-04-26","h":"1448-11-19"},{"g":"2027-04-27","h":"1448-11-20"},{"g":"2027-04-28","h":"1448-11-21"},{"g":"2027-04-29","h":"1448-11-22"}]},{"n":14,"days":[{"g":"2027-05-02","h":"1448-11-25"},{"g":"2027-05-03","h":"1448-11-26"},{"g":"2027-05-04","h":"1448-11-27"},{"g":"2027-05-05","h":"1448-11-28"},{"g":"2027-05-06","h":"1448-11-29"}]},{"n":15,"days":[{"g":"2027-05-23","h":"1448-12-17"},{"g":"2027-05-24","h":"1448-12-18"},{"g":"2027-05-25","h":"1448-12-19"},{"g":"2027-05-26","h":"1448-12-20"},{"g":"2027-05-27","h":"1448-12-21"}]},{"n":16,"days":[{"g":"2027-05-30","h":"1448-12-24"},{"g":"2027-05-31","h":"1448-12-25"},{"g":"2027-06-01","h":"1448-12-26"},{"g":"2027-06-02","h":"1448-12-27"},{"g":"2027-06-03","h":"1448-12-28"}]},{"n":17,"days":[{"g":"2027-06-06","h":"1449-01-01"},{"g":"2027-06-07","h":"1449-01-02"},{"g":"2027-06-08","h":"1449-01-03"},{"g":"2027-06-09","h":"1449-01-04"},{"g":"2027-06-10","h":"1449-01-05"}]},{"n":18,"days":[{"g":"2027-06-13","h":"1449-01-08"},{"g":"2027-06-14","h":"1449-01-09"},{"g":"2027-06-15","h":"1449-01-10"},{"g":"2027-06-16","h":"1449-01-11"},{"g":"2027-06-17","h":"1449-01-12"}]},{"n":19,"days":[{"g":"2027-06-20","h":"1449-01-15"},{"g":"2027-06-21","h":"1449-01-16"},{"g":"2027-06-22","h":"1449-01-17"},{"g":"2027-06-23","h":"1449-01-18"},{"g":"2027-06-24","h":"1449-01-19"}]}],"holidays":[{"name":"إجازة يوم التأسيس","start":{"g":"2027-02-19","h":"1448-09-12"},"end":{"g":"2027-02-22","h":"1448-09-15"},"ret":{"g":"2027-02-23","h":"1448-09-16"},"days":4},{"name":"إجازة عيد الفطر","start":{"g":"2027-02-26","h":"1448-09-19"},"end":{"g":"2027-03-13","h":"1448-10-05"},"ret":{"g":"2027-03-14","h":"1448-10-06"},"days":16},{"name":"إجازة إضافية","start":{"g":"2027-04-11","h":"1448-11-04"},"end":{"g":"2027-04-11","h":"1448-11-04"},"ret":{"g":"2027-04-12","h":"1448-11-05"},"days":1},{"name":"إجازة عيد الأضحى","start":{"g":"2027-05-07","h":"1448-12-01"},"end":{"g":"2027-05-22","h":"1448-12-16"},"ret":{"g":"2027-05-23","h":"1448-12-17"},"days":16},{"name":"إجازة نهاية العام التدريبي","start":{"g":"2027-06-24","h":"1449-01-19"},"end":null,"ret":null,"days":null}],"events":[{"name":"بداية التدريب للفصل الثاني","date":{"g":"2027-01-17","h":"1448-08-09"},"note":"أول يوم ظاهر في الأسبوع 1."},{"name":"بداية اختبارات الفصل الثاني","date":{"g":"2027-06-13","h":"1449-01-08"},"note":"تاريخ آخر اختبار غير مذكور في التقويم."}],"timeline":[{"n":2,"cat":"التسجيل والقيد ومعادلة المقررات","title":"إتاحة شاشة تسجيل المقررات لمسجلي الأقسام والمرشدين الأكاديميين (الفترة الأولى)","who":"المنشأة","kind":"facility","start":{"g":"2026-12-01","h":"1448-06-21"},"startText":null,"end":{"g":"2026-12-26","h":"1448-07-17"},"single":null,"note":null},{"n":3,"cat":"التسجيل والقيد ومعادلة المقررات","title":"التسجيل أونلاين للمتدربين المستمرين (الفترة الأولى)","who":"المتدرب","kind":"trainee","start":{"g":"2026-12-06","h":"1448-06-26"},"startText":null,"end":{"g":"2026-12-26","h":"1448-07-17"},"single":null,"note":null},{"n":4,"cat":"التسجيل والقيد ومعادلة المقررات","title":"إتاحة شاشة تسجيل المقررات لمسجلي الأقسام والمرشدين الأكاديميين (الفترة الثانية)","who":"المنشأة","kind":"facility","start":{"g":"2027-01-10","h":"1448-08-02"},"startText":null,"end":{"g":"2027-02-06","h":"1448-08-29"},"single":null,"note":null},{"n":5,"cat":"التسجيل والقيد ومعادلة المقررات","title":"التسجيل أونلاين للمتدربين المستمرين (الفترة الثانية)","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-16","h":"1448-08-08"},"single":null,"note":null},{"n":6,"cat":"التسجيل والقيد ومعادلة المقررات","title":"فترة تقديم المتدربين لإعادة القيد","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-16","h":"1448-08-08"},"single":null,"note":null},{"n":7,"cat":"التسجيل والقيد ومعادلة المقررات","title":"فترة إعادة القيد عن طريق المنشأة","who":"المنشأة","kind":"facility","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":8,"cat":"التسجيل والقيد ومعادلة المقررات","title":"فترة اعتماد طلبات إعادة القيد","who":"المنشأة","kind":"facility","start":null,"startText":"عند إنشاء الطلب تلقائيًا","end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":9,"cat":"التسجيل والقيد ومعادلة المقررات","title":"فترة تقديم المتدربين لطلبات معادلة المقررات","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-02-06","h":"1448-08-29"},"single":null,"note":null},{"n":10,"cat":"التسجيل والقيد ومعادلة المقررات","title":"فترة تقديم المتدربين لطلب حذف وإضافة مقرر","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-17","h":"1448-08-09"},"startText":null,"end":{"g":"2027-01-23","h":"1448-08-15"},"single":null,"note":null},{"n":11,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تقديم المتدربين لطلب تغيير التخصص","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-16","h":"1448-08-08"},"single":null,"note":null},{"n":12,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تقديم المتدربين للتحويل من فترة صباحية إلى مسائية","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-16","h":"1448-08-08"},"single":null,"note":null},{"n":13,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تقديم المتدربين لطلب النقل والزيارة","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-16","h":"1448-08-08"},"single":null,"note":null},{"n":14,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تقديم المتدربين للتأجيل","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-16","h":"1448-08-08"},"single":null,"note":null},{"n":15,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة اعتماد طلبات النقل والزيارة من المنشأة الأولى","who":"المنشأة","kind":"facility","start":null,"startText":null,"end":null,"single":null,"note":"عند إنشاء الطلب تلقائيًا"},{"n":16,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة اعتماد طلبات النقل والزيارة من المنشأة الثانية","who":"المنشأة","kind":"facility","start":null,"startText":"عند قبول الطلب من الكلية الأولى","end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":17,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تقديم النقل والزيارة عن طريق المنشأة (إنشاء الطلب من المنشأة الأولى)","who":"المنشأة","kind":"facility","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":18,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تنفيذ التأجيل عن طريق المنشأة","who":"المنشأة","kind":"facility","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":19,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة تغيير التخصص عن طريق المنشأة","who":"المنشأة","kind":"facility","start":{"g":"2027-01-11","h":"1448-08-03"},"startText":null,"end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":20,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة اعتماد طلبات تغيير التخصص","who":"المنشأة","kind":"facility","start":null,"startText":"عند إنشاء الطلب تلقائيًا","end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":21,"cat":"النقل والتحويل وتغيير التخصص والتأجيل","title":"فترة اعتماد طلبات النقل والزيارة عن طريق المنشأة (اعتماد الطلب من المنشأة الثانية)","who":"المنشأة","kind":"facility","start":null,"startText":"عند إنشاء الطلب تلقائيًا","end":{"g":"2027-01-19","h":"1448-08-11"},"single":null,"note":null},{"n":22,"cat":"الانسحاب","title":"فترة تقديم المتدربين للانسحاب الفصلي","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-17","h":"1448-08-09"},"startText":null,"end":{"g":"2027-04-01","h":"1448-10-24"},"single":null,"note":null},{"n":23,"cat":"الانسحاب","title":"فترة اعتماد طلبات الانسحاب الفصلي من الكلية","who":"المنشأة","kind":"facility","start":null,"startText":null,"end":null,"single":null,"note":"عند إنشاء الطلب تلقائيًا ولمدة 10 أيام"},{"n":24,"cat":"الانسحاب","title":"فترة تقديم المتدربين لطلب الانسحاب من مقرر","who":"المتدرب","kind":"trainee","start":{"g":"2027-01-24","h":"1448-08-16"},"startText":null,"end":{"g":"2027-02-25","h":"1448-09-18"},"single":null,"note":null},{"n":25,"cat":"الحضور والدرجات والتخرج","title":"آخر يوم للتعديل على الحضور والغياب من قبل المدربين","who":"المنشأة","kind":"facility","start":null,"startText":null,"end":null,"single":{"g":"2027-06-10","h":"1449-01-05"},"note":null},{"n":26,"cat":"الحضور والدرجات والتخرج","title":"تاريخ رصد الدرجات النهائية","who":"المنشأة","kind":"facility","start":{"g":"2026-09-20","h":"1448-04-09"},"startText":null,"end":{"g":"2027-06-22","h":"1449-01-17"},"single":null,"note":null},{"n":27,"cat":"الحضور والدرجات والتخرج","title":"إغلاق رصد الدرجات","who":"النظام (المركزي)","kind":"system","start":null,"startText":null,"end":null,"single":{"g":"2027-06-22","h":"1449-01-17"},"note":"ورد «يوم الثلاثاء في تمام الساعة 12 مساءً»، وتُرصد درجة غير مكتمل لجميع الدرجات التي لم تُرصد."},{"n":28,"cat":"الحضور والدرجات والتخرج","title":"احتساب المعدل وعمليات إنهاء الفصل التدريبي (مركزيًا لدى ديوان المؤسسة)","who":"النظام (المركزي)","kind":"system","start":null,"startText":null,"end":null,"single":{"g":"2027-06-22","h":"1449-01-17"},"note":null},{"n":29,"cat":"الحضور والدرجات والتخرج","title":"تشغيل عملية المطابقة والتسجيل المتوقع","who":"النظام (المركزي)","kind":"system","start":null,"startText":null,"end":null,"single":{"g":"2027-06-22","h":"1449-01-17"},"note":"تعمل العملية لمدة 48 ساعة"},{"n":30,"cat":"الحضور والدرجات والتخرج","title":"تنفيذ عمليات التخريج","who":"النظام (المركزي)","kind":"system","start":null,"startText":null,"end":null,"single":{"g":"2027-06-24","h":"1449-01-19"},"note":null}]};
+  const VIEW = document.getElementById('training-calendar-view');
+  if(!D || !VIEW) return;
+  const ROUTE = '#training-calendar';
+  const PAGES = ['home', 'weeks', 'events', 'timeline'];
+  const TZ = 'Asia/Riyadh';
+  const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+  const ORD = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر',
+    'الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر'];
+  const ICON = {
+    calendar: '<path style="fill:none!important;stroke:currentColor!important" d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path style="fill:none!important;stroke:currentColor!important" d="M16 3v4M8 3v4M4 11h16"/>',
+    grid: '<path style="fill:none!important;stroke:currentColor!important" d="M4 4h6v6h-6zM14 4h6v6h-6zM4 14h6v6h-6zM14 14h6v6h-6z"/>',
+    flag: '<path style="fill:none!important;stroke:currentColor!important" d="M5 21v-16M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0"/>',
+    route: '<path style="fill:none!important;stroke:currentColor!important" d="M4 6h16M4 12h10M4 18h6"/><path style="fill:none!important;stroke:currentColor!important" d="M18 15v6M15 18h6"/>',
+    clock: '<path style="fill:none!important;stroke:currentColor!important" d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path style="fill:none!important;stroke:currentColor!important" d="M12 7v5l3 3"/>',
+    pulse: '<path style="fill:none!important;stroke:currentColor!important" d="M3 12h4l3 8l4 -16l3 8h4"/>',
+    sun: '<path style="fill:none!important;stroke:currentColor!important" d="M8 12a4 4 0 1 0 8 0a4 4 0 0 0 -8 0M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7 .7M18.4 5.6l-.7 .7M17.7 17.7l.7 .7M6.3 17.7l-.7 .7"/>',
+    back: '<path style="fill:none!important;stroke:currentColor!important" d="M9 6l6 6l-6 6"/>',
+    arrow: '<path style="fill:none!important;stroke:currentColor!important" d="M15 6l-6 6l6 6"/>',
+    home: '<path style="fill:none!important;stroke:currentColor!important" d="M5 12l-2 0l9 -9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/>',
+    ret: '<path style="fill:none!important;stroke:currentColor!important" d="M9 14l-4 -4l4 -4M5 10h11a4 4 0 1 1 0 8h-1"/>'
+  };
+  const svg = (k, cls) => `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- التاريخ بتوقيت الرياض ---------- */
+  function todayISO(){
+    const p = {};
+    new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return `${p.year}-${p.month}-${p.day}`;
+  }
+  const utc = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const diff = (from, to) => Math.round((utc(to) - utc(from)) / 864e5);
+  const addDays = (iso, n) => new Date(utc(iso) + n * 864e5).toISOString().slice(0, 10);
+  function count(n){
+    const r = n % 100;
+    if(n === 1) return 'يوم واحد';
+    if(n === 2) return 'يومين';
+    if(r >= 3 && r <= 10) return `${n} أيام`;
+    if(n > 100 && r <= 2) return `${n} يوم`;
+    return `${n} يومًا`;
+  }
+  const duration = n => n === 2 ? 'يومان' : count(n);
+  function rel(n){
+    if(n === 0) return 'اليوم';
+    if(n === 1) return 'غدًا';
+    if(n === -1) return 'أمس';
+    return (n > 0 ? 'بعد ' : 'قبل ') + count(Math.abs(n));
+  }
+  const dd = x => `<bdi class="tcal-d" dir="ltr">${esc(x)}</bdi>`;
+  const fmtD = d => d ? `${dd(d.g)}م / ${dd(d.h)}هـ` : '—';
+  const HM = ['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثانية','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  function todayLabel(){
+    const now = new Date();
+    const fmt = (cal, o) => { try { return new Intl.DateTimeFormat(`ar-SA-u-ca-${cal}-nu-latn`, Object.assign({ timeZone: TZ }, o)).format(now); } catch(e){ return ''; } };
+    return {
+      weekday: fmt('gregory', { weekday: 'long' }),
+      hijri: (() => { try {
+        const p = {};
+        new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: TZ, day: 'numeric', month: 'numeric', year: 'numeric' })
+          .formatToParts(now).forEach(x => { p[x.type] = x.value; });
+        return `${parseInt(p.day, 10)} ${HM[parseInt(p.month, 10) - 1]} ${parseInt(p.year, 10)} هـ`;
+      } catch(e){ return ''; } })(),
+      greg: fmt('gregory', { day: 'numeric', month: 'long', year: 'numeric' })
+    };
+  }
+
+  /* ---------- بيانات مشتقة ---------- */
+  const HOL = D.holidays;
+  const holidayOn = iso => HOL.find(h => iso >= h.start.g && (!h.end || iso <= h.end.g)) || null;
+  const DAYS = [];
+  D.weeks.forEach((w, wi) => w.days.forEach((d, di) => DAYS.push({ g: d.g, h: d.h, week: wi, dow: di })));
+  const TRAINING = DAYS.filter(d => !holidayOn(d.g));
+  const FIRST = DAYS[0].g;
+  const LAST = DAYS[DAYS.length - 1].g;
+  const EXAMS = D.events.find(e => /اختبار/.test(e.name));
+  const EVENTS = [];
+  HOL.forEach(h => {
+    EVENTS.push({ date: h.start, kind: 'holiday', title: `بداية ${h.name}`, h });
+    if(h.ret) EVENTS.push({ date: h.ret, kind: 'return', title: `العودة للتدريب بعد ${h.name}`, h });
+  });
+  D.events.forEach(e => EVENTS.push({ date: e.date, kind: 'event', title: e.name, note: e.note }));
+  EVENTS.sort((a, b) => a.date.g < b.date.g ? -1 : a.date.g > b.date.g ? 1 : 0);
+  const LABEL = {};
+  EVENTS.forEach(e => { if(e.kind !== 'holiday') LABEL[e.date.g] = e.title; });
+
+  const weekSpan = w => ({ from: w.days[0].g, to: addDays(w.days[0].g, 6) });
+  const weekOf = t => D.weeks.findIndex(w => { const s = weekSpan(w); return t >= s.from && t <= s.to; });
+  const weekName = i => `الأسبوع ${ORD[i] || (i + 1)}`;
+  const nextEvent = t => EVENTS.find(e => e.date.g >= t) || null;
+
+  function semesterStatus(t){
+    const h = holidayOn(t);
+    if(t < FIRST) return { value: 'لم يبدأ التدريب', sub: `يبدأ التدريب ${rel(diff(t, FIRST))} · ${fmtD(DAYS[0])}` };
+    if(h && !h.end) return { value: 'انتهى الفصل التدريبي', sub: `${esc(h.name)} بدأت ${rel(diff(t, h.start.g))}`, chip: 'is-holiday' };
+    if(h) return { value: esc(h.name), sub: `العودة للتدريب ${rel(diff(t, h.ret.g))} · ${fmtD(h.ret)}`, chip: 'is-holiday' };
+    const done = TRAINING.filter(d => d.g <= t).length;
+    const prog = Math.round(done / TRAINING.length * 100);
+    const progress = `اليوم التدريبي ${done} من ${TRAINING.length}`;
+    if(EXAMS && t >= EXAMS.date.g) return { value: 'فترة الاختبارات', sub: `${esc(EXAMS.name)} ${rel(diff(t, EXAMS.date.g))} · ${progress}`, prog };
+    const isDay = DAYS.some(d => d.g === t);
+    return { value: isDay ? 'التدريب قائم' : 'عطلة نهاية الأسبوع', sub: progress, prog };
+  }
+  function currentWeek(t){
+    if(t < FIRST) return { value: 'لم تبدأ الأسابيع', sub: `${weekName(0)} يبدأ ${rel(diff(t, FIRST))}` };
+    if(t > LAST) return { value: 'انتهت الأسابيع', sub: `آخر أسبوع: ${weekName(D.weeks.length - 1)}` };
+    const i = weekOf(t);
+    if(i >= 0){
+      const w = D.weeks[i];
+      return { value: `${weekName(i)}`, sub: `${i + 1} من ${D.weeks.length} · ${dd(w.days[0].h)} – ${dd(w.days[4].h)}هـ` };
+    }
+    const n = D.weeks.findIndex(w => w.days[0].g > t);
+    return { value: 'لا يوجد أسبوع تدريبي', sub: `إجازة · ${weekName(n)} يبدأ ${rel(diff(t, D.weeks[n].days[0].g))}` };
+  }
+  function eventState(e, t){
+    if(e.kind === 'holiday'){
+      const end = e.h.end ? e.h.end.g : null;
+      if(t >= e.date.g && (!end || t <= end)){
+        const since = diff(e.date.g, t);
+        const txt = end ? `جارية · تنتهي ${rel(diff(t, end))}` : (since === 0 ? 'بدأت اليوم' : `جارية منذ ${count(since)}`);
+        return { cls: 'is-holiday', txt, past: false };
+      }
+      if(end && t > end) return { cls: 'is-past', txt: 'انتهت', past: true };
+    }
+    const n = diff(t, e.date.g);
+    if(n > 0) return { cls: '', txt: rel(n), past: false };
+    if(n === 0) return { cls: 'is-today', txt: 'اليوم', past: false };
+    return { cls: 'is-past', txt: 'مضى', past: true };
+  }
+  function taskState(it, t){
+    if(it.single){
+      const n = diff(t, it.single.g);
+      if(n > 0) return { cls: '', txt: rel(n), key: 'up' };
+      if(n === 0) return { cls: 'is-today', txt: 'اليوم', key: 'on' };
+      return { cls: 'is-past', txt: 'مضى', key: 'past' };
+    }
+    if(it.end){
+      if(it.start && t < it.start.g) return { cls: '', txt: `تبدأ ${rel(diff(t, it.start.g))}`, key: 'up' };
+      if(t <= it.end.g){
+        if(!it.start) return { cls: 'is-cond', txt: `حسب الشرط · تنتهي ${rel(diff(t, it.end.g))}`, key: 'on' };
+        return { cls: 'is-active', txt: `متاحة · تنتهي ${rel(diff(t, it.end.g))}`, key: 'on' };
+      }
+      return { cls: 'is-past', txt: 'انتهت', key: 'past' };
+    }
+    return { cls: 'is-cond', txt: 'مرتبطة بشرط', key: 'cond' };
+  }
+
+  /* ---------- القوالب ---------- */
+  /* الحالة نصًّا مباشرًا على خلفية البطاقة؛ «اليوم» وحدها شارة */
+  const when = st => st.cls === 'is-today'
+    ? '<span class="tcal-badge">اليوم</span>'
+    : `<span class="tcal-when${st.cls ? ' ' + st.cls : ''}">${esc(st.txt)}</span>`;
+  const bar = (title, icon, extra) => `
+    <div class="tcal-bar">
+      <div class="tcal-bar-title">${icon ? `<span class="tcal-ico">${svg(icon)}</span>` : ''}<h2 tabindex="-1">${title}</h2></div>
+      <div class="tcal-bar-actions">${extra || ''}<button type="button" class="tcal-back" data-tcal-go="home">${icon ? svg('back') : ''}<span>العودة للتقويم</span></button></div>
+    </div>`;
+
+  function renderHome(t){
+    const L = todayLabel();
+    const s = semesterStatus(t);
+    const w = currentWeek(t);
+    const e = nextEvent(t);
+    const stat = (icon, label, value, sub, extra) => `
+      <div class="tcal-stat"><span class="tcal-stat-label">${svg(icon)}${label}</span>
+      <span class="tcal-stat-value">${value}</span><span class="tcal-stat-sub">${sub}</span>${extra || ''}</div>`;
+    const evBox = e
+      ? stat('flag', 'أقرب حدث', esc(e.title), `${fmtD(e.date)}<br>${when(eventState(e, t))}`)
+      : stat('flag', 'أقرب حدث', 'لا أحداث قادمة', 'انتهت أحداث الفصل التدريبي');
+    const go = (page, icon, title, desc) => `
+      <button type="button" class="tcal-go" data-tcal-go="${page}"><span class="tcal-ico">${svg(icon)}</span>
+      <span class="tcal-go-text"><span class="tcal-go-title">${title}</span><span class="tcal-go-desc">${desc}</span></span>${svg('arrow', 'tcal-go-arrow')}</button>`;
+    const trainees = D.timeline.filter(x => x.kind === 'trainee').length;
+    return `
+      <div class="tcal-hero">
+        <div><h2 tabindex="-1">التقويم التدريبي</h2><p>الفصل التدريبي الثاني 1448/1449 هـ</p></div>
+        <button type="button" class="tcal-back" data-tcal-go="portal">${svg('home')}<span>العودة للبوابة</span></button>
+      </div>
+      <div class="tcal-stats">
+        ${stat('calendar', 'تاريخ اليوم', esc(L.hijri || t), `${esc(L.weekday)} · ${esc(L.greg || t)}`)}
+        ${stat('pulse', 'حالة الفصل', s.value, s.sub, s.prog != null ? `<div class="tcal-progress" role="progressbar" aria-label="نسبة الأيام التدريبية المنقضية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.prog}"><span style="width:${s.prog}%"></span></div>` : '')}
+        ${stat('grid', 'الأسبوع الحالي', w.value, w.sub)}
+        ${evBox}
+      </div>
+      <div class="tcal-sections">
+        ${go('weeks', 'grid', 'الأسابيع التدريبية', `${D.weeks.length} أسبوعًا · ${DAYS.length} يومًا من الأحد إلى الخميس`)}
+        ${go('events', 'flag', 'الأحداث القادمة', `الإجازات ومواعيد العودة · ${EVENTS.length} حدثًا`)}
+        ${go('timeline', 'route', 'الخط الزمني', `${D.timeline.length} بندًا · ${trainees} منها للمتدرب`)}
+      </div>`;
+  }
+
+  /* مناسبات الأسبوع (إجازات + أحداث) مع أيامها — تُعرض في تلميح المربع، وتلميح اليوم عند اللمس */
+  const WEEKEND = ['الجمعة', 'السبت'];
+  const EVENT_ON = {};
+  EVENTS.forEach(e => { (EVENT_ON[e.date.g] = EVENT_ON[e.date.g] || []).push(e.title); });
+  const dayLabel = g => { const h = holidayOn(g); return h ? h.name : (EVENT_ON[g] || []).join('، '); };
+  function weekOccasions(w){
+    const list = [];
+    for(let k = 0; k < 7; k++){
+      const g = addDays(w.days[0].g, k);
+      const label = k < 5 ? dayLabel(g) : (EVENT_ON[g] || []).join('، ');   /* الجمعة/السبت: بدايات الإجازات فقط */
+      if(!label) continue;
+      const day = k < 5 ? DAY_NAMES[k] : WEEKEND[k - 5];
+      const last = list[list.length - 1];
+      if(last && last.label === label) last.days.push(day); else list.push({ days: [day], label });
+    }
+    return list;
+  }
+
+  function renderWeeks(t){
+    const cur = weekOf(t);
+    const cards = D.weeks.map((w, i) => {
+      const lines = w.days.map((d, di) => {
+        const h = holidayOn(d.g);
+        const today = d.g === t;
+        const lbl = dayLabel(d.g);
+        return `<li class="tcal-day${h ? ' is-holiday' : ''}${today ? ' is-today' : ''}"${today ? ' aria-current="date"' : ''}${lbl ? ' data-tip' : ''}>
+          <span class="tcal-day-name">${DAY_NAMES[di]}</span>
+          <span class="tcal-day-dates"><span class="tcal-day-h">${dd(d.h)}هـ</span><span class="tcal-day-g">${dd(d.g)}م</span></span>
+          <span class="tcal-day-tag">${today ? '<span class="tcal-badge">اليوم</span>' : ''}</span>${lbl ? `<span class="tcal-day-tip" aria-hidden="true">${esc(lbl)}</span>` : ''}</li>`;
+      }).join('');
+      const occ = weekOccasions(w);
+      const tip = occ.length ? `<div class="tcal-tip" role="tooltip" id="tcal-tip${i}"><ul>${occ.map(o =>
+        `<li><span class="tcal-tip-day">${o.days.join('، ')}:</span> ${esc(o.label)}</li>`).join('')}</ul></div>` : '';
+      return `<article class="tcal-week${i === cur ? ' is-current' : ''}${occ.length ? ' has-tip' : ''}" aria-labelledby="tcal-w${i}"${occ.length ? ` tabindex="0" aria-describedby="tcal-tip${i}"` : ''}>
+        <h3 class="tcal-week-name" id="tcal-w${i}">${weekName(i)}${i === cur ? '<span class="tcal-sr"> (الأسبوع الحالي)</span>' : ''}</h3>
+        <ul class="tcal-days">${lines}</ul>${tip}</article>`;
+    }).join('');
+    return `${bar('الأسابيع التدريبية', 'grid')}
+      <div class="tcal-legend"><span><i class="tcal-swatch" aria-hidden="true"></i>يوم إجازة</span><span><span class="tcal-badge">اليوم</span>تاريخ اليوم بتوقيت الرياض</span></div>
+      <div class="tcal-weeks">${cards}</div>`;
+  }
+
+  /* اللمس (أجهزة بلا مؤشر): لمس يوم فيه مناسبة يُظهر اسمها فوق الصف */
+  const noHover = window.matchMedia ? matchMedia('(hover: none)') : { matches: false };
+  let tipTimer = 0;
+  function tapDay(row){
+    const on = !row.classList.contains('is-tipped');
+    VIEW.querySelectorAll('.tcal-day.is-tipped').forEach(r => r.classList.remove('is-tipped'));
+    clearTimeout(tipTimer);
+    if(on){ row.classList.add('is-tipped'); tipTimer = setTimeout(() => row.classList.remove('is-tipped'), 4000); }
+  }
+
+  function renderEvents(t){
+    const nxt = nextEvent(t);
+    const rows = EVENTS.map(e => {
+      const st = eventState(e, t);
+      const meta = e.kind === 'holiday' && e.h.days ? duration(e.h.days) : '';
+      return `<li class="tcal-ev${st.past ? ' is-past' : ''}${e === nxt ? ' is-next' : ''}">
+        <div class="tcal-ev-main"><h3 class="tcal-ev-title">${esc(e.title)}</h3>
+        <p class="tcal-ev-date">${fmtD(e.date)}</p>${meta ? `<p class="tcal-ev-meta">${meta}</p>` : ''}</div>
+        <p class="tcal-ev-when">${when(st)}</p></li>`;
+    }).join('');
+    return `${bar('الأحداث القادمة', null)}
+      <ul class="tcal-list">${rows}</ul>`;
+  }
+
+  /* عناوين مختصرة باسم الإجراء (الفترة أو الجهة عند الحاجة للتمييز) */
+  const SHORT = {
+    2: 'إتاحة شاشة تسجيل المقررات (الفترة الأولى)', 3: 'التسجيل أونلاين للمستمرين (الفترة الأولى)',
+    4: 'إتاحة شاشة تسجيل المقررات (الفترة الثانية)', 5: 'التسجيل أونلاين للمستمرين (الفترة الثانية)',
+    6: 'طلب إعادة القيد', 7: 'إعادة القيد عن طريق المنشأة', 8: 'اعتماد طلبات إعادة القيد',
+    9: 'طلب معادلة المقررات', 10: 'طلب حذف وإضافة مقرر', 11: 'طلب تغيير تخصص',
+    12: 'التحويل من صباحي إلى مسائي', 13: 'طلب النقل والزيارة', 14: 'طلب التأجيل',
+    15: 'اعتماد النقل والزيارة (المنشأة الأولى)', 16: 'اعتماد النقل والزيارة (المنشأة الثانية)',
+    17: 'إنشاء النقل والزيارة عن طريق المنشأة', 18: 'التأجيل عن طريق المنشأة',
+    19: 'تغيير التخصص عن طريق المنشأة', 20: 'اعتماد طلبات تغيير التخصص',
+    21: 'اعتماد النقل والزيارة عن طريق المنشأة', 22: 'طلب الانسحاب الفصلي',
+    23: 'اعتماد الانسحاب الفصلي', 24: 'طلب الانسحاب من مقرر',
+    25: 'آخر يوم لتعديل الحضور والغياب', 26: 'رصد الدرجات النهائية', 27: 'إغلاق رصد الدرجات',
+    28: 'احتساب المعدل وإنهاء الفصل', 29: 'المطابقة والتسجيل المتوقع', 30: 'تنفيذ عمليات التخريج'
+  };
+
+  /* فترة تقديم مفتوحة فعليًا: بداية ونهاية بتاريخين صريحين واليوم بينهما (بلا مواعيد مفردة ولا إجراءات مشروطة) */
+  const isOpenNow = (it, t) => !!(it.start && it.end && !it.single && it.start.g <= t && t <= it.end.g);
+  let tlFilter = false;
+
+  function timelineBody(t){
+    const card = it => {
+      const st = taskState(it, t);
+      let dates = '';
+      if(it.single) dates = `<dt>الموعد</dt><dd>${fmtD(it.single)}</dd>`;
+      else {
+        if(it.start || it.startText) dates += `<dt>البداية</dt><dd>${it.start ? fmtD(it.start) : esc(it.startText)}</dd>`;
+        if(it.end) dates += `<dt>النهاية</dt><dd>${fmtD(it.end)}</dd>`;
+      }
+      const cls = st.key === 'past' ? ' is-past' : (st.cls === 'is-active' ? ' is-active' : '');
+      return `<article class="tcal-task${cls}">
+        <h4 class="tcal-task-title">${esc(SHORT[it.n] || it.title)}</h4>
+        ${dates ? `<dl class="tcal-task-dates">${dates}</dl>` : ''}
+        <p class="tcal-task-when">${when(st)}</p>
+        ${it.note ? `<p class="tcal-task-note">${esc(it.note)}</p>` : ''}</article>`;
+    };
+    const list = tlFilter ? D.timeline.filter(x => isOpenNow(x, t)) : D.timeline;
+    if(!list.length) return '<div class="tcal-empty">لا توجد فترة تقديم مفتوحة اليوم</div>';
+    const group = (title, items) => items.length ? `<div class="tcal-group"><h3 class="tcal-group-head">${title}</h3>
+      <div class="tcal-tl">${items.map(card).join('')}</div></div>` : '';
+    return group('بنود المتدرب', list.filter(x => x.kind === 'trainee'))
+      + group('إجراءات المنشأة والنظام المركزي', list.filter(x => x.kind !== 'trainee'));
+  }
+  const filterLabel = () => tlFilter ? 'عرض الكل' : 'ما المتاح حاليًا؟';
+  function renderTimeline(t){
+    const btn = `<button type="button" class="tcal-filter" data-tcal-filter aria-pressed="${tlFilter}" aria-controls="tcal-tl-body">${filterLabel()}</button>`;
+    return `${bar('الخط الزمني', 'route', btn)}
+      <p class="tcal-sr" aria-live="polite" id="tcal-tl-status"></p>
+      <div class="tcal-tl-body" id="tcal-tl-body">${timelineBody(t)}</div>`;
+  }
+
+  /* تبديل التصفية: لمعة + blur مؤقت على مساحة المحتوى، ثم النتائج */
+  const reduceMotion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let filtering = false;
+  function toggleFilter(btn){
+    if(filtering) return;
+    const body = document.getElementById('tcal-tl-body');
+    if(!body) return;
+    filtering = true;
+    const r = body.getBoundingClientRect();
+    const top = Math.max(0, -r.top);
+    const h = Math.max(0, Math.min(r.height - top, window.innerHeight - Math.max(0, r.top)));
+    body.style.setProperty('--sheen-top', `${top}px`);
+    body.style.setProperty('--sheen-h', `${h}px`);
+    body.style.setProperty('--sheen-d', `${Math.ceil(Math.hypot(r.width, h))}px`);
+    body.classList.add('is-filtering');
+    btn.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      tlFilter = !tlFilter;
+      const t = todayISO();
+      body.innerHTML = timelineBody(t);
+      btn.textContent = filterLabel();
+      btn.setAttribute('aria-pressed', String(tlFilter));
+      btn.removeAttribute('aria-busy');
+      const n = tlFilter ? D.timeline.filter(x => isOpenNow(x, t)).length : D.timeline.length;
+      const live = document.getElementById('tcal-tl-status');
+      if(live) live.textContent = tlFilter ? `المتاح حاليًا: ${n}` : 'عرض كل البنود';
+      body.classList.remove('is-filtering');
+      body.classList.add('is-revealing');
+      setTimeout(() => { body.classList.remove('is-revealing'); filtering = false; }, reduceMotion.matches ? 0 : 320);
+    }, reduceMotion.matches ? 0 : 1450);
+  }
+
+  /* شاشة التحميل بين الواجهات: نفس عنصر وأسلوب #first-paint-loader الأصلي (CSS الأصلي يُطبَّق بالمعرّف نفسه) */
+  const LOADER_HTML = '<div class="fp-spinner">' + '<div></div>'.repeat(12) + '</div>';
+  let loaderTimers = [];
+  function routeLoader(){
+    const orig = document.getElementById('first-paint-loader');
+    if(orig && !orig.hasAttribute('data-tcal')) return;       /* التحميل الأول ما زال ظاهرًا */
+    loaderTimers.forEach(clearTimeout); loaderTimers = [];
+    let L = orig;
+    if(!L){
+      L = document.createElement('div');
+      L.id = 'first-paint-loader';
+      L.setAttribute('data-tcal', '');
+      L.setAttribute('aria-hidden', 'true');
+      L.setAttribute('role', 'presentation');
+      L.innerHTML = LOADER_HTML;
+      document.body.appendChild(L);
+    }
+    L.classList.remove('fp-loaded', 'fp-fading');
+    const later = (fn, ms) => loaderTimers.push(setTimeout(fn, ms));
+    later(() => {
+      L.classList.add('fp-loaded');                                  /* نفس تسلسل الأصل: إضاءة → تلاشٍ 250ms → إزالة */
+      later(() => {
+        L.classList.add('fp-fading');
+        later(() => { if(L.parentNode) L.parentNode.removeChild(L); }, 260);
+      }, 220);
+    }, 380);
+  }
+
+  /* ---------- التوجيه ---------- */
+  const RENDER = { home: renderHome, weeks: renderWeeks, events: renderEvents, timeline: renderTimeline };
+  const host = {};
+  PAGES.forEach(p => { host[p] = VIEW.querySelector(`[data-tcal-page="${p}"]`); });
+  const nav = document.querySelector('a[data-tcal-link]');
+  let active = null, rendered = '', savedY = 0, timer = 0;
+
+  const parse = () => {
+    const h = location.hash || '';
+    if(h !== ROUTE && h.indexOf(ROUTE + '/') !== 0) return null;
+    const sub = h.slice(ROUTE.length + 1);
+    return PAGES.indexOf(sub) > 0 ? sub : 'home';
+  };
+  function draw(page){
+    const t = todayISO();
+    rendered = t;
+    PAGES.forEach(p => { if(host[p]){ host[p].hidden = p !== page; if(p !== page) host[p].innerHTML = ''; } });
+    host[page].innerHTML = RENDER[page](t);
+  }
+  function enter(page){
+    const first = !document.body.classList.contains('tcal-mode');
+    if(!first && page === active) return;
+    routeLoader();
+    if(page === 'timeline'){ tlFilter = false; filtering = false; }
+    if(first){
+      savedY = window.scrollY;
+      document.body.classList.add('tcal-mode');
+      VIEW.hidden = false;
+      if(nav){ nav.classList.add('active'); nav.setAttribute('aria-current', 'page'); }
+      timer = setInterval(() => { if(active && todayISO() !== rendered) draw(active); }, 60000);
+    }
+    active = page;
+    draw(page);
+    window.scrollTo(0, 0);
+    const h = host[page].querySelector('h2');
+    if(h) h.focus({ preventScroll: true });
+  }
+  function exit(){
+    if(!document.body.classList.contains('tcal-mode')) return;
+    clearInterval(timer);
+    active = null;
+    document.body.classList.remove('tcal-mode');
+    VIEW.hidden = true;
+    PAGES.forEach(p => { if(host[p]) host[p].innerHTML = ''; });
+    if(nav){ nav.classList.remove('active'); nav.removeAttribute('aria-current'); }
+    requestAnimationFrame(() => window.scrollTo(0, savedY));
+  }
+  function apply(){ const p = parse(); if(p) enter(p); else exit(); }
+  function go(page){
+    if(page === 'portal'){
+      history.pushState(null, '', location.pathname + location.search);
+      apply();
+      return;
+    }
+    location.hash = page === 'home' ? ROUTE : `${ROUTE}/${page}`;
+  }
+  VIEW.addEventListener('click', e => {
+    const f = e.target.closest('[data-tcal-filter]');
+    if(f){ e.preventDefault(); toggleFilter(f); return; }
+    const row = e.target.closest('.tcal-day[data-tip]');
+    if(row && noHover.matches){ tapDay(row); return; }
+    if(noHover.matches) VIEW.querySelectorAll('.tcal-day.is-tipped').forEach(x => x.classList.remove('is-tipped'));
+    const b = e.target.closest('[data-tcal-go]');
+    if(b){ e.preventDefault(); go(b.getAttribute('data-tcal-go')); }
+  });
+  window.addEventListener('hashchange', apply);
+  window.addEventListener('popstate', apply);
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
+  else apply();
 })();
 </script>
 </body>

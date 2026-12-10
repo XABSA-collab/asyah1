@@ -1763,7 +1763,7 @@ body.site-high-contrast .sec-panel{
 <a class="nav-btn" href="https://tvtc.gov.sa/ar/Pages/default1.aspx" target="_blank">بوابة المؤسسة</a>
 <button type="button" class="nav-btn" aria-haspopup="dialog" onclick="openDialog('vision-modal', this)">الرؤية والرسالة</button>
 <a class="nav-btn hide-nav-item" data-employee-portal="true" href="https://serv.tvtc.gov.sa/Staff/Login/Login.aspx" target="_blank">بوابة الموظفين</a>
-<a class="nav-btn hide-nav-item" href="https://mail.tvtc.gov.sa/owa/auth/logon.aspx?replaceCurrent=1&amp;url=https%3a%2f%2fmail.tvtc.gov.sa%2fowa%2f" target="_blank">البريد الإلكتروني</a>
+<a class="nav-btn hide-nav-item" href="https://outlook.office.com/" target="_blank">البريد الإلكتروني</a>
 <div class="nav-item">
 <button type="button" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd1" onclick="toggleDD(this,'dd1')">رايات <span class="arr" aria-hidden="true">▾</span></button>
 <div class="dropdown" id="dd1">
@@ -2688,7 +2688,7 @@ const searchData=[
   {t:'الخدمات والصيانة',u:'https://forms.office.com/r/aacpqZTfQ8'},
   {t:'الدعم الفني للمؤسسة',u:'https://khadom.tvtc.gov.sa/assystnet'},
   {t:'الدعم الفني للكلية',u:'https://forms.gle/5Tynx2vwqEoEkJgr7'},
-  {t:'البريد الإلكتروني',u:'https://mail.tvtc.gov.sa/owa/auth/logon.aspx?replaceCurrent=1&url=https%3a%2f%2fmail.tvtc.gov.sa%2fowa%2f'},
+  {t:'البريد الإلكتروني',u:'https://outlook.office.com/'},
         {t:'الكلية على X',u:'https://twitter.com/tvtc_g_alasyah'},
 ];
 /* البحث يظهر كنافذة عائمة (final-search-overlay) بدل الطيّ داخل الهيدر.
@@ -11995,7 +11995,7 @@ html body #training-calendar-view .tcal-empty{ padding:20px; text-align:center; 
   const bar = (title, icon, extra) => `
     <div class="tcal-bar">
       <div class="tcal-bar-title">${icon ? `<span class="tcal-ico">${svg(icon)}</span>` : ''}<h2 tabindex="-1">${title}</h2></div>
-      <div class="tcal-bar-actions">${extra ?? ''}<button type="button" class="tcal-back" data-tcal-go="home">${svg('back')}<span>العودة للتقويم</span></button></div>
+      <div class="tcal-bar-actions">${extra ?? ''}<button type="button" class="tcal-back" data-tcal-go="home">${svg('back')}<span>العودة للتقويم</span></button><button type="button" class="tcal-back" data-tcal-go="portal">${svg('home')}<span>العودة للبوابة</span></button></div>
     </div>`;
 
   function renderHome(t){

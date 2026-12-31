@@ -29,3 +29,10 @@
 :is(html, #q#q#q#q#q#q#q#q#q#q) body :is(#news-modal-overlay, #share-overlay) .unified-round-close:hover{ background:#0A3F5B !important; }
 
 
+
+/* أزرار العودة على شريط التقويم: عند المرور أبيض خافت بدل #356F8C، والنص والأيقونة داكنان */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body #training-calendar-view :is(.tcal-hero, .tcal-bar) .tcal-back:hover{
+  background:rgba(255,255,255,.82) !important;
+  color:#1F2A37 !important;
+  -webkit-text-fill-color:#1F2A37 !important;
+}

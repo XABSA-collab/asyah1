@@ -1,0 +1,20 @@
+/* ====================================================================
+   فراغات الهيدر وإعلان الإجازة — خاص بصفحة index-qassim.html فقط.
+   للتراجع: احذف رابط هذا الملف من index-qassim.html.
+   ==================================================================== */
+
+/* بين الشعار والقائمة، ثم بين القائمة وعنوان «البوابة الإلكترونية» */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .site-header-stack .top-bar{ padding-bottom:4px !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body #hero-slider .slide-content{ padding-top:14px !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .hero-employee-portal-wrap{ margin-bottom:10px !important; }
+
+/* إعلان الإجازة: سطر واحد ثابت، خلفية فاتحة ونص داكن */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .holiday-ticker{
+  background:#EAF5FA !important;
+  border:1px solid #D5E6EE !important;
+  box-shadow:none !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .holiday-ticker-item{
+  color:#1F2A37 !important;
+  -webkit-text-fill-color:#1F2A37 !important;
+}

@@ -1,0 +1,158 @@
+/* ====================================================================
+   شريط التنقل والقوائم المنسدلة — خاص بصفحة index-qassim.html فقط.
+   الحركة مستوحاة من شريط جامعة القصيم (150ms). تعريف الخط في qassim-fonts.css.
+   ‎:is(html, #q…)‎ يرفع الخصوصية فوق طبقات !important الموجودة داخل الصفحة.
+   للتراجع: احذف رابط هذا الملف من index-qassim.html.
+   ==================================================================== */
+:root{
+  --qn-panel:#FFFFFF;
+  --qn-text:#1F2A37;
+  --qn-line:#E5E7EB;
+  --qn-open-bg:#F3F4F6;
+  --qn-indicator:#9DA4AE;
+  --qn-time:150ms;
+  --qn-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6-6'/%3E%3C/svg%3E");
+}
+
+/* ---------- الخط: 600 للشريط و400 لروابط القوائم، كما في المرجع ---------- */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *, .dd-item, .dd-item *){
+  font-family:"IBM Plex Sans Arabic", system-ui, Arial, sans-serif !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:600 !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.dd-item, .dd-item *){ font-weight:400 !important; }
+
+/* ---------- عنصر الشريط والمؤشر السفلي ---------- */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn{
+  position:relative !important;
+  border-radius:4px !important;
+  transition:background-color var(--qn-time) ease, color var(--qn-time) ease, scale var(--qn-time) ease !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn::after{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  inset-inline:12px !important;
+  bottom:2px !important;
+  height:6px !important;
+  border-radius:999px !important;
+  background:var(--qn-indicator) !important;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity var(--qn-time) ease;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-btn .arr{
+  /* الحرف ▾ صغير جدًا فلا تظهر حركته؛ يُعرض مكانه سهم مرسوم بنفس العنصر */
+  display:inline-block !important;
+  width:16px !important;
+  height:16px !important;
+  font-size:0 !important;
+  background:#0E5376 !important;
+  -webkit-mask:var(--qn-chevron) center / contain no-repeat;
+  mask:var(--qn-chevron) center / contain no-repeat;
+  rotate:0deg;
+  transform:none !important;
+  transition:rotate var(--qn-time) ease !important;
+}
+
+/* العنصر المفتوح (نقر أو لمس أو Enter) */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-item:has(> .dropdown.show) > .nav-btn{
+  background:var(--qn-open-bg) !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-item:has(> .dropdown.show) > .nav-btn,
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-item:has(> .dropdown.show) > .nav-btn *{
+  color:var(--qn-text) !important;
+  -webkit-text-fill-color:var(--qn-text) !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-item:has(> .dropdown.show) > .nav-btn::after{ opacity:1; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:has(> .dropdown.show) > .nav-btn .arr{ rotate:180deg; }
+
+/* المرور بالمؤشر: يغيّر مظهر العنصر فقط ولا يفتح القائمة */
+@media (hover:hover){
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner :is(.nav-btn:hover, .nav-item:hover > .nav-btn){
+    background:var(--qn-open-bg) !important;
+  }
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner :is(.nav-btn:hover, .nav-item:hover > .nav-btn),
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner :is(.nav-btn:hover, .nav-item:hover > .nav-btn) *{
+    color:var(--qn-text) !important;
+    -webkit-text-fill-color:var(--qn-text) !important;
+  }
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner :is(.nav-btn:hover, .nav-item:hover > .nav-btn)::after{ opacity:1; }
+}
+
+/* لحظة الضغط: رصاصي أغمق ومؤشر داكن، كما في المرجع */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn:active:active:active:active:active:active{ background:#E5E7EB !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn:active:active:active:active:active:active::after{ background:#1F2A37 !important; opacity:1; }
+
+/* ---------- لوحة القائمة المنسدلة ---------- */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item > .dropdown{
+  background:var(--qn-panel) !important;
+  border-color:var(--qn-line) !important;
+  transform:translateY(-4px) !important;
+  transition:
+    opacity var(--qn-time) ease,
+    transform var(--qn-time) ease,
+    visibility 0s linear var(--qn-time),
+    display var(--qn-time) allow-discrete !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:has(> .dropdown.show) > .dropdown{
+  transform:none !important;
+  transition:
+    opacity var(--qn-time) ease,
+    transform var(--qn-time) ease,
+    visibility 0s,
+    display var(--qn-time) allow-discrete !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .dropdown .dd-item,
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .dropdown .dd-item *{
+  background:transparent !important;
+  color:var(--qn-text) !important;
+  -webkit-text-fill-color:var(--qn-text) !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .dropdown .dd-item{
+  min-height:44px !important;
+  font-size:14px !important;
+  line-height:1.8 !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .dropdown .dd-item:is(:hover, :focus-visible){
+  background:var(--qn-open-bg) !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .dropdown .dd-item:focus-visible{
+  outline:2px solid #0E5376 !important;
+  outline-offset:-2px !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .dropdown .dd-divider{ background:var(--qn-line) !important; }
+
+/* مغلقة ما لم تُفتح بالنقر: تلغي قواعد الصفحة التي تفتحها بالمرور أو بالتركيز */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:not(:has(> .dropdown.show))::after{ content:none !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:not(:has(> .dropdown.show)) > .dropdown{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+/* ---------- الجوال: القائمة داخل التدفق وتظهر من display:none ---------- */
+@media (max-width:768px){
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn{ border-radius:0 !important; }
+  /* الصف بعرض الشاشة، فيبقى المؤشر قصيرًا تحت النص */
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn::after{
+    inset-inline:6px auto !important;
+    width:52px !important;
+    height:4px !important;
+  }
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:500 !important; }
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:not(:has(> .dropdown.show)) > .dropdown{ display:none !important; }
+  @starting-style{
+    :is(html, #q#q#q#q#q#q#q#q#q#q) body nav.mobile-nav-open .nav-item:has(> .dropdown.show) > .dropdown{
+      opacity:0 !important;
+      transform:translateY(-4px) !important;
+    }
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn .arr, .dropdown),
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn::after,
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:has(> .dropdown.show) > .dropdown{
+    transition:none !important;
+  }
+}

@@ -1,0 +1,47 @@
+/* ====================================================================
+   بطاقات «رايات» — خاص بصفحة index-qassim.html فقط.
+   البطاقة بيضاء في كل الحالات؛ المرور والتركيز يغيّران زر السهم وحده.
+   للتراجع: احذف رابط هذا الملف وعناصر ‎.r-go‎ من index-qassim.html.
+   ==================================================================== */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card{
+  height:52px !important;
+  padding-block:0 !important;
+  background:#FFFFFF !important;
+  color:#1F2A37 !important;
+  -webkit-text-fill-color:#1F2A37 !important;
+  border-color:#FFFFFF !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-icon{
+  flex:0 0 36px !important;
+  width:36px !important;
+  height:36px !important;
+  border-radius:50% !important;
+  background:#EAF3F7 !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-icon svg{ width:20px !important; height:20px !important; }
+
+/* زر السهم: جزء بصري من الرابط نفسه، في طرف البطاقة الأيسر */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-go{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 32px !important;
+  width:32px !important;
+  height:32px !important;
+  margin-inline-start:auto !important;
+  border-radius:6px !important;
+  background:#0E5376 !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-go svg{ width:18px !important; height:18px !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-go :is(svg, svg *){ color:#FFFFFF !important; stroke:#FFFFFF !important; fill:none !important; }
+
+@media (hover: hover){
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:hover .r-go{ background:#0A3F5B !important; }
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:focus-visible .r-go{ background:#0A3F5B !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:focus-visible{ outline:3px solid #FFFFFF !important; outline-offset:3px !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:hover .r-go svg{ translate:-3px 0; }
+}

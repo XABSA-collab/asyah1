@@ -2919,7 +2919,7 @@ function renderCal(){
 
     const num = document.createElement('div');
     num.textContent = forceLatinDigits(d);
-    num.style.cssText = 'font-size:13px;font-weight:'+(isToday?'700':'400')+';width:28px;height:28px;border-radius:'+(isToday?'50%':'0')+' !important;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-family:IBM Plex Sans Arabic, system-ui, Arial, sans-serif;'
+    num.style.cssText = 'font-size:13px;font-weight:'+'700'+';width:28px;height:28px;border-radius:'+(isToday?'50%':'0')+' !important;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;font-family:IBM Plex Sans Arabic, system-ui, Arial, sans-serif;'
       + (isToday ? 'background:#0E5376;background-repeat:no-repeat;color:#fff;' : isSaturday ? 'color:#1F2A37;' : isFriday ? 'color:#1F2A37;' : 'color:#1F2A37;');
     cell.appendChild(num);
 
@@ -3710,7 +3710,7 @@ body{
     });
     qa('.top-info, .top-info *').forEach(function(el){
       important(el,'font-family',"IBM Plex Sans Arabic, system-ui, Arial, sans-serif");
-      important(el,'font-weight','400');
+      important(el,'font-weight','700');
     });
   }
   if(document.readyState==='loading'){

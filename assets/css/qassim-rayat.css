@@ -60,3 +60,7 @@
 }
 :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-band .rayat-head h2{ color:#1F2A37 !important; -webkit-text-fill-color:#1F2A37 !important; }
 :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-band .rayat-head svg{ --icon-ink:#0E5376 !important; color:#0E5376 !important; stroke:#0E5376 !important; }
+
+/* رفع الأيقونة والنص قليلًا وإنزال زر السهم قليلًا (الإزاحة الصافية للسهم 8px للأسفل) */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card{ padding-bottom:16px !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-go{ position:relative !important; top:16px !important; }

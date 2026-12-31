@@ -19,7 +19,7 @@
   font-family:"IBM Plex Sans Arabic", system-ui, Arial, sans-serif !important;
 }
 :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:700 !important; }
-:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.dd-item, .dd-item *){ font-weight:400 !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.dd-item, .dd-item *){ font-weight:700 !important; }
 
 /* ---------- عنصر الشريط والمؤشر السفلي ---------- */
 :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-inner .nav-btn{

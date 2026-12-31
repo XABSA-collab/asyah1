@@ -16,18 +16,18 @@ html, body, input, textarea, select, option, button{
 
 /* 400 — النصوص */
 :is(html, #q#q#q#q#q#q#q) body,
-:is(html, #q#q#q#q#q#q#q) body *:not(svg):not(path){ font-weight:400 !important; }
+:is(html, #q#q#q#q#q#q#q) body *:not(svg):not(path){ font-weight:700 !important; }
 
 /* 400 — الأزرار والروابط والشارات والشريط العلوي */
 :is(html, #q#q#q#q#q#q#q#q) body :is(a, button, [role="button"], .top-info, .hero-employee-portal-btn) ,
 :is(html, #q#q#q#q#q#q#q#q) body :is(a, button, [role="button"], .top-info) *:not(svg):not(path),
 :is(html, #q#q#q#q#q#q#q#q) body :is([class*="badge"], .hero-cd-unit, .holiday-ticker-item, .tl-dates, .vtimeline-date-greg, .oc-hint, .news-date,
   .tcal-when, .tcal-badge, .tcal-day-name, .tcal-day-h, .tcal-ev-date, .tcal-task-dates){
-  font-weight:400 !important;
+  font-weight:700 !important;
 }
 
 /* 400 — وصف البطاقات، حتى لو كانت البطاقة كلها رابطًا */
-:is(html, #q#q#q#q#q#q#q#q#q) body :is(.svc-desc, .tcal-go-desc, .oc-card-sub){ font-weight:400 !important; }
+:is(html, #q#q#q#q#q#q#q#q#q) body :is(.svc-desc, .tcal-go-desc, .oc-card-sub){ font-weight:700 !important; }
 
 /* 700 — ما حُدّد له 600 داخل العنصر نفسه (رؤوس الجداول والنماذج) */
 :is(html, #q#q#q#q#q#q#q#q) body :is(th, [style*="font-weight:600"], [style*="font-weight: 600"], .etec-num, .hero-cd-head span){

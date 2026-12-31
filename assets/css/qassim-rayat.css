@@ -9,7 +9,7 @@
   background:#FFFFFF !important;
   color:#1F2A37 !important;
   -webkit-text-fill-color:#1F2A37 !important;
-  border-color:#FFFFFF !important;
+  border-color:#D5E3EA !important;
   box-shadow:none !important;
   transform:none !important;
 }
@@ -41,7 +41,17 @@
   :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:hover .r-go{ background:#0A3F5B !important; }
 }
 :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:focus-visible .r-go{ background:#0A3F5B !important; }
-:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:focus-visible{ outline:3px solid #FFFFFF !important; outline-offset:3px !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:focus-visible{ outline:3px solid #0E5376 !important; outline-offset:3px !important; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference){
   :is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-grid .r-card:hover .r-go svg{ translate:-3px 0; }
 }
+
+/* القسم بلا خلفية: العنوان وأيقونته بلون داكن ليُقرآ على الأبيض */
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-band{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding-inline:0 !important;
+}
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-band .rayat-head h2{ color:#1F2A37 !important; -webkit-text-fill-color:#1F2A37 !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-band .rayat-head svg{ --icon-ink:#0E5376 !important; color:#0E5376 !important; stroke:#0E5376 !important; }

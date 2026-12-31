@@ -1,5 +1,5 @@
 /* ====================================================================
-   الأيقونات وخلفية قسم رايات — خاص بصفحة index-qassim.html فقط.
+   الأيقونات — خاص بصفحة index-qassim.html فقط.
    - أيقونات الهيدر وبطاقات الخدمات على الخلفية البيضاء: #0E5376.
    - الأيقونات على الخلفية الداكنة (ومنها البطاقة عند المرور): بيضاء.
    للتراجع: احذف رابط هذا الملف من index-qassim.html.
@@ -28,4 +28,4 @@
 :is(html, #q#q#q#q#q#q#q#q#q#q) body :is(#news-modal-overlay, #share-overlay) .unified-round-close{ background:var(--qn-icon) !important; }
 :is(html, #q#q#q#q#q#q#q#q#q#q) body :is(#news-modal-overlay, #share-overlay) .unified-round-close:hover{ background:#0A3F5B !important; }
 
-:is(html, #q#q#q#q#q#q#q#q#q#q) body .rayat-band{ background:var(--qn-icon) !important; }
+

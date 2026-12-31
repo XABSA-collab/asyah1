@@ -18,7 +18,7 @@
 :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *, .dd-item, .dd-item *){
   font-family:"IBM Plex Sans Arabic", system-ui, Arial, sans-serif !important;
 }
-:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:600 !important; }
+:is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:700 !important; }
 :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.dd-item, .dd-item *){ font-weight:400 !important; }
 
 /* ---------- عنصر الشريط والمؤشر السفلي ---------- */
@@ -139,7 +139,7 @@
     width:52px !important;
     height:4px !important;
   }
-  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:500 !important; }
+  :is(html, #q#q#q#q#q#q#q#q#q#q) body nav :is(.nav-btn, .nav-btn *){ font-weight:700 !important; }
   :is(html, #q#q#q#q#q#q#q#q#q#q) body nav .nav-item:not(:has(> .dropdown.show)) > .dropdown{ display:none !important; }
   @starting-style{
     :is(html, #q#q#q#q#q#q#q#q#q#q) body nav.mobile-nav-open .nav-item:has(> .dropdown.show) > .dropdown{
